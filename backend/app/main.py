@@ -17,7 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.api import attacks, images, integrity, system
+from app.api import attacks, images, integrity, reports, system
 from app.api.deps import AppServices
 from app.core.config import Settings, get_settings
 from app.core.errors import AppError
@@ -99,7 +99,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(
         title="Image Integrity API",
-        version="0.1.0",
+        version="0.4.0",
         description=(
             "Offensive simulation and defensive verification of image integrity. "
             "Integrity here means byte-for-byte identity with a registered, signed reference. "
@@ -144,4 +144,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(images.router)
     app.include_router(attacks.router)
     app.include_router(integrity.router)
+    app.include_router(reports.router)
     return app

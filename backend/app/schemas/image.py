@@ -87,6 +87,24 @@ class HealthOut(BaseModel):
     exiftool_available: bool
 
 
+class SystemInfoOut(BaseModel):
+    app_name: str
+    api_version: str
+    schema_version: int
+    environment: str
+    auth_enabled: bool
+    signing_algorithm: str
+    signing_key_id: str
+    hash_algorithm: str
+    supported_formats: list[str]
+    max_upload_bytes: int
+    max_image_pixels: int
+    max_attack_output_bytes: int
+    decode_timeout_seconds: float
+    decode_memory_limit_mb: int
+    exiftool_available: bool
+
+
 class ErrorBody(BaseModel):
     code: str
     message: str

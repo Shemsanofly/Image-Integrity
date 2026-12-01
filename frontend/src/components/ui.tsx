@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, Copy } from "lucide-react";
+import { AlertTriangle, Check, Copy, Info } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { ApiError } from "../services/api";
 
@@ -93,5 +93,48 @@ export function Spinner({ label = "Loading…" }: { label?: string }) {
       <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-teal-600" />
       {label}
     </p>
+  );
+}
+
+// --- additions (Milestone 4) -------------------------------------------------------------------------------
+
+const BUTTON_BASE =
+  "inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60";
+
+export function buttonClass(variant: "primary" | "secondary" | "danger" = "primary"): string {
+  const variants = {
+    primary: "bg-teal-700 text-white hover:bg-teal-800",
+    secondary: "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50",
+    danger: "bg-red-700 text-white hover:bg-red-800",
+  };
+  return `${BUTTON_BASE} ${variants[variant]}`;
+}
+
+export const inputClass =
+  "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600";
+
+export function StatCard({ label, value, hint, icon }: { label: string; value: ReactNode; hint?: string; icon?: ReactNode }) {
+  return (
+    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+      <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-slate-500">
+        {icon}
+        {label}
+      </p>
+      <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-900">{value}</p>
+      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+    </div>
+  );
+}
+
+export function EmptyState({ children }: { children: ReactNode }) {
+  return <p className="text-sm text-slate-500">{children}</p>;
+}
+
+export function InfoNote({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex gap-2 rounded-md border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+      <Info className="mt-0.5 h-4 w-4 shrink-0" />
+      <div>{children}</div>
+    </div>
   );
 }

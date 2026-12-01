@@ -1,12 +1,17 @@
-import { Images, ShieldCheck, Upload } from "lucide-react";
+import { FileBarChart, FlaskConical, Images, LayoutDashboard, Settings, ShieldCheck, ShieldQuestion, Upload } from "lucide-react";
 import type { ReactNode } from "react";
 import { NavLink } from "react-router-dom";
 import { useAsync } from "../hooks/useAsync";
 import { api } from "../services/api";
 
 const NAV = [
+  { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/register", label: "Register Image", icon: Upload },
   { to: "/images", label: "Registered Images", icon: Images },
+  { to: "/lab", label: "Offensive Lab", icon: FlaskConical },
+  { to: "/verify", label: "Verify Image", icon: ShieldQuestion },
+  { to: "/reports", label: "Reports", icon: FileBarChart },
+  { to: "/settings", label: "Settings", icon: Settings },
 ];
 
 function BackendStatus() {
@@ -46,13 +51,14 @@ export function Layout({ children }: { children: ReactNode }) {
             <p className="text-xs text-slate-400">Offensive &amp; Defensive Lab</p>
           </div>
         </div>
-        <nav className="flex gap-1 px-3 md:flex-col" aria-label="Main">
-          {NAV.map(({ to, label, icon: Icon }) => (
+        <nav className="flex gap-1 overflow-x-auto px-3 pb-2 md:flex-col md:overflow-visible md:pb-0" aria-label="Main">
+          {NAV.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}
+              end={end}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-md px-3 py-2 text-sm ${
+                `flex shrink-0 items-center gap-3 rounded-md px-3 py-2 text-sm ${
                   isActive ? "bg-slate-800 text-white" : "text-slate-300 hover:bg-slate-800/60 hover:text-white"
                 }`
               }

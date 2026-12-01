@@ -1,14 +1,22 @@
 import type {
   ApiErrorBody,
+  AttackCatalog,
+  Experiment,
+  ExperimentList,
   Health,
   ImageDetail,
   ImageList,
   ImageRegistration,
   ImageVersion,
   PublicKey,
+  ReferenceCheck,
+  Summary,
+  SystemInfo,
+  Verification,
+  VerificationList,
 } from "../types/api";
 
-const TOKEN_STORAGE_KEY = "iis.apiToken";
+export const TOKEN_STORAGE_KEY = "iis.apiToken";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -24,12 +32,28 @@ export class ApiError extends Error {
   }
 }
 
-function readToken(): string | null {
+export function readToken(): string | null {
   try {
     return window.localStorage.getItem(TOKEN_STORAGE_KEY);
   } catch {
     return null;
   }
+}
+
+export function saveToken(token: string | null): void {
+  try {
+    if (token) window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
+    else window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+  } catch {
+    /* storage unavailable (private mode): token cannot be remembered */
+  }
+}
+
+function query(params: Record<string, string | number | undefined | null>): string {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== null && v !== "") q.set(k, String(v));
+  const s = q.toString();
+  return s ? `?${s}` : "";
 }
 
 function isApiErrorBody(value: unknown): value is ApiErrorBody {
@@ -51,7 +75,7 @@ export async function parseError(response: Response): Promise<ApiError> {
   return new ApiError(response.status, "http_error", `Request failed with status ${response.status}.`);
 }
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+async function rawRequest(path: string, init: RequestInit = {}): Promise<Response> {
   const headers = new Headers(init.headers);
   headers.set("Accept", "application/json");
   const token = readToken();
@@ -64,7 +88,20 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     throw new ApiError(0, "network_error", "Cannot reach the backend. Is the API server running?");
   }
   if (!response.ok) throw await parseError(response);
+  return response;
+}
+
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const response = await rawRequest(path, init);
   return (await response.json()) as T;
+}
+
+function postJson<T>(path: string, body: unknown): Promise<T> {
+  return request<T>(path, {
+    method: "POST",
+    body: JSON.stringify(body),
+    headers: { "Content-Type": "application/json" },
+  });
 }
 
 export const api = {
@@ -81,4 +118,40 @@ export const api = {
     form.append("file", file, file.name);
     return request<ImageRegistration>("/api/images/register", { method: "POST", body: form });
   },
+
+  // offensive module
+  attackCatalog: () => request<AttackCatalog>("/api/attacks"),
+  runAttack: (category: string, imageId: string, operation: string, parameters: Record<string, unknown>) =>
+    postJson<Experiment>(`/api/attacks/${encodeURIComponent(category)}`, { image_id: imageId, operation, parameters }),
+  listExperiments: (params: { image_id?: string; attack_type?: string; execution_status?: string; limit?: number; offset?: number } = {}) =>
+    request<ExperimentList>(`/api/attacks/experiments${query(params)}`),
+  getExperiment: (id: string) => request<Experiment>(`/api/attacks/experiments/${encodeURIComponent(id)}`),
+  /** Download an experiment's output as a File, ready to be submitted for verification. */
+  experimentOutputFile: async (experiment: Experiment): Promise<File> => {
+    if (!experiment.output) throw new ApiError(404, "not_found", "This experiment produced no output file.");
+    const response = await rawRequest(experiment.output.download_url);
+    const blob = await response.blob();
+    const ext = (experiment.output.image_format ?? "bin").toLowerCase().replace("jpeg", "jpg");
+    return new File([blob], `experiment-${experiment.id.slice(0, 8)}.${ext}`, { type: blob.type });
+  },
+
+  // defensive module
+  verifyImage: (file: File, referenceImageId?: string | null) => {
+    const form = new FormData();
+    form.append("file", file, file.name);
+    if (referenceImageId) form.append("reference_image_id", referenceImageId);
+    return request<Verification>("/api/integrity/verify", { method: "POST", body: form });
+  },
+  listVerifications: (params: { classification?: string; reference_image_id?: string; limit?: number; offset?: number } = {}) =>
+    request<VerificationList>(`/api/integrity/records${query(params)}`),
+  getVerification: (id: string) => request<Verification>(`/api/integrity/records/${encodeURIComponent(id)}`),
+  verifyReference: (imageId: string) =>
+    request<ReferenceCheck>(`/api/integrity/verify-reference/${encodeURIComponent(imageId)}`, { method: "POST" }),
+
+  // reports & system
+  summary: () => request<Summary>("/api/reports/summary"),
+  systemInfo: () => request<SystemInfo>("/api/system/info"),
+  reportUrl: (kind: "experiments" | "verification", id: string, format: "html" | "json", download = false) =>
+    `/api/reports/${kind}/${encodeURIComponent(id)}${query({ format, download: download ? "true" : undefined })}`,
+  exportUrl: (kind: "experiments" | "verifications") => `/api/reports/export/${kind}.csv`,
 };

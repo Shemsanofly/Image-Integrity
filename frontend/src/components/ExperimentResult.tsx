@@ -1,0 +1,93 @@
+import { ArrowRight, Download, FileText, ShieldQuestion } from "lucide-react";
+import { Link } from "react-router-dom";
+import { formatBytes, formatDateTime } from "../lib/format";
+import { api } from "../services/api";
+import type { Experiment } from "../types/api";
+import { StatusBadge } from "./badges";
+import { buttonClass, DetailList, HashValue } from "./ui";
+
+function DetailValue({ value }: { value: unknown }) {
+  if (value === null || value === undefined) return <span className="text-slate-400">—</span>;
+  if (typeof value === "boolean") return <span>{value ? "yes" : "no"}</span>;
+  if (typeof value === "object") return <code className="break-all font-mono text-xs">{JSON.stringify(value)}</code>;
+  return <span>{String(value)}</span>;
+}
+
+export function ExperimentResult({ experiment }: { experiment: Experiment }) {
+  const e = experiment;
+  const output = e.output;
+  return (
+    <div className="space-y-5" data-testid="experiment-result">
+      <div className="flex flex-wrap items-center gap-3">
+        <StatusBadge value={e.execution_status} />
+        <span className="text-sm font-medium text-slate-800">
+          {e.attack_type} / {e.operation}
+        </span>
+        <span className="text-xs text-slate-500">{formatDateTime(e.created_at)}</span>
+      </div>
+      {e.error_message && (
+        <p className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">{e.error_message}</p>
+      )}
+
+      <DetailList
+        items={[
+          ["Experiment ID", <code key="id" className="font-mono text-xs">{e.id}</code>],
+          ["Original SHA-256", <HashValue key="o" value={e.original_sha256} />],
+          ["Modified SHA-256", e.modified_sha256 ? <HashValue key="m" value={e.modified_sha256} /> : "— (no output)"],
+          [
+            "Fingerprint",
+            e.hash_changed === null ? (
+              "—"
+            ) : e.hash_changed ? (
+              <span key="c" className="font-medium text-red-700">Changed: the output is a different file</span>
+            ) : (
+              <span key="c" className="font-medium text-slate-700">Unchanged: output is byte-identical to the original</span>
+            ),
+          ],
+          ["Output", output ? `${output.is_decodable ? output.image_format : "does not decode"} · ${formatBytes(output.file_size)}` : "none"],
+        ]}
+      />
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <figure>
+          <figcaption className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">Registered original</figcaption>
+          <img src={api.imageContentUrl(e.original_image_id)} alt="Registered original" className="max-h-64 w-full rounded border border-slate-200 bg-slate-100 object-contain" />
+        </figure>
+        <figure>
+          <figcaption className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">Attack output</figcaption>
+          {output?.is_decodable ? (
+            <img src={output.download_url} alt="Attack output" className="max-h-64 w-full rounded border border-slate-200 bg-slate-100 object-contain" />
+          ) : (
+            <div className="flex h-40 items-center justify-center rounded border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-sm text-slate-500">
+              {output ? "The output no longer decodes as an image (corrupted sample)." : "No output was produced."}
+            </div>
+          )}
+        </figure>
+      </div>
+
+      <details className="rounded border border-slate-200 bg-slate-50 p-3 text-sm">
+        <summary className="cursor-pointer font-medium text-slate-700">Parameters and result details</summary>
+        <div className="mt-3 space-y-4">
+          <pre className="overflow-x-auto font-mono text-xs">{JSON.stringify(e.parameters, null, 2)}</pre>
+          <DetailList items={Object.entries(e.result_details).map(([k, v]) => [k, <DetailValue key={k} value={v} />])} />
+        </div>
+      </details>
+
+      <div className="flex flex-wrap gap-2">
+        {output && (
+          <Link to={`/verify?experiment=${e.id}`} className={buttonClass("primary")}>
+            <ShieldQuestion className="h-4 w-4" /> Verify this output <ArrowRight className="h-4 w-4" />
+          </Link>
+        )}
+        {output && (
+          <a href={output.download_url} download className={buttonClass("secondary")}>
+            <Download className="h-4 w-4" /> Download output
+          </a>
+        )}
+        <a href={api.reportUrl("experiments", e.id, "html")} target="_blank" rel="noreferrer" className={buttonClass("secondary")}>
+          <FileText className="h-4 w-4" /> Report
+        </a>
+      </div>
+    </div>
+  );
+}

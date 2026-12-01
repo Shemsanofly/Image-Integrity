@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from pydantic import BaseModel, ConfigDict, Field
+
+if TYPE_CHECKING:
+    from app.models import AttackExperiment
 
 
 class AttackRequest(BaseModel):
@@ -69,3 +72,34 @@ class ExperimentListOut(BaseModel):
     total: int
     limit: int
     offset: int
+
+
+def experiment_out(exp: AttackExperiment) -> ExperimentOut:
+    version = exp.output_version
+    return ExperimentOut(
+        id=exp.id,
+        original_image_id=exp.original_image_id,
+        replacement_image_id=exp.replacement_image_id,
+        attack_type=exp.attack_type,
+        operation=exp.operation,
+        parameters=exp.parameters,
+        original_sha256=exp.original_sha256,
+        modified_sha256=exp.modified_sha256,
+        hash_changed=None if exp.modified_sha256 is None else exp.modified_sha256 != exp.original_sha256,
+        execution_status=exp.execution_status,
+        error_message=exp.error_message,
+        result_details=exp.result_details or {},
+        created_at=exp.created_at,
+        output=(
+            ExperimentOutputOut(
+                version_id=version.id,
+                sha256=version.sha256,
+                file_size=version.file_size,
+                image_format=version.image_format,
+                is_decodable=version.is_decodable,
+                download_url=f"/api/attacks/experiments/{exp.id}/output",
+            )
+            if version is not None
+            else None
+        ),
+    )

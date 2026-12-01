@@ -115,6 +115,18 @@ All three locations are configurable via environment variables (`.env.example`).
 | D26 | Difference images are rendered on demand, not stored | No extra storage or schema; always consistent with the stored files |
 | D27 | Pillow's process-wide `MAX_IMAGE_PIXELS` is never modified at request time; pixel limits are checked explicitly | Found by a test: the global leaked between callers |
 
+### 4.3 Decisions added in Milestone 4
+
+| # | Decision | Rationale |
+|---|---|---|
+| D28 | Reports are generated **on demand** from the database and stored files (JSON, printable HTML, CSV); they are not persisted in `storage/reports/` | Always consistent with the records, with no stale copies; the `reports/` area stays reserved for future archived exports |
+| D29 | HTML reports are self-contained: escaped values, images embedded as `data:` PNG thumbnails, strict CSP (`default-src 'none'; img-src data:`), no scripts | Safe to open, save, print and share outside the app; untrusted file names cannot inject markup |
+| D30 | CSV exports neutralise values starting with `= + - @` (tab, CR) | Prevents spreadsheet formula injection via user-controlled file names |
+| D31 | The attack form is generated from each operation's JSON Schema (`GET /api/attacks`); the server still validates | One source of truth for 20 operations; client checks only speed up feedback |
+| D32 | "Verify this output" downloads the experiment output in the browser and submits it as an upload | Exercises the real submission path (the same as a user uploading a file) instead of a privileged shortcut |
+| D33 | Settings are read-only server info plus a per-browser API token; server configuration stays in environment variables | Changing security limits at runtime from a browser would be an unnecessary attack surface |
+| D34 | UI acceptance test (Playwright) runs isolated servers on spare ports with a throwaway data directory | The §17 demonstration is repeatable, automated and cannot touch real data |
+
 ## 5. Reference resolution and classification (designed now, implemented in M3)
 
 Order used when a file is submitted for verification:
@@ -149,3 +161,4 @@ Order used when a file is submitted for verification:
 * Milestone 1 — `docs/milestones/milestone-1.md`
 * Milestone 2 — `docs/milestones/milestone-2.md` (attack catalogue: `docs/OFFENSIVE_ENGINE.md`)
 * Milestone 3 — `docs/milestones/milestone-3.md` (pipeline and evidence: `docs/DEFENSIVE_ENGINE.md`)
+* Milestone 4 — `docs/milestones/milestone-4.md` (integration, UI, reports, acceptance test)

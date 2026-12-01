@@ -1,0 +1,141 @@
+import { FlaskConical, ShieldQuestion, Upload } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { ClassificationBadge } from "../components/badges";
+import { ImageSelect } from "../components/ImageSelect";
+import { buttonClass, Card, DetailList, EmptyState, ErrorAlert, InfoNote, PageHeader, Spinner } from "../components/ui";
+import { useAsync } from "../hooks/useAsync";
+import { formatBytes, formatDateTime } from "../lib/format";
+import { api } from "../services/api";
+
+export default function VerifyPage() {
+  const [params] = useSearchParams();
+  const experimentId = params.get("experiment");
+  const navigate = useNavigate();
+  const images = useAsync(() => api.listImages(200, 0), []);
+  const recent = useAsync(() => api.listVerifications({ limit: 10 }), []);
+  const [file, setFile] = useState<File | null>(null);
+  const [source, setSource] = useState<string | null>(null);
+  const [reference, setReference] = useState(params.get("reference") ?? "");
+  const [loadingFile, setLoadingFile] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+
+  useEffect(() => {
+    if (!experimentId) return;
+    let active = true;
+    setLoadingFile(true);
+    api
+      .getExperiment(experimentId)
+      .then((exp) => api.experimentOutputFile(exp).then((f) => ({ exp, f })))
+      .then(({ exp, f }) => {
+        if (!active) return;
+        setFile(f);
+        setSource(`Output of experiment ${exp.attack_type} / ${exp.operation} (${exp.id.slice(0, 8)})`);
+      })
+      .catch((err: unknown) => active && setError(err instanceof Error ? err : new Error(String(err))))
+      .finally(() => active && setLoadingFile(false));
+    return () => {
+      active = false;
+    };
+  }, [experimentId]);
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!file) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      const result = await api.verifyImage(file, reference || null);
+      navigate(`/verify/records/${result.id}`);
+    } catch (err) {
+      setError(err instanceof Error ? err : new Error(String(err)));
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title="Verify an image"
+        description="Submit a file to check it against the trusted references. The result is based on SHA-256 comparison with a digitally signed reference; visual and metadata comparisons are shown as supporting evidence only."
+      />
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Card title="Submission">
+          <form onSubmit={submit} className="space-y-5">
+            <label htmlFor="verify-file" className="flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed border-slate-300 px-6 py-8 text-center hover:border-slate-400">
+              <Upload className="mb-2 h-7 w-7 text-slate-400" />
+              <span className="text-sm font-medium text-slate-700">Choose the file to verify</span>
+              <span className="mt-1 text-xs text-slate-500">Any file is accepted; invalid files are recorded as INVALID_FILE.</span>
+              <input
+                id="verify-file"
+                type="file"
+                className="sr-only"
+                onChange={(e) => {
+                  setFile(e.target.files?.[0] ?? null);
+                  setSource("Uploaded from this computer");
+                }}
+              />
+            </label>
+            {loadingFile && <Spinner label="Loading experiment output…" />}
+            {file && (
+              <DetailList
+                items={[
+                  ["File", file.name],
+                  ["Size", formatBytes(file.size)],
+                  ["Source", source ?? "—"],
+                ]}
+              />
+            )}
+            <div>
+              <label htmlFor="verify-reference" className="mb-1 block text-sm font-medium text-slate-700">Expected reference (optional)</label>
+              {images.data && (
+                <ImageSelect id="verify-reference" images={images.data.items} value={reference} onChange={setReference} placeholder="Automatic: find by fingerprint" />
+              )}
+              <p className="mt-1 text-xs text-slate-500">
+                Select the image this file is supposed to be to detect a modification or replacement made outside the lab. Automatic
+                lookup only finds exact fingerprints and outputs of recorded experiments.
+              </p>
+            </div>
+            {error && <ErrorAlert error={error} title="Verification not performed" />}
+            <button type="submit" disabled={!file || submitting} className={buttonClass("primary")}>
+              <ShieldQuestion className="h-4 w-4" />
+              {submitting ? "Verifying…" : "Verify integrity"}
+            </button>
+          </form>
+        </Card>
+
+        <div className="space-y-6">
+          <InfoNote>
+            <p>
+              <strong>AUTHENTIC</strong> means the bytes are identical to a registered file whose signed reference is valid. It does not
+              mean the file is safe or that its content is truthful. This tool is not a malware scanner.
+            </p>
+          </InfoNote>
+          <Card title="Recent verifications" actions={<Link to="/reports" className="text-xs text-teal-700 hover:underline">All records</Link>}>
+            {recent.loading && <Spinner />}
+            {recent.error && <ErrorAlert error={recent.error} />}
+            {recent.data && recent.data.items.length === 0 && (
+              <EmptyState>
+                No verifications yet. Try the <Link to="/lab" className="text-teal-700 hover:underline"><FlaskConical className="inline h-3.5 w-3.5" /> lab</Link> first.
+              </EmptyState>
+            )}
+            {recent.data && recent.data.items.length > 0 && (
+              <ul className="divide-y divide-slate-100">
+                {recent.data.items.map((r) => (
+                  <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+                    <Link to={`/verify/records/${r.id}`} className="max-w-[16rem] truncate text-teal-700 hover:underline">{r.submitted_filename}</Link>
+                    <span className="flex items-center gap-3">
+                      <ClassificationBadge value={r.classification} />
+                      <span className="text-xs text-slate-500">{formatDateTime(r.verified_at)}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}

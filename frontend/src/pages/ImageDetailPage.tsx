@@ -1,6 +1,8 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, FlaskConical, ShieldCheck, ShieldQuestion } from "lucide-react";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Card, DetailList, ErrorAlert, HashValue, PageHeader, Spinner } from "../components/ui";
+import { buttonClass, Card, DetailList, ErrorAlert, HashValue, PageHeader, Spinner } from "../components/ui";
+import type { ReferenceCheck } from "../types/api";
 import { useAsync } from "../hooks/useAsync";
 import { formatBytes, formatDateTime, prettyJson, shortHash } from "../lib/format";
 import { api } from "../services/api";
@@ -9,6 +11,21 @@ export default function ImageDetailPage() {
   const { imageId = "" } = useParams();
   const image = useAsync(() => api.getImage(imageId), [imageId]);
   const versions = useAsync(() => api.getImageVersions(imageId), [imageId]);
+  const [check, setCheck] = useState<ReferenceCheck | null>(null);
+  const [checkError, setCheckError] = useState<Error | null>(null);
+  const [checking, setChecking] = useState(false);
+
+  const runCheck = async () => {
+    setChecking(true);
+    setCheckError(null);
+    try {
+      setCheck(await api.verifyReference(imageId));
+    } catch (err) {
+      setCheckError(err instanceof Error ? err : new Error(String(err)));
+    } finally {
+      setChecking(false);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -20,6 +37,34 @@ export default function ImageDetailPage() {
       {image.data && (
         <>
           <PageHeader title={image.data.original_filename} description={`Image ID ${image.data.id}`} />
+          <div className="flex flex-wrap gap-2">
+            <Link to={`/lab?image=${image.data.id}`} className={buttonClass("secondary")}>
+              <FlaskConical className="h-4 w-4" /> Open in offensive lab
+            </Link>
+            <Link to={`/verify?reference=${image.data.id}`} className={buttonClass("secondary")}>
+              <ShieldQuestion className="h-4 w-4" /> Verify a file against this image
+            </Link>
+            <button type="button" onClick={runCheck} disabled={checking} className={buttonClass("secondary")}>
+              <ShieldCheck className="h-4 w-4" /> {checking ? "Checking…" : "Check reference signature"}
+            </button>
+          </div>
+          {checkError && <ErrorAlert error={checkError} />}
+          {check && (
+            <div
+              role="status"
+              data-testid="reference-check"
+              className={`rounded-md border p-4 text-sm ${check.trusted ? "border-teal-200 bg-teal-50 text-teal-900" : "border-red-200 bg-red-50 text-red-900"}`}
+            >
+              <p className="font-medium">
+                {check.trusted ? "Trusted reference: signature valid and consistent with the database." : "Reference NOT trusted."}
+              </p>
+              {check.reasons.length > 0 && <ul className="mt-2 list-disc pl-5">{check.reasons.map((r) => <li key={r}>{r}</li>)}</ul>}
+              <p className="mt-2 text-xs">
+                Signing key {check.signing_key_id ?? "—"} (trusted key {check.trusted_key_id}) · stored original{" "}
+                {check.stored_original_intact ? "intact" : "does NOT match its fingerprint"}
+              </p>
+            </div>
+          )}
           <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <Card title="Registered original">
               <img
@@ -76,8 +121,9 @@ export default function ImageDetailPage() {
             {versions.error && <ErrorAlert error={versions.error} />}
             {versions.data && versions.data.length === 0 && (
               <p className="text-sm text-slate-500">
-                No modified versions have been produced from this image. Versions are copies created by offensive
-                experiments; the registered original is never changed.
+                No modified versions have been produced from this image. Versions are copies created in the{" "}
+                <Link to={`/lab?image=${imageId}`} className="text-teal-700 hover:underline">offensive lab</Link>; the registered
+                original is never changed.
               </p>
             )}
             {versions.data && versions.data.length > 0 && (

@@ -16,7 +16,7 @@ from app.core.image_validation import SUPPORTED_FORMATS
 from app.models import Classification, VerificationRecord
 from app.models._common import utcnow
 from app.schemas.image import ErrorResponse
-from app.schemas.integrity import ReferenceVerificationOut, VerificationLinks, VerificationListOut, VerificationOut
+from app.schemas.integrity import ReferenceVerificationOut, VerificationListOut, VerificationOut, verification_out
 from app.services.verification import VerificationService, VerificationSettings
 
 router = APIRouter(prefix="/api/integrity", tags=["Defensive module"])
@@ -33,30 +33,6 @@ def _service(services: AppServices, db) -> VerificationService:
             max_upload_bytes=services.settings.max_upload_bytes,
             max_pixels=services.settings.max_image_pixels,
             decode_limits=services.decode_limits,
-        ),
-    )
-
-
-def verification_out(record: VerificationRecord) -> VerificationOut:
-    details = record.verification_details or {}
-    comparison = details.get("comparison") or {}
-    base = f"/api/integrity/records/{record.id}"
-    return VerificationOut(
-        id=record.id,
-        classification=record.classification,
-        explanation=details.get("explanation", ""),
-        signature_status=record.signature_status,
-        submitted_filename=record.submitted_filename,
-        submitted_sha256=record.submitted_sha256,
-        submitted_file_size=record.submitted_file_size,
-        reference_image_id=record.reference_image_id,
-        processing_time_ms=record.processing_time_ms,
-        verified_at=record.verified_at,
-        details=details,
-        links=VerificationLinks(
-            submission=f"{base}/submission",
-            reference_content=f"/api/images/{record.reference_image_id}/content" if record.reference_image_id else None,
-            difference_image=f"{base}/difference" if comparison.get("difference_image_available") else None,
         ),
     )
 

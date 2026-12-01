@@ -15,7 +15,7 @@ is submitted again.
 | 1. Foundation: storage, SHA-256, validation, signed registration, frontend scaffold | **Done** ([report](docs/milestones/milestone-1.md)) |
 | 2. Offensive engine (pixel, geometric, replacement, metadata, compression, binary attacks) | **Done** ([report](docs/milestones/milestone-2.md), [catalogue](docs/OFFENSIVE_ENGINE.md)) |
 | 3. Defensive engine (verification, classification, evidence) | **Done** ([report](docs/milestones/milestone-3.md), [details](docs/DEFENSIVE_ENGINE.md)) |
-| 4. Integration (lab UI, verification UI, comparison, reports, dashboard) | Not started |
+| 4. Integration (lab UI, verification UI, comparison, reports, dashboard) | **Done** ([report](docs/milestones/milestone-4.md)) |
 | 5. Evaluation (labelled dataset, metrics) | Not started |
 | 6. Academic documentation | Not started (plan in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)) |
 
@@ -66,12 +66,31 @@ cd backend && .venv/bin/uvicorn app.main:create_app --factory --host 127.0.0.1 -
 cd frontend && npm ci && npm run dev
 ```
 
+### Using the application
+
+| Page | Purpose |
+|---|---|
+| Dashboard | Totals, verification results by classification, attack statistics, recent activity |
+| Register Image | Upload an image; see its SHA-256, detected format and signed reference |
+| Registered Images | Browse originals, check a reference's signature, see modified versions |
+| Offensive Lab | Pick an image, category and operation; set parameters; run on a copy; compare before/after fingerprints |
+| Verify Image | Upload any file (or "Verify this output" from the lab), optionally choose the expected reference; see the classification and evidence |
+| Reports | Verification and experiment history with filters, printable per-record reports, CSV export |
+| Settings | API token for this browser, server configuration, public key, technical limitations |
+
 ### Tests
 
 Run everything (backend pytest, frontend type-check, frontend unit tests, production build):
 
 ```bash
 ./scripts/test.sh
+```
+
+Run the browser acceptance test of the complete demonstration (§17). It starts its own isolated servers. The
+first time on a new machine, install the browser with `cd frontend && npx playwright install chromium`.
+
+```bash
+./scripts/run_e2e.sh
 ```
 
 Or run the backend tests on their own:
@@ -94,8 +113,8 @@ Important ones:
 | `IIS_MAX_IMAGE_PIXELS` | 50,000,000 | Decompression-bomb limit; also caps attack output dimensions |
 | `IIS_MAX_ATTACK_OUTPUT_BYTES` | 100 MiB | Largest file an attack may produce |
 
-The frontend reads an optional API token from the browser's `localStorage` key `iis.apiToken`. A settings
-page for entering it is planned for Milestone 4.
+If `IIS_API_TOKEN` is set, enter the same token on the frontend's Settings page; it is stored only in that
+browser.
 
 ## API
 
@@ -119,6 +138,11 @@ page for entering it is planned for Milestone 4.
 | `GET` | `/api/integrity/records/{id}/submission` | The submitted file as received (invalid files only as a download) |
 | `GET` | `/api/integrity/records/{id}/difference` | Difference image (PNG), when available |
 | `POST` | `/api/integrity/verify-reference/{image_id}` | Check a trusted reference's signature and consistency |
+| `GET` | `/api/reports/summary` | Dashboard statistics and recent activity |
+| `GET` | `/api/reports/experiments/{id}` | Experiment report (`format=json\|html`, `download=true`) incl. verifications of its output |
+| `GET` | `/api/reports/verification/{id}` | Verification report with evidence (`format=json\|html`, `download=true`) |
+| `GET` | `/api/reports/export/{experiments,verifications}.csv` | Full history export |
+| `GET` | `/api/system/info` | Read-only configuration (limits, formats, key ID, schema version) |
 
 Errors use one envelope: `{"error": {"code": "...", "message": "...", "details": {...}}}`.
 Status codes used: 201, 401, 404, 409 (duplicate), 413 (too large), 415 (unsupported format), 422 (invalid image
@@ -136,11 +160,12 @@ backend/
     offensive/   attack operations (pure functions over in-memory bytes) and container editing
     models/      ORM models (complete schema)
     schemas/     Pydantic API schemas
-    services/    use cases (registration, attacks, verification, audit)
+    services/    use cases (registration, attacks, verification, reports, audit)
     main.py      application factory
   tests/         pytest suite
 frontend/
   src/ components/ pages/ services/ hooks/ types/ lib/
+  e2e/           Playwright acceptance test and its fixture images
 docs/            implementation plan, key management, milestone reports
 scripts/         setup, run and test helpers
 ```

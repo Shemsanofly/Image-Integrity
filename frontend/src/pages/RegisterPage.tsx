@@ -220,9 +220,14 @@ function RegistrationResult({ result, localHash }: { result: ImageRegistration; 
         <code className="block break-all font-mono text-slate-800">{ref.digital_signature}</code>
       </details>
 
-      <Link to={`/images/${image.id}`} className="inline-block text-sm text-teal-700 hover:underline">
-        Open image record
-      </Link>
+      <div className="flex flex-wrap gap-4 text-sm">
+        <Link to={`/images/${image.id}`} className="text-teal-700 hover:underline">
+          Open image record
+        </Link>
+        <Link to={`/lab?image=${image.id}`} className="text-teal-700 hover:underline">
+          Open in offensive lab
+        </Link>
+      </div>
     </div>
   );
 }
