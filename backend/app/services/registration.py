@@ -109,6 +109,7 @@ class RegistrationService:
                 width=info.width,
                 height=info.height,
                 registered_at=registered_at,
+                perceptual_hash=info.perceptual_hash,
             )
             reference = TrustedReference(
                 image_id=image_id,

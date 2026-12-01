@@ -95,11 +95,15 @@ ALPHA_MODES = {"RGBA", "LA", "PA", "RGBa", "La"}
 
 
 def open_image(source: SourceImage, max_pixels: int) -> Image.Image:
-    """Decode the first frame of a registered image (allow-listed formats only)."""
-    Image.MAX_IMAGE_PIXELS = max_pixels
+    """Decode the first frame of a registered image (allow-listed formats only).
+
+    The pixel limit is checked explicitly instead of changing Pillow's process-wide MAX_IMAGE_PIXELS.
+    """
     with warnings.catch_warnings():
         warnings.simplefilter("error", Image.DecompressionBombWarning)
         img = Image.open(io.BytesIO(source.data), formats=list(SUPPORTED_FORMATS))
+        if img.width * img.height > max_pixels:
+            raise AttackPreconditionError(f"Image exceeds the pixel limit of {max_pixels}.")
         img.load()
     return img
 

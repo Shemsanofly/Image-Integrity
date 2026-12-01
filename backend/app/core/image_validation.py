@@ -65,6 +65,8 @@ class DecodedImageInfo:
     mode: str
     frames: int
     has_exif: bool
+    perceptual_hash: str | None = None
+    metadata: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -148,4 +150,6 @@ def validate_image_file(path: Path, head: bytes, limits: DecodeLimits) -> Decode
         mode=str(result["mode"]),
         frames=int(result.get("frames", 1)),
         has_exif=bool(result.get("has_exif", False)),
+        perceptual_hash=result.get("perceptual_hash"),
+        metadata=result.get("metadata"),
     )

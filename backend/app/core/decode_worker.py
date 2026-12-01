@@ -10,7 +10,8 @@ Usage::
 
 Writes exactly one JSON object to stdout:
 
-    {"ok": true,  "format": "PNG", "width": 10, "height": 10, "mode": "RGB", "frames": 1, "has_exif": false}
+    {"ok": true,  "format": "PNG", "width": 10, "height": 10, "mode": "RGB", "frames": 1, "has_exif": false,
+     "perceptual_hash": "<16 hex chars>", "metadata": {...}}
     {"ok": false, "error": "decode_error" | "decompression_bomb" | "format_not_allowed" | "resource_limit",
      "message": "..."}
 """
@@ -36,6 +37,76 @@ def _apply_resource_limits(memory_limit_mb: int, cpu_seconds: int) -> None:
             resource.setrlimit(rlimit, (value, value))
         except (ValueError, OSError):  # pragma: no cover - platform refuses; keep other limits
             pass
+
+
+# TIFF/EXIF tags describing file structure rather than descriptive metadata; omitted from the summary.
+_STRUCTURAL_TAGS = {
+    256, 257, 258, 259, 262, 273, 277, 278, 279, 284, 317, 322, 323, 324, 325, 330, 338, 339, 513, 514,
+    34665, 34853, 40965,
+}
+_MAX_TAGS = 120
+_MAX_VALUE_CHARS = 200
+
+
+def _describe(value) -> str:
+    if isinstance(value, bytes):
+        return f"<{len(value)} bytes>"
+    text = str(value).replace("\x00", "").strip()
+    return text[:_MAX_VALUE_CHARS]
+
+
+def _metadata_summary(img) -> dict:
+    """Readable summary of descriptive metadata, extracted inside the sandboxed worker."""
+    from PIL import ExifTags
+
+    exif_out: dict[str, str] = {}
+    exif = img.getexif()
+    sources = [("", dict(exif.items()))]
+    for ifd_tag, prefix in ((0x8769, "ExifIFD:"), (0x8825, "GPS:")):
+        try:
+            sources.append((prefix, dict(exif.get_ifd(ifd_tag).items())))
+        except Exception:  # noqa: BLE001 - malformed sub-IFD: skip it
+            pass
+    for prefix, items in sources:
+        names = ExifTags.GPSTAGS if prefix == "GPS:" else ExifTags.TAGS
+        for tag, value in items.items():
+            if len(exif_out) >= _MAX_TAGS:
+                break
+            if not prefix and tag in _STRUCTURAL_TAGS:
+                continue
+            exif_out[prefix + names.get(tag, f"0x{tag:04X}")] = _describe(value)
+
+    text = {
+        str(k)[:80]: _describe(v)
+        for k, v in list(img.info.items())[:_MAX_TAGS]
+        if isinstance(v, str) and k not in ("transparency",)
+    }
+    comment = img.info.get("comment")
+    if isinstance(comment, bytes) and comment:
+        text["comment"] = comment.decode("latin-1")[:_MAX_VALUE_CHARS]
+    icc = img.info.get("icc_profile")
+    xmp = img.info.get("xmp")
+    dpi = img.info.get("dpi")
+    return {
+        "exif": exif_out,
+        "text": text,
+        "icc_profile_bytes": len(icc) if isinstance(icc, bytes) and icc else None,
+        "xmp_bytes": len(xmp) if isinstance(xmp, (bytes, str)) and xmp else None,
+        "dpi": [round(float(d), 2) for d in dpi] if isinstance(dpi, tuple) and len(dpi) == 2 else None,
+    }
+
+
+def _difference_hash(img) -> str:
+    """64-bit dHash of the first frame: a *perceptual* fingerprint, not a cryptographic one."""
+    from PIL import Image
+
+    small = img.convert("L").resize((9, 8), Image.Resampling.LANCZOS)
+    px = small.tobytes()
+    bits = 0
+    for row in range(8):
+        for col in range(8):
+            bits = (bits << 1) | (px[row * 9 + col] > px[row * 9 + col + 1])
+    return f"{bits:016x}"
 
 
 def _emit(payload: dict) -> None:
@@ -69,6 +140,11 @@ def main(argv: list[str]) -> int:
             img.load()  # full decode of the first frame
             has_exif = bool(img.getexif())
             mode = img.mode
+            perceptual_hash = _difference_hash(img)
+            try:
+                metadata = _metadata_summary(img)
+            except Exception as exc:  # noqa: BLE001 - metadata is supplementary; never fail validation on it
+                metadata = {"error": f"metadata could not be read: {type(exc).__name__}"}
     except (Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
         _emit({"ok": False, "error": "decompression_bomb", "message": str(exc)[:300]})
         return 0
@@ -92,6 +168,8 @@ def main(argv: list[str]) -> int:
             "mode": mode,
             "frames": frames,
             "has_exif": has_exif,
+            "perceptual_hash": perceptual_hash,
+            "metadata": metadata,
         }
     )
     return 0

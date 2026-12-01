@@ -14,7 +14,7 @@ is submitted again.
 |---|---|
 | 1. Foundation: storage, SHA-256, validation, signed registration, frontend scaffold | **Done** ([report](docs/milestones/milestone-1.md)) |
 | 2. Offensive engine (pixel, geometric, replacement, metadata, compression, binary attacks) | **Done** ([report](docs/milestones/milestone-2.md), [catalogue](docs/OFFENSIVE_ENGINE.md)) |
-| 3. Defensive engine (verification, classification, evidence) | Not started |
+| 3. Defensive engine (verification, classification, evidence) | **Done** ([report](docs/milestones/milestone-3.md), [details](docs/DEFENSIVE_ENGINE.md)) |
 | 4. Integration (lab UI, verification UI, comparison, reports, dashboard) | Not started |
 | 5. Evaluation (labelled dataset, metrics) | Not started |
 | 6. Academic documentation | Not started (plan in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)) |
@@ -113,6 +113,12 @@ page for entering it is planned for Milestone 4.
 | `GET` | `/api/attacks/experiments` | List experiments (`image_id`, `attack_type`, `execution_status`, `limit`, `offset`) |
 | `GET` | `/api/attacks/experiments/{id}` | One experiment record |
 | `GET` | `/api/attacks/experiments/{id}/output` | The produced file (undecodable outputs served as a download, never rendered) |
+| `POST` | `/api/integrity/verify` | Verify an image (multipart `file`, optional `reference_image_id`) → AUTHENTIC / MODIFIED / UNKNOWN / REFERENCE_UNTRUSTED / INVALID_FILE with evidence |
+| `GET` | `/api/integrity/records` | List verification records (`classification`, `reference_image_id`, `limit`, `offset`) |
+| `GET` | `/api/integrity/records/{id}` | One verification record with full evidence |
+| `GET` | `/api/integrity/records/{id}/submission` | The submitted file as received (invalid files only as a download) |
+| `GET` | `/api/integrity/records/{id}/difference` | Difference image (PNG), when available |
+| `POST` | `/api/integrity/verify-reference/{image_id}` | Check a trusted reference's signature and consistency |
 
 Errors use one envelope: `{"error": {"code": "...", "message": "...", "details": {...}}}`.
 Status codes used: 201, 401, 404, 409 (duplicate), 413 (too large), 415 (unsupported format), 422 (invalid image
@@ -126,11 +132,11 @@ backend/
     api/         HTTP routes and dependencies
     core/        config, hashing, storage, upload validation, isolated decode worker, middleware
     database/    SQLAlchemy engine/session
-    defensive/   Ed25519 signing, canonical trusted-reference records
+    defensive/   signing, canonical records, reference verification, classification, comparison
     offensive/   attack operations (pure functions over in-memory bytes) and container editing
     models/      ORM models (complete schema)
     schemas/     Pydantic API schemas
-    services/    use cases (registration, attacks, audit)
+    services/    use cases (registration, attacks, verification, audit)
     main.py      application factory
   tests/         pytest suite
 frontend/
@@ -141,8 +147,9 @@ scripts/         setup, run and test helpers
 
 ### Upgrading a development database
 
-The schema has a version number. If the backend refuses to start with "Database schema version … does not
-match", the database comes from an earlier milestone. Back it up if needed, then run:
+The schema has a version number. Milestone 2 databases (version 2) are upgraded automatically, without data
+loss. If the backend refuses to start with "Database schema version … cannot be migrated automatically",
+the database comes from Milestone 1. Back it up if needed, then run:
 
 ```bash
 ./scripts/reset_dev_data.sh

@@ -34,6 +34,9 @@ class Image(Base):
     width: Mapped[int] = mapped_column(Integer, nullable=False)
     height: Mapped[int] = mapped_column(Integer, nullable=False)
     registered_at: Mapped[datetime] = mapped_column(UTCDateTime, nullable=False, default=utcnow, index=True)
+    # 64-bit dHash (hex). A similarity *hint* only: it is not part of the signed record and never affects
+    # an integrity classification.
+    perceptual_hash: Mapped[str | None] = mapped_column(String(16), nullable=True)
 
     trusted_reference: Mapped[TrustedReference | None] = relationship(
         back_populates="image", uselist=False, cascade="all, delete-orphan"

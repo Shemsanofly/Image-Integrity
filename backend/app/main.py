@@ -10,21 +10,23 @@ from __future__ import annotations
 import logging
 
 from fastapi import FastAPI, Request
+from sqlalchemy import select
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.api import attacks, images, system
+from app.api import attacks, images, integrity, system
 from app.api.deps import AppServices
 from app.core.config import Settings, get_settings
 from app.core.errors import AppError
-from app.core.image_validation import DecodeLimits
+from app.core.image_validation import DecodeLimits, decode_isolated
 from app.core.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
 from app.core.storage import StorageService
 from app.database.session import create_session_factory, create_sqlite_engine, init_database
 from app.defensive.signing import ReferenceSigner
+from app.models import Image
 
 logger = logging.getLogger("app")
 
@@ -53,7 +55,7 @@ def build_services(settings: Settings) -> AppServices:
         auto_generate=settings.auto_generate_signing_key,
         public_key_path=settings.signing_public_key_path,
     )
-    return AppServices(
+    services = AppServices(
         settings=settings,
         session_factory=create_session_factory(engine),
         storage=storage,
@@ -65,6 +67,26 @@ def build_services(settings: Settings) -> AppServices:
             cpu_limit_seconds=settings.decode_cpu_limit_seconds,
         ),
     )
+    backfill_perceptual_hashes(services)
+    return services
+
+
+def backfill_perceptual_hashes(services: AppServices) -> int:
+    """Compute missing perceptual hashes (images registered before schema v3), using the isolated decoder."""
+    filled = 0
+    with services.session_factory() as db:
+        for image in db.scalars(select(Image).where(Image.perceptual_hash.is_(None))).all():
+            try:
+                result = decode_isolated(services.storage.resolve(image.file_path), services.decode_limits)
+            except AppError:
+                continue
+            if result.get("ok") and result.get("perceptual_hash"):
+                image.perceptual_hash = result["perceptual_hash"]
+                filled += 1
+        db.commit()
+    if filled:
+        logger.info("Backfilled perceptual hashes for %d registered image(s).", filled)
+    return filled
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -121,4 +143,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(system.router)
     app.include_router(images.router)
     app.include_router(attacks.router)
+    app.include_router(integrity.router)
     return app

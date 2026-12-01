@@ -103,6 +103,18 @@ All three locations are configurable via environment variables (`.env.example`).
 | D19 | Random operations (noise, corruption) take a seed; a generated seed is written back into the recorded parameters | Every experiment is reproducible from its record |
 | D20 | Registered originals are re-hashed before each attack | Detects tampering with the trusted store itself (audit event `ORIGINAL_INTEGRITY_FAILURE`) |
 
+### 4.2 Decisions added in Milestone 3
+
+| # | Decision | Rationale |
+|---|---|---|
+| D21 | Schema v3 adds `images.perceptual_hash`; a **data-preserving** migration v2→v3 with a backfill through the isolated decoder | Milestone 2 data survives the upgrade; v0 (Milestone 1) databases are still refused |
+| D22 | The isolated worker also computes the dHash and the metadata summary | All parsing of untrusted files stays in the sandboxed process |
+| D23 | Invalid submissions are *recorded* as INVALID_FILE (unlike registration, which rejects with 415/422) | A verification attempt is evidence even when the file is bad |
+| D24 | Classification is a small pure function with fixed precedence; evidence is computed separately and is not an input | Makes "evidence never overrides the hash" structural, and testable as a table |
+| D25 | Lab-version resolution is allowed but labelled (`resolution: lab_version`) with a note | Honest about what a hash can and cannot link; evaluation can separate it from explicit-reference results |
+| D26 | Difference images are rendered on demand, not stored | No extra storage or schema; always consistent with the stored files |
+| D27 | Pillow's process-wide `MAX_IMAGE_PIXELS` is never modified at request time; pixel limits are checked explicitly | Found by a test: the global leaked between callers |
+
 ## 5. Reference resolution and classification (designed now, implemented in M3)
 
 Order used when a file is submitted for verification:
@@ -136,3 +148,4 @@ Order used when a file is submitted for verification:
 
 * Milestone 1 — `docs/milestones/milestone-1.md`
 * Milestone 2 — `docs/milestones/milestone-2.md` (attack catalogue: `docs/OFFENSIVE_ENGINE.md`)
+* Milestone 3 — `docs/milestones/milestone-3.md` (pipeline and evidence: `docs/DEFENSIVE_ENGINE.md`)
