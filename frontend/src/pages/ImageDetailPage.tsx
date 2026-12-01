@@ -81,10 +81,12 @@ export default function ImageDetailPage() {
               </p>
             )}
             {versions.data && versions.data.length > 0 && (
+              <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
                   <tr>
-                    <th className="py-2 pr-4 font-medium">Version</th>
+                    <th className="py-2 pr-4 font-medium">Attack</th>
+                    <th className="py-2 pr-4 font-medium">Status</th>
                     <th className="py-2 pr-4 font-medium">Format</th>
                     <th className="py-2 pr-4 font-medium">Size</th>
                     <th className="py-2 pr-4 font-medium">SHA-256</th>
@@ -94,15 +96,34 @@ export default function ImageDetailPage() {
                 <tbody className="divide-y divide-slate-100">
                   {versions.data.map((v) => (
                     <tr key={v.id}>
-                      <td className="py-2 pr-4 font-mono text-xs">{shortHash(v.id, 8)}</td>
+                      <td className="py-2 pr-4">
+                        {v.attack_type ? (
+                          <span>
+                            <span className="text-slate-500">{v.attack_type} / </span>
+                            {v.operation}
+                          </span>
+                        ) : (
+                          <span className="font-mono text-xs">{shortHash(v.id, 8)}</span>
+                        )}
+                      </td>
+                      <td className="py-2 pr-4 text-xs font-medium">{v.execution_status ?? "—"}</td>
                       <td className="py-2 pr-4">{v.is_decodable ? v.image_format : "undecodable"}</td>
                       <td className="py-2 pr-4">{formatBytes(v.file_size).split(" (")[0]}</td>
-                      <td className="py-2 pr-4 font-mono text-xs">{shortHash(v.sha256, 16)}</td>
-                      <td className="py-2">{formatDateTime(v.created_at)}</td>
+                      <td className="py-2 pr-4 font-mono text-xs" title={v.sha256}>
+                        {v.content_url ? (
+                          <a href={v.content_url} className="text-teal-700 hover:underline" target="_blank" rel="noreferrer">
+                            {shortHash(v.sha256, 16)}
+                          </a>
+                        ) : (
+                          shortHash(v.sha256, 16)
+                        )}
+                      </td>
+                      <td className="py-2 whitespace-nowrap">{formatDateTime(v.created_at)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </Card>
         </>

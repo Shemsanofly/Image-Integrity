@@ -67,6 +67,10 @@ class ImageVersionOut(BaseModel):
     image_format: str | None
     is_decodable: bool
     created_at: datetime
+    attack_type: str | None = None
+    operation: str | None = None
+    execution_status: str | None = None
+    content_url: str | None = None
 
 
 class PublicKeyOut(BaseModel):

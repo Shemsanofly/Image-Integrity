@@ -8,6 +8,7 @@ from typing import Annotated
 from fastapi import APIRouter, File, Query, UploadFile, status
 from fastapi.responses import FileResponse
 from sqlalchemy import func, select
+from sqlalchemy.orm import selectinload
 
 from app.api.deps import DbDep, ServicesDep, WriteAccess
 from app.core.errors import NotFoundError
@@ -115,9 +116,19 @@ def list_image_versions(db: DbDep, image_id: uuid.UUID) -> list[ImageVersionOut]
     rows = db.scalars(
         select(ImageVersion)
         .where(ImageVersion.original_image_id == image.id)
+        .options(selectinload(ImageVersion.experiment))
         .order_by(ImageVersion.created_at.desc())
     ).all()
-    return [ImageVersionOut.model_validate(r) for r in rows]
+    out = []
+    for row in rows:
+        item = ImageVersionOut.model_validate(row)
+        if row.experiment is not None:
+            item.attack_type = row.experiment.attack_type
+            item.operation = row.experiment.operation
+            item.execution_status = row.experiment.execution_status
+            item.content_url = f"/api/attacks/experiments/{row.experiment.id}/output"
+        out.append(item)
+    return out
 
 
 @router.get(

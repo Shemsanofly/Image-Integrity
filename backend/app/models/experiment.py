@@ -42,6 +42,8 @@ class AttackExperiment(Base):
     modified_sha256: Mapped[str | None] = mapped_column(SHA256_STR, nullable=True)
     execution_status: Mapped[str] = mapped_column(String(20), nullable=False)
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Observed outcome (output dimensions/format, decodability, timing, notes). Parameters hold the inputs.
+    result_details: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, nullable=False, default=utcnow, index=True)
 
     output_version: Mapped[ImageVersion | None] = relationship(back_populates="experiment", uselist=False)

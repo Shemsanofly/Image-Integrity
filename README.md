@@ -13,7 +13,7 @@ is submitted again.
 | Milestone | Status |
 |---|---|
 | 1. Foundation: storage, SHA-256, validation, signed registration, frontend scaffold | **Done** ([report](docs/milestones/milestone-1.md)) |
-| 2. Offensive engine (pixel, geometric, replacement, metadata, compression, binary attacks) | Not started |
+| 2. Offensive engine (pixel, geometric, replacement, metadata, compression, binary attacks) | **Done** ([report](docs/milestones/milestone-2.md), [catalogue](docs/OFFENSIVE_ENGINE.md)) |
 | 3. Defensive engine (verification, classification, evidence) | Not started |
 | 4. Integration (lab UI, verification UI, comparison, reports, dashboard) | Not started |
 | 5. Evaluation (labelled dataset, metrics) | Not started |
@@ -25,6 +25,8 @@ Only functionality listed as done exists. See the implementation plan for the de
 
 * Python **3.12+**
 * Node.js **20+** and npm
+* Optional: [ExifTool](https://exiftool.org/) for metadata attacks on WebP and TIFF (JPEG and PNG need
+  nothing extra). `GET /api/health` reports whether it was found.
 * Linux or macOS recommended. On Windows the app runs, but the decoder's memory/CPU limits (`resource`
   module) are unavailable; the timeout and pixel limit still apply.
 
@@ -89,12 +91,13 @@ Important ones:
 | `IIS_SIGNING_KEY_PASSPHRASE` | unset | Encrypts the private signing key at rest |
 | `IIS_AUTO_GENERATE_SIGNING_KEY` | `true` | Set `false` in production so a missing key is an error |
 | `IIS_MAX_UPLOAD_BYTES` | 20 MiB | Upload size limit |
-| `IIS_MAX_IMAGE_PIXELS` | 50,000,000 | Decompression-bomb limit |
+| `IIS_MAX_IMAGE_PIXELS` | 50,000,000 | Decompression-bomb limit; also caps attack output dimensions |
+| `IIS_MAX_ATTACK_OUTPUT_BYTES` | 100 MiB | Largest file an attack may produce |
 
 The frontend reads an optional API token from the browser's `localStorage` key `iis.apiToken`. A settings
 page for entering it is planned for Milestone 4.
 
-## API (Milestone 1)
+## API
 
 | Method | Path | Description |
 |---|---|---|
@@ -105,6 +108,11 @@ page for entering it is planned for Milestone 4.
 | `GET` | `/api/images/{id}` | Image details and its trusted reference |
 | `GET` | `/api/images/{id}/versions` | Modified versions produced by offensive experiments |
 | `GET` | `/api/images/{id}/content` | The registered original's bytes (served via the API, never from a public folder) |
+| `GET` | `/api/attacks` | Attack catalogue with parameter JSON Schemas |
+| `POST` | `/api/attacks/{pixel,transform,replace,metadata,compression,binary}` | Run an attack on a copy: `{"image_id", "operation", "parameters"}` |
+| `GET` | `/api/attacks/experiments` | List experiments (`image_id`, `attack_type`, `execution_status`, `limit`, `offset`) |
+| `GET` | `/api/attacks/experiments/{id}` | One experiment record |
+| `GET` | `/api/attacks/experiments/{id}/output` | The produced file (undecodable outputs served as a download, never rendered) |
 
 Errors use one envelope: `{"error": {"code": "...", "message": "...", "details": {...}}}`.
 Status codes used: 201, 401, 404, 409 (duplicate), 413 (too large), 415 (unsupported format), 422 (invalid image
@@ -119,9 +127,10 @@ backend/
     core/        config, hashing, storage, upload validation, isolated decode worker, middleware
     database/    SQLAlchemy engine/session
     defensive/   Ed25519 signing, canonical trusted-reference records
+    offensive/   attack operations (pure functions over in-memory bytes) and container editing
     models/      ORM models (complete schema)
     schemas/     Pydantic API schemas
-    services/    use cases (registration, audit)
+    services/    use cases (registration, attacks, audit)
     main.py      application factory
   tests/         pytest suite
 frontend/
@@ -130,4 +139,13 @@ docs/            implementation plan, key management, milestone reports
 scripts/         setup, run and test helpers
 ```
 
-The `offensive/` package is added in Milestone 2. It is not present yet because no attack is implemented.
+### Upgrading a development database
+
+The schema has a version number. If the backend refuses to start with "Database schema version … does not
+match", the database comes from an earlier milestone. Back it up if needed, then run:
+
+```bash
+./scripts/reset_dev_data.sh
+```
+
+This removes the database and stored images and keeps the signing key.

@@ -50,6 +50,10 @@ export interface ImageVersion {
   image_format: string | null;
   is_decodable: boolean;
   created_at: string;
+  attack_type: string | null;
+  operation: string | null;
+  execution_status: string | null;
+  content_url: string | null;
 }
 
 export interface Health {

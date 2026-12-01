@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     decode_timeout_seconds: float = Field(default=15.0, gt=0)
     decode_memory_limit_mb: int = Field(default=1024, ge=128)
     decode_cpu_limit_seconds: int = Field(default=10, ge=1)
+    max_attack_output_bytes: int = Field(default=100 * 1024 * 1024, gt=0)
 
     # --- HTTP -------------------------------------------------------------------------------------------
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]

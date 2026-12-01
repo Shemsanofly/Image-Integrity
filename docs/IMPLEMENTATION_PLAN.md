@@ -92,6 +92,17 @@ All three locations are configurable via environment variables (`.env.example`).
 | D13 | Schema created with `metadata.create_all` (no Alembic) | Single-user lab app; fewer moving parts. If the schema changes between milestones the dev DB must be recreated; noted in each milestone report |
 | D14 | Optional bearer token (`IIS_API_TOKEN`) protects mutating endpoints; when unset the server is "local lab mode" and binds to 127.0.0.1 by default | Meets "authentication if deployed beyond a local lab" without burdening local use |
 
+### 4.1 Decisions added in Milestone 2
+
+| # | Decision | Rationale |
+|---|---|---|
+| D15 | Schema version stored in SQLite `PRAGMA user_version`; startup refuses an older database and points to `scripts/reset_dev_data.sh` | Keeps D13 (no migration tool) safe: a schema change fails loudly instead of corrupting behaviour |
+| D16 | Attack operations are pure functions over **in-memory bytes**; the service owns all persistence | Operations cannot write to the original or any path; outputs are uniformly hashed, decoded in isolation, and stored |
+| D17 | Invalid request → 422 and nothing recorded; inapplicable to this image → recorded `FAILED`; undecodable output → `CORRUPTED_OUTPUT` | Experiment records reflect real attempts, so success rates in M5 are meaningful |
+| D18 | JPEG/PNG metadata edits are done **losslessly** at container level (segments/chunks), with ExifTool only for WebP/TIFF | A metadata experiment must change only metadata, so that "hash changed, pixels identical" can be demonstrated |
+| D19 | Random operations (noise, corruption) take a seed; a generated seed is written back into the recorded parameters | Every experiment is reproducible from its record |
+| D20 | Registered originals are re-hashed before each attack | Detects tampering with the trusted store itself (audit event `ORIGINAL_INTEGRITY_FAILURE`) |
+
 ## 5. Reference resolution and classification (designed now, implemented in M3)
 
 Order used when a file is submitted for verification:
@@ -121,7 +132,7 @@ Order used when a file is submitted for verification:
 
 ---
 
-## 7. Milestone 1 — delivered
+## 7. Delivery reports
 
-See `docs/milestones/milestone-1.md` for the delivery report (what was built, files, test results,
-outstanding issues, run commands).
+* Milestone 1 — `docs/milestones/milestone-1.md`
+* Milestone 2 — `docs/milestones/milestone-2.md` (attack catalogue: `docs/OFFENSIVE_ENGINE.md`)
