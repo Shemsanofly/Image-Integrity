@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/.venv/
+.venv/
+
+# Runtime data: never commit images, databases or keys
+backend/storage/
+backend/data/
+backend/keys/
+*.pem
+*.db
+*.db-wal
+*.db-shm
+
+# Secrets / local config
+.env
+backend/.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

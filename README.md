@@ -1,0 +1,133 @@
+# Image Integrity: An Offensive and Defensive Security System
+
+A web application that lets an organisation **establish a trusted reference** for a digital image,
+**simulate unauthorised modifications** in a controlled lab, and **detect and report changes** when the image
+is submitted again.
+
+> **What this is not.** This is not an antivirus, malware scanner or image-exploit tool. "Authentic" means
+> only that a file's bytes are identical to the bytes that were registered and that the registration record is
+> signed by the system's key. It does not mean the image is safe, or that its content is truthful.
+
+## Project status
+
+| Milestone | Status |
+|---|---|
+| 1. Foundation: storage, SHA-256, validation, signed registration, frontend scaffold | **Done** ([report](docs/milestones/milestone-1.md)) |
+| 2. Offensive engine (pixel, geometric, replacement, metadata, compression, binary attacks) | Not started |
+| 3. Defensive engine (verification, classification, evidence) | Not started |
+| 4. Integration (lab UI, verification UI, comparison, reports, dashboard) | Not started |
+| 5. Evaluation (labelled dataset, metrics) | Not started |
+| 6. Academic documentation | Not started (plan in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)) |
+
+Only functionality listed as done exists. See the implementation plan for the design of later milestones.
+
+## Requirements
+
+* Python **3.12+**
+* Node.js **20+** and npm
+* Linux or macOS recommended. On Windows the app runs, but the decoder's memory/CPU limits (`resource`
+  module) are unavailable; the timeout and pixel limit still apply.
+
+## Quick start
+
+```bash
+./scripts/setup.sh
+```
+
+In one terminal, start the API (http://127.0.0.1:8000, interactive docs at http://127.0.0.1:8000/docs):
+
+```bash
+./scripts/run_backend.sh
+```
+
+In a second terminal, start the frontend (http://127.0.0.1:5173):
+
+```bash
+./scripts/run_frontend.sh
+```
+
+On first start the backend creates `backend/storage/`, `backend/data/image_integrity.db` and an Ed25519 signing
+key in `backend/keys/`. **Back up the key**: references signed by it cannot be verified without it. See
+[docs/KEY_MANAGEMENT.md](docs/KEY_MANAGEMENT.md).
+
+### Manual commands (without the scripts)
+
+```bash
+cd backend && python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+```
+
+```bash
+cd backend && .venv/bin/uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+```bash
+cd frontend && npm ci && npm run dev
+```
+
+### Tests
+
+Run everything (backend pytest, frontend type-check, frontend unit tests, production build):
+
+```bash
+./scripts/test.sh
+```
+
+Or run the backend tests on their own:
+
+```bash
+cd backend && .venv/bin/python -m pytest -v
+```
+
+## Configuration
+
+All settings are environment variables prefixed `IIS_` (or `backend/.env`). See [.env.example](.env.example).
+Important ones:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `IIS_API_TOKEN` | unset | If set, mutating endpoints require `Authorization: Bearer <token>`. **Set it whenever the API is reachable by anyone but you.** |
+| `IIS_SIGNING_KEY_PASSPHRASE` | unset | Encrypts the private signing key at rest |
+| `IIS_AUTO_GENERATE_SIGNING_KEY` | `true` | Set `false` in production so a missing key is an error |
+| `IIS_MAX_UPLOAD_BYTES` | 20 MiB | Upload size limit |
+| `IIS_MAX_IMAGE_PIXELS` | 50,000,000 | Decompression-bomb limit |
+
+The frontend reads an optional API token from the browser's `localStorage` key `iis.apiToken`. A settings
+page for entering it is planned for Milestone 4.
+
+## API (Milestone 1)
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/api/health` | Status, signing key ID, auth mode, ExifTool availability |
+| `GET` | `/api/keys/public` | Ed25519 public key (PEM) for independent signature verification |
+| `POST` | `/api/images/register` | Register an image (multipart field `file`); returns image + signed reference |
+| `GET` | `/api/images` | List registered images (`limit`, `offset`) |
+| `GET` | `/api/images/{id}` | Image details and its trusted reference |
+| `GET` | `/api/images/{id}/versions` | Modified versions produced by offensive experiments |
+| `GET` | `/api/images/{id}/content` | The registered original's bytes (served via the API, never from a public folder) |
+
+Errors use one envelope: `{"error": {"code": "...", "message": "...", "details": {...}}}`.
+Status codes used: 201, 401, 404, 409 (duplicate), 413 (too large), 415 (unsupported format), 422 (invalid image
+or request), 500 (generic, no internal details).
+
+## Repository layout
+
+```
+backend/
+  app/
+    api/         HTTP routes and dependencies
+    core/        config, hashing, storage, upload validation, isolated decode worker, middleware
+    database/    SQLAlchemy engine/session
+    defensive/   Ed25519 signing, canonical trusted-reference records
+    models/      ORM models (complete schema)
+    schemas/     Pydantic API schemas
+    services/    use cases (registration, audit)
+    main.py      application factory
+  tests/         pytest suite
+frontend/
+  src/ components/ pages/ services/ hooks/ types/ lib/
+docs/            implementation plan, key management, milestone reports
+scripts/         setup, run and test helpers
+```
+
+The `offensive/` package is added in Milestone 2. It is not present yet because no attack is implemented.

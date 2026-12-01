@@ -1,0 +1,112 @@
+import { ArrowLeft } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import { Card, DetailList, ErrorAlert, HashValue, PageHeader, Spinner } from "../components/ui";
+import { useAsync } from "../hooks/useAsync";
+import { formatBytes, formatDateTime, prettyJson, shortHash } from "../lib/format";
+import { api } from "../services/api";
+
+export default function ImageDetailPage() {
+  const { imageId = "" } = useParams();
+  const image = useAsync(() => api.getImage(imageId), [imageId]);
+  const versions = useAsync(() => api.getImageVersions(imageId), [imageId]);
+
+  return (
+    <div className="space-y-6">
+      <Link to="/images" className="inline-flex items-center gap-1 text-sm text-slate-600 hover:text-slate-900">
+        <ArrowLeft className="h-4 w-4" /> Registered images
+      </Link>
+      {image.loading && <Spinner />}
+      {image.error && <ErrorAlert error={image.error} title="Could not load image" />}
+      {image.data && (
+        <>
+          <PageHeader title={image.data.original_filename} description={`Image ID ${image.data.id}`} />
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <Card title="Registered original">
+              <img
+                src={api.imageContentUrl(image.data.id)}
+                alt={`Registered original ${image.data.original_filename}`}
+                className="max-h-[28rem] w-full rounded border border-slate-200 bg-slate-100 object-contain"
+              />
+            </Card>
+            <Card title="File details">
+              <DetailList
+                items={[
+                  ["SHA-256", <HashValue key="h" value={image.data.sha256} />],
+                  ["Format", `${image.data.image_format} (${image.data.mime_type})`],
+                  ["Dimensions", `${image.data.width} × ${image.data.height} px`],
+                  ["File size", formatBytes(image.data.file_size)],
+                  ["Registered at", formatDateTime(image.data.registered_at)],
+                  ["Modified versions", String(image.data.version_count)],
+                ]}
+              />
+            </Card>
+          </div>
+
+          <Card title="Trusted reference">
+            {image.data.trusted_reference ? (
+              <div className="space-y-4">
+                <DetailList
+                  items={[
+                    ["Reference ID", <code key="r" className="font-mono text-xs">{image.data.trusted_reference.id}</code>],
+                    ["Algorithm", image.data.trusted_reference.signature_algorithm],
+                    ["Signing key", <code key="k" className="font-mono text-xs">{image.data.trusted_reference.signing_key_id}</code>],
+                    ["Created", formatDateTime(image.data.trusted_reference.created_at)],
+                  ]}
+                />
+                <div>
+                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">Canonical record (signed)</p>
+                  <pre className="overflow-x-auto rounded bg-slate-50 p-3 font-mono text-xs text-slate-800">
+                    {prettyJson(image.data.trusted_reference.canonical_record)}
+                  </pre>
+                </div>
+                <div>
+                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">Signature (base64)</p>
+                  <code className="block break-all font-mono text-xs text-slate-800">
+                    {image.data.trusted_reference.digital_signature}
+                  </code>
+                </div>
+              </div>
+            ) : (
+              <p className="text-sm text-red-700">No trusted reference record exists for this image.</p>
+            )}
+          </Card>
+
+          <Card title="Modified versions">
+            {versions.loading && <Spinner />}
+            {versions.error && <ErrorAlert error={versions.error} />}
+            {versions.data && versions.data.length === 0 && (
+              <p className="text-sm text-slate-500">
+                No modified versions have been produced from this image. Versions are copies created by offensive
+                experiments; the registered original is never changed.
+              </p>
+            )}
+            {versions.data && versions.data.length > 0 && (
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+                  <tr>
+                    <th className="py-2 pr-4 font-medium">Version</th>
+                    <th className="py-2 pr-4 font-medium">Format</th>
+                    <th className="py-2 pr-4 font-medium">Size</th>
+                    <th className="py-2 pr-4 font-medium">SHA-256</th>
+                    <th className="py-2 font-medium">Created</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {versions.data.map((v) => (
+                    <tr key={v.id}>
+                      <td className="py-2 pr-4 font-mono text-xs">{shortHash(v.id, 8)}</td>
+                      <td className="py-2 pr-4">{v.is_decodable ? v.image_format : "undecodable"}</td>
+                      <td className="py-2 pr-4">{formatBytes(v.file_size).split(" (")[0]}</td>
+                      <td className="py-2 pr-4 font-mono text-xs">{shortHash(v.sha256, 16)}</td>
+                      <td className="py-2">{formatDateTime(v.created_at)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </Card>
+        </>
+      )}
+    </div>
+  );
+}

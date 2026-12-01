@@ -1,0 +1,93 @@
+from __future__ import annotations
+
+from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class TrustedReferenceOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    sha256: str
+    canonical_record: str = Field(description="Exact canonical JSON string that was signed (UTF-8).")
+    digital_signature: str = Field(description="Base64-encoded Ed25519 signature over canonical_record.")
+    signing_key_id: str
+    signature_algorithm: str = "Ed25519"
+    created_at: datetime
+
+
+class ImageOut(BaseModel):
+    """Public view of a registered image. Internal storage paths are deliberately not exposed."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    original_filename: str
+    sha256: str
+    file_size: int
+    mime_type: str
+    image_format: str
+    width: int
+    height: int
+    registered_at: datetime
+
+
+class ImageDetailOut(ImageOut):
+    trusted_reference: TrustedReferenceOut | None
+    version_count: int
+
+
+class ImageRegistrationOut(BaseModel):
+    image: ImageOut
+    trusted_reference: TrustedReferenceOut
+    declared_content_type: str | None = Field(
+        default=None, description="Content type claimed by the client (not trusted; informational)."
+    )
+    extension_matches_content: bool = Field(
+        description="Whether the uploaded file name's extension agrees with the detected format."
+    )
+
+
+class ImageListOut(BaseModel):
+    items: list[ImageOut]
+    total: int
+    limit: int
+    offset: int
+
+
+class ImageVersionOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    original_image_id: str
+    experiment_id: str | None
+    sha256: str
+    file_size: int
+    image_format: str | None
+    is_decodable: bool
+    created_at: datetime
+
+
+class PublicKeyOut(BaseModel):
+    algorithm: str
+    key_id: str
+    public_key_pem: str
+
+
+class HealthOut(BaseModel):
+    status: str
+    app_name: str
+    signing_key_id: str
+    auth_enabled: bool
+    exiftool_available: bool
+
+
+class ErrorBody(BaseModel):
+    code: str
+    message: str
+    details: dict = Field(default_factory=dict)
+
+
+class ErrorResponse(BaseModel):
+    error: ErrorBody
