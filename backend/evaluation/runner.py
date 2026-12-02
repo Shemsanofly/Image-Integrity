@@ -33,6 +33,7 @@ import sqlite3
 import subprocess
 import tempfile
 import time
+import warnings
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -87,7 +88,19 @@ class Sample:
 
 
 def decodes(data: bytes) -> bool:
-    """Independent decodability oracle (evaluation process, allow-listed formats, full decode)."""
+    """Independent decodability oracle (evaluation process, allow-listed formats, full decode).
+
+    It decodes deliberately corrupted files, so Pillow's warnings about them are expected and suppressed.
+    """
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return _decodes(data)
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _decodes(data: bytes) -> bool:
     try:
         with Image.open(io.BytesIO(data), formats=list(SUPPORTED_FORMATS)) as probe:
             probe.verify()

@@ -1,0 +1,1100 @@
+{
+  "config": {
+    "seed": 20261202,
+    "registered": 24,
+    "unregistered": 12,
+    "quick": false,
+    "dataset": "procedural (seeded)",
+    "battery_size": 28
+  },
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "pillow": "13.0.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "exiftool": "12.76",
+    "git_commit": "8f1f71e",
+    "client": "FastAPI TestClient (in-process; no network latency)"
+  },
+  "dataset": {
+    "formats": {
+      "JPEG": 12,
+      "PNG": 9,
+      "WEBP": 6,
+      "TIFF": 3,
+      "GIF": 3,
+      "BMP": 3
+    },
+    "contents": {
+      "landscape": 8,
+      "texture": 7,
+      "shapes": 7,
+      "fractal": 7,
+      "document": 7
+    },
+    "file_size_bytes": {
+      "n": 36,
+      "mean": 419732.1111111111,
+      "median": 90733.5,
+      "p95": 2359350.0,
+      "min": 1876.0,
+      "max": 2513699.0
+    },
+    "pixels": {
+      "n": 36,
+      "mean": 868494.2222222222,
+      "median": 393600.0,
+      "p95": 3145728.0,
+      "min": 65536.0,
+      "max": 3145728.0
+    }
+  },
+  "samples": {
+    "attack_output": 598,
+    "unchanged_copy": 48,
+    "lossless_reencode": 8,
+    "unregistered": 12
+  },
+  "detection": {
+    "A_explicit": {
+      "positives": 618,
+      "negatives": 48,
+      "detection_rate": {
+        "numerator": 618,
+        "denominator": 618,
+        "value": 1.0,
+        "ci_low": 0.9938224465959871,
+        "ci_high": 1.0
+      },
+      "false_negative_rate": {
+        "numerator": 0,
+        "denominator": 618,
+        "value": 0.0,
+        "ci_low": 4.336808689942018e-19,
+        "ci_high": 0.006177553404012898
+      },
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 48,
+        "value": 0.0,
+        "ci_low": 6.938893903907228e-18,
+        "ci_high": 0.07410012966611748
+      },
+      "true_negative_rate": {
+        "numerator": 48,
+        "denominator": 48,
+        "value": 1.0,
+        "ci_low": 0.9258998703338824,
+        "ci_high": 0.9999999999999999
+      }
+    },
+    "B_automatic_excluding_replacement": {
+      "positives": 594,
+      "negatives": 48,
+      "detection_rate": {
+        "numerator": 594,
+        "denominator": 594,
+        "value": 1.0,
+        "ci_low": 0.9935744522832664,
+        "ci_high": 1.0
+      },
+      "false_negative_rate": {
+        "numerator": 0,
+        "denominator": 594,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0064255477167338175
+      },
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 48,
+        "value": 0.0,
+        "ci_low": 6.938893903907228e-18,
+        "ci_high": 0.07410012966611748
+      },
+      "true_negative_rate": {
+        "numerator": 48,
+        "denominator": 48,
+        "value": 1.0,
+        "ci_low": 0.9258998703338824,
+        "ci_high": 0.9999999999999999
+      }
+    },
+    "C_outside_lab_excluding_replacement": {
+      "positives": 594,
+      "negatives": 48,
+      "detection_rate": {
+        "numerator": 594,
+        "denominator": 594,
+        "value": 1.0,
+        "ci_low": 0.9935744522832664,
+        "ci_high": 1.0
+      },
+      "false_negative_rate": {
+        "numerator": 0,
+        "denominator": 594,
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0064255477167338175
+      },
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 48,
+        "value": 0.0,
+        "ci_low": 6.938893903907228e-18,
+        "ci_high": 0.07410012966611748
+      },
+      "true_negative_rate": {
+        "numerator": 48,
+        "denominator": 48,
+        "value": 1.0,
+        "ci_low": 0.9258998703338824,
+        "ci_high": 0.9999999999999999
+      }
+    }
+  },
+  "classification_accuracy": {
+    "A_explicit": {
+      "numerator": 666,
+      "denominator": 666,
+      "value": 1.0,
+      "ci_low": 0.9942651223358775,
+      "ci_high": 1.0
+    },
+    "B_automatic": {
+      "numerator": 666,
+      "denominator": 666,
+      "value": 1.0,
+      "ci_low": 0.9942651223358775,
+      "ci_high": 1.0
+    },
+    "C_outside_lab": {
+      "numerator": 666,
+      "denominator": 666,
+      "value": 1.0,
+      "ci_low": 0.9942651223358775,
+      "ci_high": 1.0
+    }
+  },
+  "confusion": {
+    "A_explicit": {
+      "AUTHENTIC": {
+        "AUTHENTIC": 48
+      },
+      "INVALID_FILE": {
+        "INVALID_FILE": 71
+      },
+      "MODIFIED": {
+        "MODIFIED": 547
+      }
+    },
+    "B_automatic": {
+      "AUTHENTIC": {
+        "AUTHENTIC": 72
+      },
+      "INVALID_FILE": {
+        "INVALID_FILE": 71
+      },
+      "MODIFIED": {
+        "MODIFIED": 503
+      },
+      "UNKNOWN": {
+        "UNKNOWN": 20
+      }
+    },
+    "C_outside_lab": {
+      "AUTHENTIC": {
+        "AUTHENTIC": 72
+      },
+      "INVALID_FILE": {
+        "INVALID_FILE": 71
+      },
+      "UNKNOWN": {
+        "UNKNOWN": 523
+      }
+    }
+  },
+  "mismatches": [],
+  "replacement": {
+    "A_explicit": {
+      "MODIFIED": 24
+    },
+    "B_automatic": {
+      "AUTHENTIC": 24
+    },
+    "C_outside_lab": {
+      "AUTHENTIC": 24
+    }
+  },
+  "lossless_reencode": {
+    "A_explicit": {
+      "MODIFIED": 8
+    },
+    "B_automatic": {
+      "UNKNOWN": 8
+    },
+    "C_outside_lab": {
+      "UNKNOWN": 8
+    }
+  },
+  "attacks": {
+    "attempts": 672,
+    "applicable": 598,
+    "inapplicable": 74,
+    "execution_success_rate": {
+      "numerator": 598,
+      "denominator": 598,
+      "value": 1.0,
+      "ci_low": 0.993617158199401,
+      "ci_high": 0.9999999999999999
+    },
+    "inapplicable_refused_rate": {
+      "numerator": 74,
+      "denominator": 74,
+      "value": 1.0,
+      "ci_low": 0.950650220603614,
+      "ci_high": 1.0
+    },
+    "unexpected_outcomes": [],
+    "by_category": {
+      "pixel": {
+        "attempts": 216,
+        "applicable": 216,
+        "statuses": {
+          "SUCCESS": 216
+        },
+        "execution_success_rate": {
+          "numerator": 216,
+          "denominator": 216,
+          "value": 1.0,
+          "ci_low": 0.9825262312154358,
+          "ci_high": 1.0
+        },
+        "inapplicable_refused_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "ci_low": null,
+          "ci_high": null
+        },
+        "hash_changed_rate": {
+          "numerator": 216,
+          "denominator": 216,
+          "value": 1.0,
+          "ci_low": 0.9825262312154358,
+          "ci_high": 1.0
+        },
+        "duration_ms": {
+          "n": 216,
+          "mean": 132.5814351851852,
+          "median": 107.91499999999999,
+          "p95": 314.99,
+          "min": 45.06,
+          "max": 550.62
+        }
+      },
+      "transform": {
+        "attempts": 144,
+        "applicable": 144,
+        "statuses": {
+          "SUCCESS": 144
+        },
+        "execution_success_rate": {
+          "numerator": 144,
+          "denominator": 144,
+          "value": 1.0,
+          "ci_low": 0.9740163628569635,
+          "ci_high": 1.0
+        },
+        "inapplicable_refused_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "ci_low": null,
+          "ci_high": null
+        },
+        "hash_changed_rate": {
+          "numerator": 144,
+          "denominator": 144,
+          "value": 1.0,
+          "ci_low": 0.9740163628569635,
+          "ci_high": 1.0
+        },
+        "duration_ms": {
+          "n": 144,
+          "mean": 130.0053472222222,
+          "median": 102.645,
+          "p95": 299.5444999999999,
+          "min": 44.58,
+          "max": 520.9
+        }
+      },
+      "replace": {
+        "attempts": 24,
+        "applicable": 24,
+        "statuses": {
+          "SUCCESS": 24
+        },
+        "execution_success_rate": {
+          "numerator": 24,
+          "denominator": 24,
+          "value": 1.0,
+          "ci_low": 0.8620237953250198,
+          "ci_high": 1.0
+        },
+        "inapplicable_refused_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "ci_low": null,
+          "ci_high": null
+        },
+        "hash_changed_rate": {
+          "numerator": 24,
+          "denominator": 24,
+          "value": 1.0,
+          "ci_low": 0.8620237953250198,
+          "ci_high": 1.0
+        },
+        "duration_ms": {
+          "n": 24,
+          "mean": 81.67083333333333,
+          "median": 82.785,
+          "p95": 102.358,
+          "min": 57.45,
+          "max": 125.72
+        }
+      },
+      "metadata": {
+        "attempts": 72,
+        "applicable": 60,
+        "statuses": {
+          "SUCCESS": 60,
+          "FAILED": 12
+        },
+        "execution_success_rate": {
+          "numerator": 60,
+          "denominator": 60,
+          "value": 1.0,
+          "ci_low": 0.93982814785791,
+          "ci_high": 0.9999999999999998
+        },
+        "inapplicable_refused_rate": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0,
+          "ci_low": 0.7575059933447592,
+          "ci_high": 1.0
+        },
+        "hash_changed_rate": {
+          "numerator": 60,
+          "denominator": 60,
+          "value": 1.0,
+          "ci_low": 0.93982814785791,
+          "ci_high": 0.9999999999999998
+        },
+        "duration_ms": {
+          "n": 72,
+          "mean": 110.46555555555557,
+          "median": 76.75,
+          "p95": 288.61749999999995,
+          "min": 0.25,
+          "max": 331.12
+        }
+      },
+      "compression": {
+        "attempts": 120,
+        "applicable": 58,
+        "statuses": {
+          "SUCCESS": 58,
+          "FAILED": 62
+        },
+        "execution_success_rate": {
+          "numerator": 58,
+          "denominator": 58,
+          "value": 1.0,
+          "ci_low": 0.9378821442127971,
+          "ci_high": 1.0
+        },
+        "inapplicable_refused_rate": {
+          "numerator": 62,
+          "denominator": 62,
+          "value": 1.0,
+          "ci_low": 0.9416559278986275,
+          "ci_high": 0.9999999999999999
+        },
+        "hash_changed_rate": {
+          "numerator": 58,
+          "denominator": 58,
+          "value": 1.0,
+          "ci_low": 0.9378821442127971,
+          "ci_high": 1.0
+        },
+        "duration_ms": {
+          "n": 120,
+          "mean": 51.178916666666666,
+          "median": 2.495,
+          "p95": 194.56499999999997,
+          "min": 0.22,
+          "max": 781.04
+        }
+      },
+      "binary": {
+        "attempts": 96,
+        "applicable": 96,
+        "statuses": {
+          "SUCCESS": 25,
+          "CORRUPTED_OUTPUT": 71
+        },
+        "execution_success_rate": {
+          "numerator": 96,
+          "denominator": 96,
+          "value": 1.0,
+          "ci_low": 0.9615244121423243,
+          "ci_high": 1.0
+        },
+        "inapplicable_refused_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "ci_low": null,
+          "ci_high": null
+        },
+        "hash_changed_rate": {
+          "numerator": 96,
+          "denominator": 96,
+          "value": 1.0,
+          "ci_low": 0.9615244121423243,
+          "ci_high": 1.0
+        },
+        "duration_ms": {
+          "n": 96,
+          "mean": 75.34833333333334,
+          "median": 75.185,
+          "p95": 103.14500000000001,
+          "min": 41.75,
+          "max": 129.94
+        }
+      }
+    }
+  },
+  "evidence_by_operation": {
+    "pixel / single pixel": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 0.33840000000000003,
+      "significant_percent_median": 0.00035,
+      "perceptual_distance_median": 0.0
+    },
+    "pixel / rectangle 10%": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 1.39285,
+      "significant_percent_median": 1.01075,
+      "perceptual_distance_median": 4.5
+    },
+    "pixel / circle": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 2.2849,
+      "significant_percent_median": 1.7837999999999998,
+      "perceptual_distance_median": 5.0
+    },
+    "pixel / brightness +5%": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 100.0,
+      "significant_percent_median": 49.54705,
+      "perceptual_distance_median": 3.0
+    },
+    "pixel / brightness +50%": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 100.0,
+      "significant_percent_median": 100.0,
+      "perceptual_distance_median": 4.0
+    },
+    "pixel / contrast -20%": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 100.0,
+      "significant_percent_median": 97.71895,
+      "perceptual_distance_median": 3.0
+    },
+    "pixel / greyscale": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 100.0,
+      "significant_percent_median": 99.9267,
+      "perceptual_distance_median": 0.0
+    },
+    "pixel / noise \u00b13": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 79.79724999999999,
+      "significant_percent_median": 0.0,
+      "perceptual_distance_median": 1.0
+    },
+    "pixel / salt & pepper 1%": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 8.5229,
+      "significant_percent_median": 0.7988999999999999,
+      "perceptual_distance_median": 4.0
+    },
+    "transform / crop 90%": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": null,
+      "significant_percent_median": null,
+      "perceptual_distance_median": 9.5
+    },
+    "transform / resize 50%": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": null,
+      "significant_percent_median": null,
+      "perceptual_distance_median": 1.0
+    },
+    "transform / rotate 90\u00b0": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 96.5492,
+      "significant_percent_median": 86.42805,
+      "perceptual_distance_median": 28.5
+    },
+    "transform / rotate 3\u00b0": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 81.84365,
+      "significant_percent_median": 17.7148,
+      "perceptual_distance_median": 15.0
+    },
+    "transform / flip horizontal": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 91.5847,
+      "significant_percent_median": 22.021900000000002,
+      "perceptual_distance_median": 25.0
+    },
+    "transform / flip vertical": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 96.4289,
+      "significant_percent_median": 75.2206,
+      "perceptual_distance_median": 24.0
+    },
+    "replace / replace": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": null,
+      "significant_percent_median": null,
+      "perceptual_distance_median": 26.0
+    },
+    "metadata / set artist": {
+      "n": 20,
+      "classes": {
+        "MODIFIED": 20
+      },
+      "detected": 20,
+      "pixel_identical": 20,
+      "differing_percent_median": 0.0,
+      "significant_percent_median": 0.0,
+      "perceptual_distance_median": 0.0
+    },
+    "metadata / set timestamp": {
+      "n": 20,
+      "classes": {
+        "MODIFIED": 20
+      },
+      "detected": 20,
+      "pixel_identical": 20,
+      "differing_percent_median": 0.0,
+      "significant_percent_median": 0.0,
+      "perceptual_distance_median": 0.0
+    },
+    "metadata / remove metadata": {
+      "n": 20,
+      "classes": {
+        "MODIFIED": 20
+      },
+      "detected": 20,
+      "pixel_identical": 20,
+      "differing_percent_median": 0.0,
+      "significant_percent_median": 0.0,
+      "perceptual_distance_median": 0.0
+    },
+    "compression / JPEG q95": {
+      "n": 8,
+      "classes": {
+        "MODIFIED": 8
+      },
+      "detected": 8,
+      "pixel_identical": 0,
+      "differing_percent_median": 23.1087,
+      "significant_percent_median": 0.4925,
+      "perceptual_distance_median": 0.0
+    },
+    "compression / JPEG q75": {
+      "n": 8,
+      "classes": {
+        "MODIFIED": 8
+      },
+      "detected": 8,
+      "pixel_identical": 0,
+      "differing_percent_median": 58.2605,
+      "significant_percent_median": 2.1795,
+      "perceptual_distance_median": 1.0
+    },
+    "compression / JPEG q50": {
+      "n": 8,
+      "classes": {
+        "MODIFIED": 8
+      },
+      "detected": 8,
+      "pixel_identical": 0,
+      "differing_percent_median": 96.47524999999999,
+      "significant_percent_median": 4.0337,
+      "perceptual_distance_median": 2.5
+    },
+    "compression / convert to PNG": {
+      "n": 18,
+      "classes": {
+        "MODIFIED": 18
+      },
+      "detected": 18,
+      "pixel_identical": 18,
+      "differing_percent_median": 0.0,
+      "significant_percent_median": 0.0,
+      "perceptual_distance_median": 0.0
+    },
+    "binary / bit flip (middle)": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 16,
+        "INVALID_FILE": 8
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 31.24575,
+      "significant_percent_median": 0.5015,
+      "perceptual_distance_median": 1.0
+    },
+    "binary / header byte": {
+      "n": 24,
+      "classes": {
+        "INVALID_FILE": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": null,
+      "significant_percent_median": null,
+      "perceptual_distance_median": null
+    },
+    "binary / truncate 50%": {
+      "n": 24,
+      "classes": {
+        "INVALID_FILE": 24
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": null,
+      "significant_percent_median": null,
+      "perceptual_distance_median": null
+    },
+    "binary / corrupt 32 bytes": {
+      "n": 24,
+      "classes": {
+        "MODIFIED": 9,
+        "INVALID_FILE": 15
+      },
+      "detected": 24,
+      "pixel_identical": 0,
+      "differing_percent_median": 87.5104,
+      "significant_percent_median": 86.9084,
+      "perceptual_distance_median": 24.0
+    },
+    "compression / convert to JPEG": {
+      "n": 16,
+      "classes": {
+        "MODIFIED": 16
+      },
+      "detected": 16,
+      "pixel_identical": 0,
+      "differing_percent_median": 94.09235000000001,
+      "significant_percent_median": 1.37005,
+      "perceptual_distance_median": 0.0
+    }
+  },
+  "perceptual_hints_outside_lab": {
+    "pixel": {
+      "top1_correct": {
+        "numerator": 178,
+        "denominator": 216,
+        "value": 0.8240740740740741,
+        "ci_low": 0.7677620510035816,
+        "ci_high": 0.8690605062656822
+      },
+      "listed_at_all": {
+        "numerator": 189,
+        "denominator": 216,
+        "value": 0.875,
+        "ci_low": 0.8242417843728628,
+        "ci_high": 0.9126528890387141
+      }
+    },
+    "transform": {
+      "top1_correct": {
+        "numerator": 52,
+        "denominator": 144,
+        "value": 0.3611111111111111,
+        "ci_low": 0.28721056028374,
+        "ci_high": 0.4422293389226591
+      },
+      "listed_at_all": {
+        "numerator": 56,
+        "denominator": 144,
+        "value": 0.3888888888888889,
+        "ci_low": 0.31314098769308374,
+        "ci_high": 0.4704109316720355
+      }
+    },
+    "metadata": {
+      "top1_correct": {
+        "numerator": 60,
+        "denominator": 60,
+        "value": 1.0,
+        "ci_low": 0.93982814785791,
+        "ci_high": 0.9999999999999998
+      },
+      "listed_at_all": {
+        "numerator": 60,
+        "denominator": 60,
+        "value": 1.0,
+        "ci_low": 0.93982814785791,
+        "ci_high": 0.9999999999999998
+      }
+    },
+    "compression": {
+      "top1_correct": {
+        "numerator": 57,
+        "denominator": 58,
+        "value": 0.9827586206896551,
+        "ci_low": 0.9085914190653199,
+        "ci_high": 0.9969499615539326
+      },
+      "listed_at_all": {
+        "numerator": 57,
+        "denominator": 58,
+        "value": 0.9827586206896551,
+        "ci_low": 0.9085914190653199,
+        "ci_high": 0.9969499615539326
+      }
+    },
+    "binary": {
+      "top1_correct": {
+        "numerator": 13,
+        "denominator": 25,
+        "value": 0.52,
+        "ci_low": 0.3349851695035678,
+        "ci_high": 0.6996871404588704
+      },
+      "listed_at_all": {
+        "numerator": 14,
+        "denominator": 25,
+        "value": 0.56,
+        "ci_low": 0.3706733186979878,
+        "ci_high": 0.7333436111893266
+      }
+    }
+  },
+  "reference_tampering": {
+    "detected": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "ci_low": 0.6096657120978346,
+      "ci_high": 1.0
+    },
+    "explicit_reference_untrusted": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "ci_low": 0.6096657120978346,
+      "ci_high": 1.0
+    },
+    "rows": [
+      {
+        "image": "eval-000-landscape.jpg",
+        "tamper": "record_sha256_edited",
+        "submitted": "forgery",
+        "reference_trusted": false,
+        "reasons": "Ed25519 signature does not match the stored canonical record. | Database column images.sha256 does not match the signed record. | Database column trusted_references.sha256 does not match the signed record.",
+        "explicit_classification": "REFERENCE_UNTRUSTED",
+        "automatic_classification": "UNKNOWN"
+      },
+      {
+        "image": "eval-001-texture.png",
+        "tamper": "record_width_edited",
+        "submitted": "original copy",
+        "reference_trusted": false,
+        "reasons": "Ed25519 signature does not match the stored canonical record. | Database column images.width does not match the signed record.",
+        "explicit_classification": "REFERENCE_UNTRUSTED",
+        "automatic_classification": "REFERENCE_UNTRUSTED"
+      },
+      {
+        "image": "eval-002-shapes.jpg",
+        "tamper": "db_columns_rehashed_to_forgery",
+        "submitted": "forgery",
+        "reference_trusted": false,
+        "reasons": "Database column images.sha256 does not match the signed record. | Database column trusted_references.sha256 does not match the signed record.",
+        "explicit_classification": "REFERENCE_UNTRUSTED",
+        "automatic_classification": "REFERENCE_UNTRUSTED"
+      },
+      {
+        "image": "eval-003-fractal.webp",
+        "tamper": "signature_bit_flipped",
+        "submitted": "original copy",
+        "reference_trusted": false,
+        "reasons": "Ed25519 signature does not match the stored canonical record.",
+        "explicit_classification": "REFERENCE_UNTRUSTED",
+        "automatic_classification": "REFERENCE_UNTRUSTED"
+      },
+      {
+        "image": "eval-004-document.png",
+        "tamper": "resigned_with_attacker_key",
+        "submitted": "forgery",
+        "reference_trusted": false,
+        "reasons": "Reference was signed by key 16e95b5c1edcef79, not by the currently trusted key d82a7dd0ad1a171b. | Ed25519 signature does not match the stored canonical record.",
+        "explicit_classification": "REFERENCE_UNTRUSTED",
+        "automatic_classification": "REFERENCE_UNTRUSTED"
+      },
+      {
+        "image": "eval-005-landscape.tiff",
+        "tamper": "reference_row_deleted",
+        "submitted": "original copy",
+        "reference_trusted": false,
+        "reasons": "No trusted reference record exists for this image.",
+        "explicit_classification": "REFERENCE_UNTRUSTED",
+        "automatic_classification": "REFERENCE_UNTRUSTED"
+      },
+      {
+        "image": "(controls)",
+        "tamper": "none",
+        "submitted": "",
+        "reference_trusted": "18/18 trusted",
+        "reasons": "",
+        "explicit_classification": "",
+        "automatic_classification": ""
+      }
+    ]
+  },
+  "timing": {
+    "registration_client_ms": {
+      "n": 24,
+      "mean": 86.8302361250149,
+      "median": 86.27306799996859,
+      "p95": 119.15321949991267,
+      "min": 57.01500700001816,
+      "max": 127.92924099994707
+    },
+    "verification_A_explicit": {
+      "processing_ms": {
+        "n": 666,
+        "mean": 168.27026126126128,
+        "median": 164.7385,
+        "p95": 285.57525,
+        "min": 2.697,
+        "max": 419.927
+      },
+      "client_ms": {
+        "n": 666,
+        "mean": 176.03820420420422,
+        "median": 172.25400000000002,
+        "p95": 293.57575,
+        "min": 7.362,
+        "max": 430.537
+      },
+      "hash_ms": {
+        "n": 666,
+        "mean": 0.31465015015015013,
+        "median": 0.095,
+        "p95": 1.75575,
+        "min": 0.018,
+        "max": 3.926
+      },
+      "by_size": {
+        "< 100 KB": {
+          "n": 354,
+          "processing_ms": {
+            "n": 354,
+            "mean": 147.50233050847456,
+            "median": 141.2835,
+            "p95": 266.13015,
+            "min": 3.003,
+            "max": 358.502
+          },
+          "hash_ms": {
+            "n": 354,
+            "mean": 0.054104519774011296,
+            "median": 0.0405,
+            "p95": 0.10735000000000001,
+            "min": 0.018,
+            "max": 0.19
+          },
+          "mean_size_bytes": 35555.90677966102
+        },
+        "100 KB \u2013 1 MB": {
+          "n": 220,
+          "processing_ms": {
+            "n": 220,
+            "mean": 190.89756818181817,
+            "median": 185.209,
+            "p95": 303.46955,
+            "min": 2.697,
+            "max": 357.734
+          },
+          "hash_ms": {
+            "n": 220,
+            "mean": 0.25434090909090906,
+            "median": 0.174,
+            "p95": 0.5597500000000002,
+            "min": 0.083,
+            "max": 2.434
+          },
+          "mean_size_bytes": 272159.4681818182
+        },
+        "1 \u2013 5 MB": {
+          "n": 92,
+          "processing_ms": {
+            "n": 92,
+            "mean": 194.07286956521742,
+            "median": 196.1275,
+            "p95": 262.28479999999996,
+            "min": 8.49,
+            "max": 419.927
+          },
+          "hash_ms": {
+            "n": 92,
+            "mean": 1.4614021739130436,
+            "median": 1.4685000000000001,
+            "p95": 2.1346,
+            "min": 0.667,
+            "max": 3.926
+          },
+          "mean_size_bytes": 1801583.793478261
+        }
+      },
+      "in_pipeline_hash_mb_per_s": {
+        "n": 92,
+        "mean": 1255.8519794589117,
+        "median": 1249.9124689540297,
+        "p95": 1449.7769558124744,
+        "min": 600.9551706571575,
+        "max": 1546.5157421289352
+      }
+    },
+    "attack_duration_ms": {
+      "n": 672,
+      "mean": 105.12930059523809,
+      "median": 84.93,
+      "p95": 284.6310000000001,
+      "min": 0.22,
+      "max": 781.04
+    },
+    "sha256_benchmark": [
+      {
+        "size_mb": 1,
+        "median_ms": 0.826,
+        "mb_per_s": 1211.1
+      },
+      {
+        "size_mb": 8,
+        "median_ms": 6.583,
+        "mb_per_s": 1215.2
+      },
+      {
+        "size_mb": 32,
+        "median_ms": 27.269,
+        "mb_per_s": 1173.5
+      }
+    ]
+  },
+  "log": [
+    "Dataset: 24 registered + 12 unregistered images",
+    "Registered 24 images",
+    "Executed 672 attack attempts (598 produced an output)",
+    "Labelled samples: {'attack_output': 598, 'unchanged_copy': 48, 'lossless_reencode': 8, 'unregistered': 12}",
+    "Mode A_explicit: verified 666 samples, 0 differ from the expected class",
+    "Mode B_automatic: verified 666 samples, 0 differ from the expected class",
+    "Reference tampering: 6 tampered references, 18 untampered controls",
+    "Registered 24 images",
+    "Mode C_outside_lab: verified 666 samples, 0 differ from the expected class"
+  ],
+  "run_seconds": 393.7
+}

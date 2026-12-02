@@ -1,0 +1,8 @@
+image,tamper,submitted,reference_trusted,reasons,explicit_classification,automatic_classification
+eval-000-landscape.jpg,record_sha256_edited,forgery,False,Ed25519 signature does not match the stored canonical record. | Database column images.sha256 does not match the signed record. | Database column trusted_references.sha256 does not match the signed record.,REFERENCE_UNTRUSTED,UNKNOWN
+eval-001-texture.png,record_width_edited,original copy,False,Ed25519 signature does not match the stored canonical record. | Database column images.width does not match the signed record.,REFERENCE_UNTRUSTED,REFERENCE_UNTRUSTED
+eval-002-shapes.jpg,db_columns_rehashed_to_forgery,forgery,False,Database column images.sha256 does not match the signed record. | Database column trusted_references.sha256 does not match the signed record.,REFERENCE_UNTRUSTED,REFERENCE_UNTRUSTED
+eval-003-fractal.webp,signature_bit_flipped,original copy,False,Ed25519 signature does not match the stored canonical record.,REFERENCE_UNTRUSTED,REFERENCE_UNTRUSTED
+eval-004-document.png,resigned_with_attacker_key,forgery,False,"Reference was signed by key 16e95b5c1edcef79, not by the currently trusted key d82a7dd0ad1a171b. | Ed25519 signature does not match the stored canonical record.",REFERENCE_UNTRUSTED,REFERENCE_UNTRUSTED
+eval-005-landscape.tiff,reference_row_deleted,original copy,False,No trusted reference record exists for this image.,REFERENCE_UNTRUSTED,REFERENCE_UNTRUSTED
+(controls),none,,18/18 trusted,,,

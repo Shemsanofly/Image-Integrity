@@ -1,0 +1,673 @@
+image,format,content,label,category,operation,applicable,status,error,hash_changed,output_decodable,output_format,duration_ms,experiment_id
+eval-000-landscape.jpg,JPEG,landscape,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,JPEG,63.57,a394d0c9-25ae-447b-952c-ac8095f4a87a
+eval-000-landscape.jpg,JPEG,landscape,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,JPEG,79.85,54da23e3-2e01-445f-9fd6-f194ee984890
+eval-000-landscape.jpg,JPEG,landscape,circle,pixel,draw_circle,True,SUCCESS,,True,True,JPEG,74.06,6f72eef0-3980-4dac-bb52-6054aa30a3b6
+eval-000-landscape.jpg,JPEG,landscape,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,65.2,73172f7b-49d6-406d-b969-b04cd7903418
+eval-000-landscape.jpg,JPEG,landscape,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,53.88,311625d4-8c8e-42a0-8212-312f0bbc2131
+eval-000-landscape.jpg,JPEG,landscape,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,JPEG,54.7,b8cdef76-c1fc-4542-aa74-e11ebc1f191c
+eval-000-landscape.jpg,JPEG,landscape,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,JPEG,55.14,93d8560c-27c8-457f-add4-24c43f576353
+eval-000-landscape.jpg,JPEG,landscape,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,JPEG,71.41,c2cc0607-f563-4cf5-a1fa-5fb20a98a93c
+eval-000-landscape.jpg,JPEG,landscape,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,JPEG,75.59,21f4f839-bcac-4462-9582-05a2b544aa10
+eval-000-landscape.jpg,JPEG,landscape,crop 90%,transform,crop,True,SUCCESS,,True,True,JPEG,63.56,abe5d732-a1c3-4249-a2a7-458946892df5
+eval-000-landscape.jpg,JPEG,landscape,resize 50%,transform,resize,True,SUCCESS,,True,True,JPEG,55.86,6497cd10-2799-4324-b208-27bec9779cec
+eval-000-landscape.jpg,JPEG,landscape,rotate 90°,transform,rotate,True,SUCCESS,,True,True,JPEG,68.88,7d376d31-c457-436f-8217-075b16315c61
+eval-000-landscape.jpg,JPEG,landscape,rotate 3°,transform,rotate,True,SUCCESS,,True,True,JPEG,86.79,d105120d-47a3-4c5c-ab34-a7dc61aa8bac
+eval-000-landscape.jpg,JPEG,landscape,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,JPEG,60.74,17802e77-bb00-4058-b6a8-1ba4cc3d8e41
+eval-000-landscape.jpg,JPEG,landscape,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,JPEG,69.57,67b95e53-bb59-4f7e-a5c7-2187d8e27c55
+eval-000-landscape.jpg,JPEG,landscape,replace,replace,replace,True,SUCCESS,,True,True,PNG,81.66,518c5d4b-18bd-44e7-938d-8e82ceadb188
+eval-000-landscape.jpg,JPEG,landscape,set artist,metadata,set_fields,True,SUCCESS,,True,True,JPEG,57.3,0bfa7576-9705-44aa-9537-5548fb2411ca
+eval-000-landscape.jpg,JPEG,landscape,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,JPEG,61.98,82b4f5a1-3a15-4156-b015-eda4e9f89388
+eval-000-landscape.jpg,JPEG,landscape,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,JPEG,45.16,f7c71092-3889-4428-a0ae-81f8abc5ffff
+eval-000-landscape.jpg,JPEG,landscape,JPEG q95,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,55.39,6516993c-34c1-4423-89c7-4edd92242d4d
+eval-000-landscape.jpg,JPEG,landscape,JPEG q75,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,58.91,d8d55c72-8f60-4f5d-9785-d88abc290077
+eval-000-landscape.jpg,JPEG,landscape,JPEG q50,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,58.07,bd109528-ae06-4346-b98d-c66329d5d432
+eval-000-landscape.jpg,JPEG,landscape,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,194.26,44ccd537-5ac1-44de-b5a0-ca415f0e515c
+eval-000-landscape.jpg,JPEG,landscape,convert to JPEG,compression,convert_format,False,FAILED,The image is already JPEG; choose a different target format.,,,,0.35,dc4fea06-5145-46e6-afd1-a0f87bc498f9
+eval-000-landscape.jpg,JPEG,landscape,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,JPEG,60.39,c7d2c238-4112-422f-a269-5495c6f16707
+eval-000-landscape.jpg,JPEG,landscape,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,70.43,98073574-a0b3-4edc-b5b0-34dae7fa666a
+eval-000-landscape.jpg,JPEG,landscape,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,51.7,fcef390d-628b-4238-8428-c9d058235fd1
+eval-000-landscape.jpg,JPEG,landscape,corrupt 32 bytes,binary,corrupt,True,SUCCESS,,True,True,JPEG,61.19,7c505c3f-a3f3-424a-b418-18406a6799f1
+eval-001-texture.png,PNG,texture,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,PNG,156.16,a42fae19-c202-4ae1-85cd-255e31923a0f
+eval-001-texture.png,PNG,texture,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,PNG,125.64,fc25905f-d7ed-4823-8894-a6d022203fbb
+eval-001-texture.png,PNG,texture,circle,pixel,draw_circle,True,SUCCESS,,True,True,PNG,143.92,6b0528c0-ca44-481f-9bae-9f9c85e17c8c
+eval-001-texture.png,PNG,texture,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,PNG,144.31,ab4ca035-d5ba-48da-bdbb-19efb1b59f81
+eval-001-texture.png,PNG,texture,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,PNG,151.34,2bcda02b-3b89-42e5-ab10-ccecb104b16a
+eval-001-texture.png,PNG,texture,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,PNG,134.11,efa99c18-6343-4d54-ba26-8ae7b332a816
+eval-001-texture.png,PNG,texture,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,PNG,127.89,68cedf84-8117-4477-a7d5-2d912989970f
+eval-001-texture.png,PNG,texture,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,PNG,550.62,7368389a-d376-46ba-926b-574c8b2464ba
+eval-001-texture.png,PNG,texture,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,PNG,182.45,5a8809fd-ccc0-4ddf-b709-c2c766080c3e
+eval-001-texture.png,PNG,texture,crop 90%,transform,crop,True,SUCCESS,,True,True,PNG,142.56,6d6e0ae8-3be8-4305-89b7-cbcbacc3e56f
+eval-001-texture.png,PNG,texture,resize 50%,transform,resize,True,SUCCESS,,True,True,PNG,136.6,7e1ee5b6-bc0c-4f4e-a25d-65c8b91865aa
+eval-001-texture.png,PNG,texture,rotate 90°,transform,rotate,True,SUCCESS,,True,True,PNG,177.0,01329d39-d339-44fb-a0ef-9e43fb2036c2
+eval-001-texture.png,PNG,texture,rotate 3°,transform,rotate,True,SUCCESS,,True,True,PNG,261.2,10ad3bc3-fa6d-40bf-bc75-1bf1159d1cb5
+eval-001-texture.png,PNG,texture,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,PNG,138.71,15ee716a-eb42-41b7-acb7-54f82684ff91
+eval-001-texture.png,PNG,texture,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,PNG,160.07,01fb0994-10b7-4370-85e8-9bc199556bd4
+eval-001-texture.png,PNG,texture,replace,replace,replace,True,SUCCESS,,True,True,JPEG,58.65,6f3b388a-9752-477b-88f1-7e4c6e40be13
+eval-001-texture.png,PNG,texture,set artist,metadata,set_fields,True,SUCCESS,,True,True,PNG,96.24,23a2b06f-18c8-4876-9488-d6bdf2bf5179
+eval-001-texture.png,PNG,texture,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,PNG,117.62,b77d11b4-f2c2-4098-b07d-0d5d3d8c28a6
+eval-001-texture.png,PNG,texture,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,PNG,87.65,59778c2a-9e22-4046-9c31-84d600c781d6
+eval-001-texture.png,PNG,texture,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.42,e9fa507b-c93e-44c5-93ba-5d50868a7e76
+eval-001-texture.png,PNG,texture,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.38,3709a093-6b0a-48cc-8a4e-e8fe121d5d96
+eval-001-texture.png,PNG,texture,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.39,a8b23423-cc03-4544-91a8-f5ad8e970c45
+eval-001-texture.png,PNG,texture,convert to PNG,compression,convert_format,False,FAILED,The image is already PNG; choose a different target format.,,,,0.34,6c7e1c1d-7a8f-432f-8807-0f3f7761584d
+eval-001-texture.png,PNG,texture,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,75.47,e55e1a8f-5939-4774-90b0-3da6157e4a63
+eval-001-texture.png,PNG,texture,bit flip (middle),binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,83.98,f4d535b8-64dc-4629-8602-92f00e51f542
+eval-001-texture.png,PNG,texture,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,82.08,b4839a23-8635-4c61-8cb1-14491a0e8868
+eval-001-texture.png,PNG,texture,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,83.56,34e17f41-f35e-4100-b476-addd695acebc
+eval-001-texture.png,PNG,texture,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,89.15,ce0fc64d-abb3-47bc-8aca-5f79e9e66006
+eval-002-shapes.jpg,JPEG,shapes,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,JPEG,62.66,f8a3fe4f-0f2e-4263-baf7-fcd6bf6a6e3a
+eval-002-shapes.jpg,JPEG,shapes,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,JPEG,61.36,2395d4a3-26a4-4dfb-9793-e14cf9da3f35
+eval-002-shapes.jpg,JPEG,shapes,circle,pixel,draw_circle,True,SUCCESS,,True,True,JPEG,86.36,5ca7c94b-be62-4b3e-b088-7ad2e03d869f
+eval-002-shapes.jpg,JPEG,shapes,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,83.02,08c3c5eb-bb41-4806-89da-050df084b761
+eval-002-shapes.jpg,JPEG,shapes,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,65.68,97d62dad-d2bf-4d85-9f8b-0f4b00d2139f
+eval-002-shapes.jpg,JPEG,shapes,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,JPEG,64.68,9d7bcaf6-dfc1-49e6-b2df-2577b193c124
+eval-002-shapes.jpg,JPEG,shapes,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,JPEG,54.82,bb24ee1d-b66e-4b7b-9865-761295fa9060
+eval-002-shapes.jpg,JPEG,shapes,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,JPEG,78.91,08bfc84e-8fdc-4583-a152-efb401838fef
+eval-002-shapes.jpg,JPEG,shapes,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,JPEG,73.33,975d02eb-cc71-4faa-87df-17ecf2f05735
+eval-002-shapes.jpg,JPEG,shapes,crop 90%,transform,crop,True,SUCCESS,,True,True,JPEG,61.83,d911f44c-cc81-45f3-96fa-5594ce25124f
+eval-002-shapes.jpg,JPEG,shapes,resize 50%,transform,resize,True,SUCCESS,,True,True,JPEG,53.72,abf9fd43-02fa-49e8-bec3-76a99126d7b0
+eval-002-shapes.jpg,JPEG,shapes,rotate 90°,transform,rotate,True,SUCCESS,,True,True,JPEG,55.61,2a747882-ff42-4063-a80d-2e6fe77a8fc9
+eval-002-shapes.jpg,JPEG,shapes,rotate 3°,transform,rotate,True,SUCCESS,,True,True,JPEG,59.41,19cd55de-f511-4917-bd53-8062f787785c
+eval-002-shapes.jpg,JPEG,shapes,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,JPEG,56.5,90424d49-611a-4a8e-9a89-f6fe3068b62e
+eval-002-shapes.jpg,JPEG,shapes,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,JPEG,76.57,fe264bc8-e90c-436e-aac3-d6b7fe3465b2
+eval-002-shapes.jpg,JPEG,shapes,replace,replace,replace,True,SUCCESS,,True,True,WEBP,125.72,611a2a88-2a42-4699-90cc-f195f2a674f1
+eval-002-shapes.jpg,JPEG,shapes,set artist,metadata,set_fields,True,SUCCESS,,True,True,JPEG,54.35,0580bc9c-b09e-41d3-bb3a-7ea95705c078
+eval-002-shapes.jpg,JPEG,shapes,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,JPEG,64.75,98d8f35a-3baa-4d25-8e17-f91c80b7383f
+eval-002-shapes.jpg,JPEG,shapes,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,JPEG,46.21,f8dc703e-d6e2-4510-955c-c873ff90aca9
+eval-002-shapes.jpg,JPEG,shapes,JPEG q95,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,59.38,cedf7fac-184a-4b15-9f43-6b5e66bf8307
+eval-002-shapes.jpg,JPEG,shapes,JPEG q75,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,59.82,d516948d-9e63-4740-86ad-82cf3aaf04c7
+eval-002-shapes.jpg,JPEG,shapes,JPEG q50,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,59.13,97218bae-015b-46a3-9436-5d216347788b
+eval-002-shapes.jpg,JPEG,shapes,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,96.24,1ab6f55e-b90e-4997-912f-560ff242f9ad
+eval-002-shapes.jpg,JPEG,shapes,convert to JPEG,compression,convert_format,False,FAILED,The image is already JPEG; choose a different target format.,,,,0.37,a3fb035e-b27f-43d0-8819-7125d618e097
+eval-002-shapes.jpg,JPEG,shapes,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,JPEG,58.27,663b4c07-4897-478b-bee7-15f84ecaed0d
+eval-002-shapes.jpg,JPEG,shapes,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,110.32,728a312d-b05b-4cb7-aa39-a0ee9112afd1
+eval-002-shapes.jpg,JPEG,shapes,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,58.01,a76a865b-32d9-4703-b712-e65f0f599172
+eval-002-shapes.jpg,JPEG,shapes,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,58.53,17e8af69-4744-470b-952b-ae250a4c8182
+eval-003-fractal.webp,WEBP,fractal,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,WEBP,270.88,cf043c83-f709-4aca-bb05-357a226feb4c
+eval-003-fractal.webp,WEBP,fractal,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,WEBP,326.13,604d23c9-04b5-4650-b306-deb6a305757b
+eval-003-fractal.webp,WEBP,fractal,circle,pixel,draw_circle,True,SUCCESS,,True,True,WEBP,285.72,09f32ca8-43e5-4409-baba-b268cf5fa151
+eval-003-fractal.webp,WEBP,fractal,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,WEBP,299.17,7302c900-3f43-454b-8487-98a8f5181e76
+eval-003-fractal.webp,WEBP,fractal,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,WEBP,283.74,24903599-4e74-41fa-b597-b3a78ba55e35
+eval-003-fractal.webp,WEBP,fractal,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,WEBP,312.89,caca22b5-523f-4086-9fd7-7f980e60bc96
+eval-003-fractal.webp,WEBP,fractal,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,WEBP,279.67,a0fa8282-f9b0-461d-8ad5-5206920791e7
+eval-003-fractal.webp,WEBP,fractal,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,WEBP,363.41,ce5137f2-b6f4-4828-9540-b85cf84ff23c
+eval-003-fractal.webp,WEBP,fractal,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,WEBP,380.13,7e69a99b-1d6c-4838-bc9b-5e5d76059faa
+eval-003-fractal.webp,WEBP,fractal,crop 90%,transform,crop,True,SUCCESS,,True,True,WEBP,267.5,ab7fa067-5f46-4afd-975e-892e235485cd
+eval-003-fractal.webp,WEBP,fractal,resize 50%,transform,resize,True,SUCCESS,,True,True,WEBP,195.73,3ec886f2-b896-4668-9e48-39cbc71b6758
+eval-003-fractal.webp,WEBP,fractal,rotate 90°,transform,rotate,True,SUCCESS,,True,True,WEBP,289.03,3e74c9bb-5ffc-4543-a7ce-41201552216c
+eval-003-fractal.webp,WEBP,fractal,rotate 3°,transform,rotate,True,SUCCESS,,True,True,WEBP,418.91,37c76e3c-fd5f-4112-be16-d323f6b71fe8
+eval-003-fractal.webp,WEBP,fractal,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,WEBP,261.07,04d86c8f-8f11-4890-a082-58dbe8e29017
+eval-003-fractal.webp,WEBP,fractal,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,WEBP,261.28,b20c4e9d-68e2-4df7-913e-44e6c212e492
+eval-003-fractal.webp,WEBP,fractal,replace,replace,replace,True,SUCCESS,,True,True,PNG,87.87,0e319f41-a334-4416-96df-6134974cdb94
+eval-003-fractal.webp,WEBP,fractal,set artist,metadata,set_fields,True,SUCCESS,,True,True,WEBP,289.03,d68ae3a3-2170-40ae-9023-8be61f010ad1
+eval-003-fractal.webp,WEBP,fractal,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,WEBP,281.75,3df23294-b6dc-421a-8fa6-93fa3d83645a
+eval-003-fractal.webp,WEBP,fractal,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,WEBP,231.71,aed0364d-c20a-42e1-9af0-b6fcbd432fa3
+eval-003-fractal.webp,WEBP,fractal,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is WEBP. Use convert_format instead.,,,,0.38,a1371483-2081-4e5f-b8b2-04c4770c2aea
+eval-003-fractal.webp,WEBP,fractal,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is WEBP. Use convert_format instead.,,,,0.39,3bc6b18b-b3c2-48da-87c4-c5464e839b4b
+eval-003-fractal.webp,WEBP,fractal,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is WEBP. Use convert_format instead.,,,,0.37,2eb28e54-b138-4a8d-aa9c-f99b20677465
+eval-003-fractal.webp,WEBP,fractal,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,216.04,249507ee-28f2-49ad-9337-a2a0cc89af59
+eval-003-fractal.webp,WEBP,fractal,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,100.74,10ebef48-37ae-4473-a81b-d6f6b767738b
+eval-003-fractal.webp,WEBP,fractal,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,WEBP,109.73,8bbc7015-46c9-400a-be07-2928e29a93a0
+eval-003-fractal.webp,WEBP,fractal,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,77.49,ec145ca6-7823-496a-af58-27496aec79d8
+eval-003-fractal.webp,WEBP,fractal,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,74.33,edfb473d-1209-41fa-8228-d5551735d9b5
+eval-003-fractal.webp,WEBP,fractal,corrupt 32 bytes,binary,corrupt,True,SUCCESS,,True,True,WEBP,113.9,f693fe8a-b0ac-473a-9d42-1b74559061cf
+eval-004-document.png,PNG,document,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,PNG,188.75,fbc11176-c131-4b3c-a2ee-a15e09e65545
+eval-004-document.png,PNG,document,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,PNG,161.6,4e31ccfc-56a0-4c13-9666-66e6b0d26d15
+eval-004-document.png,PNG,document,circle,pixel,draw_circle,True,SUCCESS,,True,True,PNG,169.87,9d2336ef-1cb8-4fcb-9ef9-1f9ea731b067
+eval-004-document.png,PNG,document,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,PNG,190.29,dcc3e504-e354-42de-92ab-3e22b8d025d1
+eval-004-document.png,PNG,document,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,PNG,95.77,58f95523-d75f-4296-ad7b-81ae7af2da7a
+eval-004-document.png,PNG,document,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,PNG,217.52,9fa6b887-def6-49a9-913a-c625ba262624
+eval-004-document.png,PNG,document,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,PNG,137.14,8c570138-6848-475a-b0bb-61d43678c635
+eval-004-document.png,PNG,document,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,PNG,210.0,f0a29da5-e334-4bc9-87e9-7471356cb417
+eval-004-document.png,PNG,document,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,PNG,213.25,a02d8d1e-d3fb-4e3e-99c3-38bf1061167b
+eval-004-document.png,PNG,document,crop 90%,transform,crop,True,SUCCESS,,True,True,PNG,178.56,3731dd6f-070e-47d6-b682-721233b0b586
+eval-004-document.png,PNG,document,resize 50%,transform,resize,True,SUCCESS,,True,True,PNG,137.01,f7eae1d7-632b-4ec7-b86e-e80a4c611e07
+eval-004-document.png,PNG,document,rotate 90°,transform,rotate,True,SUCCESS,,True,True,PNG,215.68,186afea7-e8ff-4290-8056-776b2967d3ba
+eval-004-document.png,PNG,document,rotate 3°,transform,rotate,True,SUCCESS,,True,True,PNG,201.14,67cf8ef7-526a-4426-b520-58701952b00d
+eval-004-document.png,PNG,document,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,PNG,203.82,ab017a81-d354-43f1-ab01-298e5c27464d
+eval-004-document.png,PNG,document,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,PNG,180.33,345192a5-45df-4dd8-b7fc-4dab7e7dda03
+eval-004-document.png,PNG,document,replace,replace,replace,True,SUCCESS,,True,True,TIFF,73.67,ea66ec4c-104c-4bb6-964e-f119ea8cf394
+eval-004-document.png,PNG,document,set artist,metadata,set_fields,True,SUCCESS,,True,True,PNG,70.25,58fc688d-a3be-4453-9996-34988c3cf754
+eval-004-document.png,PNG,document,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,PNG,75.32,deeadc22-d5c3-4f56-9d3a-fbf89792c310
+eval-004-document.png,PNG,document,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,PNG,84.97,b0602cd8-5da0-42d9-b29e-e2ae4d909ae0
+eval-004-document.png,PNG,document,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.67,29b589a8-158c-4a01-870b-bfb701647fb2
+eval-004-document.png,PNG,document,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.58,eca13a3a-8674-4506-bc40-92dc68ebf57d
+eval-004-document.png,PNG,document,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.62,1fd09e59-3d49-4e6f-9ebd-fb989594bc31
+eval-004-document.png,PNG,document,convert to PNG,compression,convert_format,False,FAILED,The image is already PNG; choose a different target format.,,,,0.53,dcef9cf6-26a4-441a-8cc2-5a83e3f2cf42
+eval-004-document.png,PNG,document,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,68.34,cbd0d4ef-d926-4294-b26c-ffd13476e69b
+eval-004-document.png,PNG,document,bit flip (middle),binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,66.68,b142b6b8-2676-45b9-86a7-ab10ec718e35
+eval-004-document.png,PNG,document,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,87.44,9601f36d-ef21-4b3a-934b-70fe97190a19
+eval-004-document.png,PNG,document,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,112.89,d58c8e0d-a9ee-46ee-acc2-3025a425efd2
+eval-004-document.png,PNG,document,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,65.87,3930c026-f8d3-4bc2-9c01-8be0419b6dd5
+eval-005-landscape.tiff,TIFF,landscape,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,TIFF,94.69,7bfe10ef-532d-47dd-a8e6-ca790d41b70e
+eval-005-landscape.tiff,TIFF,landscape,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,TIFF,112.95,65033568-d8da-4756-9c3a-7faa957a70e7
+eval-005-landscape.tiff,TIFF,landscape,circle,pixel,draw_circle,True,SUCCESS,,True,True,TIFF,104.85,506e44d8-3e7e-4cd0-8a5d-b424d3ff6540
+eval-005-landscape.tiff,TIFF,landscape,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,TIFF,87.84,0d26670c-c1ef-4444-8c74-d955340c6f4d
+eval-005-landscape.tiff,TIFF,landscape,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,TIFF,111.07,d2045e1f-9a2d-4eee-924b-c03f7328f3c1
+eval-005-landscape.tiff,TIFF,landscape,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,TIFF,95.54,6fa8b6a6-3b92-4b06-a517-babc6a21a45a
+eval-005-landscape.tiff,TIFF,landscape,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,TIFF,92.12,d438b82d-a5a7-42db-b693-531736133675
+eval-005-landscape.tiff,TIFF,landscape,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,TIFF,110.77,029f29b5-956b-4731-b986-248e938a9740
+eval-005-landscape.tiff,TIFF,landscape,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,TIFF,111.95,f4494021-4e74-4912-9dac-f7677eb96a9c
+eval-005-landscape.tiff,TIFF,landscape,crop 90%,transform,crop,True,SUCCESS,,True,True,TIFF,104.88,138888dd-8a03-4cb5-b094-27d75c3160d2
+eval-005-landscape.tiff,TIFF,landscape,resize 50%,transform,resize,True,SUCCESS,,True,True,TIFF,107.49,17e8db23-b776-4963-ae54-21d46ef6d13b
+eval-005-landscape.tiff,TIFF,landscape,rotate 90°,transform,rotate,True,SUCCESS,,True,True,TIFF,139.55,7135bc83-76e9-48ec-ad5e-9a61a5c3e84b
+eval-005-landscape.tiff,TIFF,landscape,rotate 3°,transform,rotate,True,SUCCESS,,True,True,TIFF,130.9,715ffe60-ff8e-43b8-8aa4-b65e8e06b8ba
+eval-005-landscape.tiff,TIFF,landscape,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,TIFF,141.55,9938993e-b16b-4645-9aa4-80473a3f1dd6
+eval-005-landscape.tiff,TIFF,landscape,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,TIFF,137.43,7b51c3c9-a827-407e-bec1-1a0e8e503705
+eval-005-landscape.tiff,TIFF,landscape,replace,replace,replace,True,SUCCESS,,True,True,JPEG,96.5,09b2a65e-b4e4-40c7-a563-00c9f947bf77
+eval-005-landscape.tiff,TIFF,landscape,set artist,metadata,set_fields,True,SUCCESS,,True,True,TIFF,283.47,7ca8e8a0-dc25-4a73-b622-becf46259987
+eval-005-landscape.tiff,TIFF,landscape,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,TIFF,271.78,0d683ab7-04de-41ee-986e-0f1d51e00a3b
+eval-005-landscape.tiff,TIFF,landscape,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,TIFF,265.97,d658578d-b673-4ba9-9fc0-c8e7b65db42f
+eval-005-landscape.tiff,TIFF,landscape,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is TIFF. Use convert_format instead.,,,,1.21,cdc780a4-757c-4f45-9c4d-91a3dbc680e6
+eval-005-landscape.tiff,TIFF,landscape,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is TIFF. Use convert_format instead.,,,,1.15,895720f0-6d50-4f5d-a80e-2ce37d37379b
+eval-005-landscape.tiff,TIFF,landscape,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is TIFF. Use convert_format instead.,,,,1.02,eea8e4e4-71f7-4675-a72b-2d7087e81365
+eval-005-landscape.tiff,TIFF,landscape,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,200.36,5315d1be-7c7c-46aa-9a02-34e4d0ee3872
+eval-005-landscape.tiff,TIFF,landscape,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,56.43,4bbbdfae-5443-4575-ab6a-398da303e417
+eval-005-landscape.tiff,TIFF,landscape,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,TIFF,78.91,44d2e043-6133-42fa-b446-3daf3d3b0d81
+eval-005-landscape.tiff,TIFF,landscape,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,74.37,c2275404-c2b4-44dc-9fbb-fe24e0ed5926
+eval-005-landscape.tiff,TIFF,landscape,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,75.75,99f0ae6c-c2f0-4150-8791-4178ccabc651
+eval-005-landscape.tiff,TIFF,landscape,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,67.42,96afc22b-3cce-4f9f-8630-9a35f4f6a32d
+eval-006-texture.jpg,JPEG,texture,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,JPEG,100.33,f6bd5616-b02b-4cba-9d2e-2429373fe772
+eval-006-texture.jpg,JPEG,texture,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,JPEG,146.47,5cd000ff-fa39-468d-bf6e-3578a63307f5
+eval-006-texture.jpg,JPEG,texture,circle,pixel,draw_circle,True,SUCCESS,,True,True,JPEG,91.53,d98851f8-3946-42b4-b43c-cb70881d3e79
+eval-006-texture.jpg,JPEG,texture,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,107.96,e581f1b1-b80a-4b76-a8f7-536cd5814aec
+eval-006-texture.jpg,JPEG,texture,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,122.3,421c5da4-d65a-4ba4-94bc-cd2ad53c3d5c
+eval-006-texture.jpg,JPEG,texture,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,JPEG,123.63,557f7ed7-e1d6-4269-bcde-237b3c767bf6
+eval-006-texture.jpg,JPEG,texture,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,JPEG,118.05,a2817b71-49be-47b8-b248-4ddcfdf38514
+eval-006-texture.jpg,JPEG,texture,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,JPEG,193.28,9c4c6c69-2542-4109-80ca-c4150d776399
+eval-006-texture.jpg,JPEG,texture,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,JPEG,151.98,575b6f39-1782-4a89-a953-5bb9d4693d12
+eval-006-texture.jpg,JPEG,texture,crop 90%,transform,crop,True,SUCCESS,,True,True,JPEG,88.18,c662ec70-4aeb-47a7-9c96-9bd18e4fbd35
+eval-006-texture.jpg,JPEG,texture,resize 50%,transform,resize,True,SUCCESS,,True,True,JPEG,110.9,7a4c5d16-db44-43dc-8dcf-97bcab94179f
+eval-006-texture.jpg,JPEG,texture,rotate 90°,transform,rotate,True,SUCCESS,,True,True,JPEG,101.2,55e3a0f0-c13e-4333-ab17-9981fbb57836
+eval-006-texture.jpg,JPEG,texture,rotate 3°,transform,rotate,True,SUCCESS,,True,True,JPEG,271.78,726fa0a1-ca4a-4bd3-956e-f7a7a98248d9
+eval-006-texture.jpg,JPEG,texture,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,JPEG,97.62,01bf4aa7-0467-4a85-a0c9-a0cb75feb12a
+eval-006-texture.jpg,JPEG,texture,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,JPEG,94.44,f30d9910-5a94-4941-9e82-ba09f2607a31
+eval-006-texture.jpg,JPEG,texture,replace,replace,replace,True,SUCCESS,,True,True,GIF,78.37,dd4c92bf-bd75-4de8-acfb-00400aea648b
+eval-006-texture.jpg,JPEG,texture,set artist,metadata,set_fields,True,SUCCESS,,True,True,JPEG,71.56,0d3b5510-04c4-4a14-ab45-89dbefa5dbe9
+eval-006-texture.jpg,JPEG,texture,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,JPEG,73.68,b2dfdede-f622-4e3f-9f7e-812efe790ee0
+eval-006-texture.jpg,JPEG,texture,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,JPEG,80.76,fd530a8f-5739-4f37-a7e9-6ba6e5a8e160
+eval-006-texture.jpg,JPEG,texture,JPEG q95,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,104.92,c4399f17-ec41-4426-b8b6-600be07a2775
+eval-006-texture.jpg,JPEG,texture,JPEG q75,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,93.95,ab1bdd35-3ecd-4932-b589-c78cc0844975
+eval-006-texture.jpg,JPEG,texture,JPEG q50,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,94.18,db566374-42c3-4ea9-877e-7b6174244cf4
+eval-006-texture.jpg,JPEG,texture,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,224.2,2e8cae02-5d73-4a17-a066-0fae72961265
+eval-006-texture.jpg,JPEG,texture,convert to JPEG,compression,convert_format,False,FAILED,The image is already JPEG; choose a different target format.,,,,0.45,92d70bb0-e6a4-4c14-b56e-27c4f5e2bcb3
+eval-006-texture.jpg,JPEG,texture,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,JPEG,88.14,384d0694-c8e8-4cdd-8993-c32e58169f6a
+eval-006-texture.jpg,JPEG,texture,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,71.8,414fda52-6f2a-462c-97a5-4d327620760d
+eval-006-texture.jpg,JPEG,texture,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,62.35,b9e0e78d-a9ba-4218-a87a-48cd78040db9
+eval-006-texture.jpg,JPEG,texture,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,76.09,78afcd3c-a844-4bcf-8307-42869d90e5df
+eval-007-shapes.gif,GIF,shapes,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,GIF,77.79,0f7f11f9-04e3-4844-b0cf-d468c2b072e0
+eval-007-shapes.gif,GIF,shapes,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,GIF,76.98,beb8d3f6-785c-443f-9d2e-01834d8cc32e
+eval-007-shapes.gif,GIF,shapes,circle,pixel,draw_circle,True,SUCCESS,,True,True,GIF,91.12,b8b07ca1-7d02-4751-9619-e0d902ca928b
+eval-007-shapes.gif,GIF,shapes,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,GIF,79.11,a79d13bc-5f3f-4808-9ae7-d361bf16d2be
+eval-007-shapes.gif,GIF,shapes,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,GIF,87.89,17978919-f043-4f24-86bb-78a99319c9dc
+eval-007-shapes.gif,GIF,shapes,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,GIF,83.38,1b9e03ce-ca20-448e-b7c4-3f30efbda67c
+eval-007-shapes.gif,GIF,shapes,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,GIF,96.46,16b86f63-cbd7-4ee1-8e33-0f3ecc69807f
+eval-007-shapes.gif,GIF,shapes,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,GIF,103.61,5471dcfb-ee8e-4ebb-b397-d7f5d6221b25
+eval-007-shapes.gif,GIF,shapes,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,GIF,86.46,939ef753-650a-4cb0-b056-4af8f0a11a23
+eval-007-shapes.gif,GIF,shapes,crop 90%,transform,crop,True,SUCCESS,,True,True,GIF,103.3,15454cd0-508e-40aa-88af-dc0c70fe3ee0
+eval-007-shapes.gif,GIF,shapes,resize 50%,transform,resize,True,SUCCESS,,True,True,GIF,89.15,a3cdaf3c-dbcc-492f-b8ec-28b99eddb746
+eval-007-shapes.gif,GIF,shapes,rotate 90°,transform,rotate,True,SUCCESS,,True,True,GIF,81.8,dda76c0b-fdfb-4144-a8e8-d69bcaf29c51
+eval-007-shapes.gif,GIF,shapes,rotate 3°,transform,rotate,True,SUCCESS,,True,True,GIF,96.09,3fba69b1-ca82-45f5-8829-78e84870a76c
+eval-007-shapes.gif,GIF,shapes,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,GIF,111.73,57f281e6-cdab-43cd-93a4-525189e936fe
+eval-007-shapes.gif,GIF,shapes,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,GIF,91.54,26320766-7826-4fd8-8201-230d1f3cf79c
+eval-007-shapes.gif,GIF,shapes,replace,replace,replace,True,SUCCESS,,True,True,PNG,83.71,80441df1-f02b-4b16-955a-028b58f02e10
+eval-007-shapes.gif,GIF,shapes,set artist,metadata,set_fields,False,FAILED,GIF files have no standard EXIF metadata container.,,,,0.38,0179f8a3-95c4-4679-aabb-a7009ead1d9e
+eval-007-shapes.gif,GIF,shapes,set timestamp,metadata,set_fields,False,FAILED,GIF files have no standard EXIF metadata container.,,,,0.29,3d0d9397-6edf-4a28-9da5-cceaa540959d
+eval-007-shapes.gif,GIF,shapes,remove metadata,metadata,remove_metadata,False,FAILED,GIF files have no standard metadata container to remove.,,,,0.25,0eaf95d6-df75-474c-92cd-4858b7e36a17
+eval-007-shapes.gif,GIF,shapes,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is GIF. Use convert_format instead.,,,,0.32,1c918e58-ea84-435b-af37-2e96c83eb7ae
+eval-007-shapes.gif,GIF,shapes,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is GIF. Use convert_format instead.,,,,0.28,c8fff660-eb1b-424f-9d03-edd337db4488
+eval-007-shapes.gif,GIF,shapes,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is GIF. Use convert_format instead.,,,,0.28,156d9ad6-1812-4238-99dd-b15435ab83b5
+eval-007-shapes.gif,GIF,shapes,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,78.86,8fb34e82-c742-4ca9-a0e1-5c38d14d331f
+eval-007-shapes.gif,GIF,shapes,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,47.26,2a0febbc-157f-450c-9622-07f42f5f67b8
+eval-007-shapes.gif,GIF,shapes,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,GIF,78.15,2f878c27-1eab-4f83-9d9f-3259f960b080
+eval-007-shapes.gif,GIF,shapes,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,70.2,05cb4af3-af79-42a4-907d-1ca9cdbd32d6
+eval-007-shapes.gif,GIF,shapes,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,98.63,63cb1057-9bbc-4873-8de6-07dbbacea750
+eval-007-shapes.gif,GIF,shapes,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,76.94,67a8f659-1b7e-443d-a5e2-309c7665708c
+eval-008-fractal.png,PNG,fractal,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,PNG,107.34,c9b2adf5-4860-45d0-b65f-688fe59142ff
+eval-008-fractal.png,PNG,fractal,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,PNG,118.64,9237ba2e-dae4-47c2-8a51-f0a19b06989e
+eval-008-fractal.png,PNG,fractal,circle,pixel,draw_circle,True,SUCCESS,,True,True,PNG,147.66,a1071fa5-bbc7-41d4-b9ca-9caca388783d
+eval-008-fractal.png,PNG,fractal,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,PNG,121.09,e990bc3f-06fb-42c4-bc87-50e1c9ded9cf
+eval-008-fractal.png,PNG,fractal,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,PNG,122.94,fb78a0c2-847e-4a93-8e77-73d060770218
+eval-008-fractal.png,PNG,fractal,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,PNG,91.4,648ccba9-31c1-420f-9f79-affa29f6d695
+eval-008-fractal.png,PNG,fractal,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,PNG,102.83,9c5b33b7-805b-4f09-9280-17e0f876aea3
+eval-008-fractal.png,PNG,fractal,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,PNG,253.59,ec0bbe67-adbc-4fcb-b207-a3a489535278
+eval-008-fractal.png,PNG,fractal,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,PNG,108.18,5b4ef898-ea69-4b70-9808-aaa95aa83260
+eval-008-fractal.png,PNG,fractal,crop 90%,transform,crop,True,SUCCESS,,True,True,PNG,96.49,8086a478-2629-4ad9-a84f-e86b1672fea4
+eval-008-fractal.png,PNG,fractal,resize 50%,transform,resize,True,SUCCESS,,True,True,PNG,75.19,6b4e9ef8-abd9-47d6-9e55-2efe255be40c
+eval-008-fractal.png,PNG,fractal,rotate 90°,transform,rotate,True,SUCCESS,,True,True,PNG,113.02,cb962a29-24fd-4143-87f1-eba01bb1b8e2
+eval-008-fractal.png,PNG,fractal,rotate 3°,transform,rotate,True,SUCCESS,,True,True,PNG,122.13,89fbebae-2c00-4e00-a55c-0487b785fa3a
+eval-008-fractal.png,PNG,fractal,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,PNG,108.29,9cac703f-79a5-4f9d-9ba9-09822481e98b
+eval-008-fractal.png,PNG,fractal,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,PNG,90.18,39d843c5-41aa-4df8-be9d-8a5ae058f94f
+eval-008-fractal.png,PNG,fractal,replace,replace,replace,True,SUCCESS,,True,True,BMP,83.23,926e6097-9d9c-4b3e-9268-ebafef9e9d31
+eval-008-fractal.png,PNG,fractal,set artist,metadata,set_fields,True,SUCCESS,,True,True,PNG,77.92,d5faca44-46aa-4caa-a0bf-7a35eba35b23
+eval-008-fractal.png,PNG,fractal,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,PNG,90.84,e26a39d0-bb84-4645-844c-3b2e58f63618
+eval-008-fractal.png,PNG,fractal,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,PNG,83.0,176f7c16-bc7d-4e61-a176-0c5654932ee4
+eval-008-fractal.png,PNG,fractal,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.4,463208dd-0e03-4668-9f97-001732ce2430
+eval-008-fractal.png,PNG,fractal,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.36,07a86576-1fd7-4ddd-b952-e1d8f830776d
+eval-008-fractal.png,PNG,fractal,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.31,8a9b88c2-c86d-46b8-b0aa-a341054b034d
+eval-008-fractal.png,PNG,fractal,convert to PNG,compression,convert_format,False,FAILED,The image is already PNG; choose a different target format.,,,,0.37,7c55fb62-ec82-4a05-9d95-8953c441224e
+eval-008-fractal.png,PNG,fractal,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,55.87,20a4406b-eb37-46fd-aa5a-8b163d231128
+eval-008-fractal.png,PNG,fractal,bit flip (middle),binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,82.63,888cc124-3d21-4714-a569-8457168cfe48
+eval-008-fractal.png,PNG,fractal,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,86.1,5fce95b0-63aa-4c0c-95d1-36f9b7bfd122
+eval-008-fractal.png,PNG,fractal,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,67.45,70a90c77-889b-4482-8d80-c02356f4ad87
+eval-008-fractal.png,PNG,fractal,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,68.94,aa2afa1a-5984-4f9a-bde3-9e0d382eea1d
+eval-009-document.bmp,BMP,document,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,BMP,96.2,5a72d712-adba-44bb-b570-c6517b006b16
+eval-009-document.bmp,BMP,document,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,BMP,97.76,c4b5d696-4417-4e71-897b-60f32e049ed8
+eval-009-document.bmp,BMP,document,circle,pixel,draw_circle,True,SUCCESS,,True,True,BMP,85.92,3eaabc08-dff1-482d-8ea7-19f5d5211f9c
+eval-009-document.bmp,BMP,document,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,BMP,86.76,3b70c97d-742f-4a1e-bc8f-dd187547c92f
+eval-009-document.bmp,BMP,document,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,BMP,87.61,f3c908a3-33e7-43d1-83dc-3064284f6a69
+eval-009-document.bmp,BMP,document,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,BMP,84.02,32f0b99f-82ae-4de7-805c-356b54ef552b
+eval-009-document.bmp,BMP,document,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,BMP,80.6,d049e11e-1fe7-4733-bdb7-8ab8479b1ebb
+eval-009-document.bmp,BMP,document,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,BMP,117.03,51914214-d3a4-43bb-ace8-2c2bdb2c09c2
+eval-009-document.bmp,BMP,document,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,BMP,94.85,46f04d27-029d-4d5b-8d74-05fd9dc3387b
+eval-009-document.bmp,BMP,document,crop 90%,transform,crop,True,SUCCESS,,True,True,BMP,74.53,7ba38b00-b1f4-4db8-bf88-49de0acdd796
+eval-009-document.bmp,BMP,document,resize 50%,transform,resize,True,SUCCESS,,True,True,BMP,87.09,dd2b1498-ee9d-43d9-8590-f371e88fb856
+eval-009-document.bmp,BMP,document,rotate 90°,transform,rotate,True,SUCCESS,,True,True,BMP,96.27,33df3261-bd33-4cab-8171-33d5b962736a
+eval-009-document.bmp,BMP,document,rotate 3°,transform,rotate,True,SUCCESS,,True,True,BMP,122.6,6841c4cc-8f54-45ea-9ba2-e025d44acf6b
+eval-009-document.bmp,BMP,document,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,BMP,77.3,96026e68-c513-48b0-a231-99c39de9a4b7
+eval-009-document.bmp,BMP,document,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,BMP,88.66,2c742e9e-386e-4f09-bd41-af1bf6b4c884
+eval-009-document.bmp,BMP,document,replace,replace,replace,True,SUCCESS,,True,True,JPEG,57.45,201b6c65-9a3f-4c5c-90f5-8bf28795d7f2
+eval-009-document.bmp,BMP,document,set artist,metadata,set_fields,False,FAILED,BMP files have no standard EXIF metadata container.,,,,2.52,34723d7d-01ae-49a2-a723-55c1419ad96d
+eval-009-document.bmp,BMP,document,set timestamp,metadata,set_fields,False,FAILED,BMP files have no standard EXIF metadata container.,,,,2.49,8f842cae-001c-492a-bae2-6790c871db73
+eval-009-document.bmp,BMP,document,remove metadata,metadata,remove_metadata,False,FAILED,BMP files have no standard metadata container to remove.,,,,2.37,e19a2c52-315b-4a78-a8b3-b3a639c588c3
+eval-009-document.bmp,BMP,document,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is BMP. Use convert_format instead.,,,,2.24,bb2f0c28-d130-4217-87a4-45551cc59883
+eval-009-document.bmp,BMP,document,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is BMP. Use convert_format instead.,,,,2.0,8fe4a640-ad96-49fc-b45a-f985960120fa
+eval-009-document.bmp,BMP,document,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is BMP. Use convert_format instead.,,,,1.71,cdaa563e-8ac7-470a-92ec-24b4773649f0
+eval-009-document.bmp,BMP,document,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,375.11,86dde7cb-233b-408c-af5b-017e517ac31c
+eval-009-document.bmp,BMP,document,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,59.17,1c0258ad-4878-40f8-b564-a4af65cc52f4
+eval-009-document.bmp,BMP,document,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,BMP,82.48,b88af91b-337f-4788-953d-693682649f80
+eval-009-document.bmp,BMP,document,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,75.14,c4a85d0e-155f-457d-8d05-85ab153a5b80
+eval-009-document.bmp,BMP,document,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,94.89,12e24260-6868-4828-80cc-5222b4470856
+eval-009-document.bmp,BMP,document,corrupt 32 bytes,binary,corrupt,True,SUCCESS,,True,True,BMP,75.23,892cd439-cc40-44af-a9bb-f9bc8c846135
+eval-010-landscape.jpg,JPEG,landscape,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,JPEG,45.61,dc477252-0865-45cf-9c80-fcb061ae21ea
+eval-010-landscape.jpg,JPEG,landscape,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,JPEG,45.06,0d6a9489-e6a1-4101-bbdf-d5e2cef8bc52
+eval-010-landscape.jpg,JPEG,landscape,circle,pixel,draw_circle,True,SUCCESS,,True,True,JPEG,47.76,2329bf87-d90a-4f3c-bbf0-31b521b6fcc6
+eval-010-landscape.jpg,JPEG,landscape,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,53.11,92ec5b68-823c-4d79-8e27-9ae8817ee2e7
+eval-010-landscape.jpg,JPEG,landscape,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,53.65,cbc74aa4-01f1-4ca7-81c4-b9009ee14b2a
+eval-010-landscape.jpg,JPEG,landscape,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,JPEG,52.13,db9e97c2-b0a5-4242-8ee8-b9a2786d20f7
+eval-010-landscape.jpg,JPEG,landscape,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,JPEG,55.79,3b2aecd3-1e60-4a8a-a693-13184579f5e9
+eval-010-landscape.jpg,JPEG,landscape,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,JPEG,56.28,79b56926-5295-4dd5-afe6-9b91cef908e2
+eval-010-landscape.jpg,JPEG,landscape,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,JPEG,46.29,090539d2-356a-4bec-958f-cfa3cef9778b
+eval-010-landscape.jpg,JPEG,landscape,crop 90%,transform,crop,True,SUCCESS,,True,True,JPEG,44.58,754d7848-c36f-4de3-ba55-3f99d8e98b38
+eval-010-landscape.jpg,JPEG,landscape,resize 50%,transform,resize,True,SUCCESS,,True,True,JPEG,46.09,729b25cc-546c-4921-8dc5-49a93458a384
+eval-010-landscape.jpg,JPEG,landscape,rotate 90°,transform,rotate,True,SUCCESS,,True,True,JPEG,54.05,483b624c-b472-4397-a82c-28f687b7f23b
+eval-010-landscape.jpg,JPEG,landscape,rotate 3°,transform,rotate,True,SUCCESS,,True,True,JPEG,64.56,689d3090-b441-4210-8384-406f2e926389
+eval-010-landscape.jpg,JPEG,landscape,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,JPEG,54.03,b713343b-6147-4b66-8f31-4b9bddac2427
+eval-010-landscape.jpg,JPEG,landscape,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,JPEG,51.69,b94995bd-f5c4-4669-8e6f-184440f51f3b
+eval-010-landscape.jpg,JPEG,landscape,replace,replace,replace,True,SUCCESS,,True,True,WEBP,93.45,0dc72713-ad34-48b8-8d7a-0d4939d1cd85
+eval-010-landscape.jpg,JPEG,landscape,set artist,metadata,set_fields,True,SUCCESS,,True,True,JPEG,47.94,61f03099-bb2a-4fb3-81fd-be725be36788
+eval-010-landscape.jpg,JPEG,landscape,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,JPEG,52.55,b8582a0a-2870-45b3-bc46-c0b34b95cbf7
+eval-010-landscape.jpg,JPEG,landscape,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,JPEG,45.44,5296b613-cf24-492f-902c-9be4f6ea3c0c
+eval-010-landscape.jpg,JPEG,landscape,JPEG q95,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,47.62,7b04ac6a-8b1f-4e4e-a03a-1c6fa3b77c8f
+eval-010-landscape.jpg,JPEG,landscape,JPEG q75,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,53.99,79169642-4203-42df-b354-dbf842961fa6
+eval-010-landscape.jpg,JPEG,landscape,JPEG q50,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,43.63,05ebc245-d130-422e-9fd9-3d766c7579d1
+eval-010-landscape.jpg,JPEG,landscape,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,95.41,c9df4ebe-2d33-4dcd-a6e4-17c0339beb56
+eval-010-landscape.jpg,JPEG,landscape,convert to JPEG,compression,convert_format,False,FAILED,The image is already JPEG; choose a different target format.,,,,0.31,d632a113-96d0-48f3-b53f-cb3fcb52f329
+eval-010-landscape.jpg,JPEG,landscape,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,JPEG,43.05,575e7e82-7f09-44b2-abdc-3ff5197e9fea
+eval-010-landscape.jpg,JPEG,landscape,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,59.48,4fa83def-092e-4f25-9635-aa0490ebff50
+eval-010-landscape.jpg,JPEG,landscape,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,41.75,f59554ee-8068-40f7-865e-e0cc7b62ab83
+eval-010-landscape.jpg,JPEG,landscape,corrupt 32 bytes,binary,corrupt,True,SUCCESS,,True,True,JPEG,52.77,ea754bbd-6a8a-4122-a864-c13e7aeb89b5
+eval-011-texture.webp,WEBP,texture,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,WEBP,218.51,6fbd7824-2b82-4a9f-98bc-662820eef8f8
+eval-011-texture.webp,WEBP,texture,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,WEBP,235.81,bc288614-7428-4981-9615-bf960b94afd3
+eval-011-texture.webp,WEBP,texture,circle,pixel,draw_circle,True,SUCCESS,,True,True,WEBP,243.18,1b0e6d86-c240-4988-a06a-dfd3ce2905c2
+eval-011-texture.webp,WEBP,texture,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,WEBP,234.59,eadf3f3d-eafc-4beb-89d0-9012951c5d5c
+eval-011-texture.webp,WEBP,texture,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,WEBP,215.27,edd2e5ca-4002-4749-8aa1-31d802eb0bab
+eval-011-texture.webp,WEBP,texture,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,WEBP,208.85,ecdc91be-9dc3-416e-931b-44928dbf322b
+eval-011-texture.webp,WEBP,texture,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,WEBP,215.55,2d328983-2ad2-44c7-8958-25b5f47369c0
+eval-011-texture.webp,WEBP,texture,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,WEBP,308.76,6534cf39-bdc0-48a9-9404-38a014b9a837
+eval-011-texture.webp,WEBP,texture,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,WEBP,321.29,a0c87476-7256-429e-b177-a3b9a21e8801
+eval-011-texture.webp,WEBP,texture,crop 90%,transform,crop,True,SUCCESS,,True,True,WEBP,195.55,34f5a7b9-41b6-4421-9fb8-a365df48ff4f
+eval-011-texture.webp,WEBP,texture,resize 50%,transform,resize,True,SUCCESS,,True,True,WEBP,161.48,3393e0f7-7d63-4811-b577-4e82882c225a
+eval-011-texture.webp,WEBP,texture,rotate 90°,transform,rotate,True,SUCCESS,,True,True,WEBP,231.49,0ff34023-50a1-4009-94af-74def673939f
+eval-011-texture.webp,WEBP,texture,rotate 3°,transform,rotate,True,SUCCESS,,True,True,WEBP,343.61,31594bc8-5a9b-4619-a280-7a61070151b5
+eval-011-texture.webp,WEBP,texture,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,WEBP,230.72,58b76c04-a731-4e2c-8e3d-f932f2eabf69
+eval-011-texture.webp,WEBP,texture,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,WEBP,273.09,4136c3bb-229c-451e-90e8-1b31d70888cc
+eval-011-texture.webp,WEBP,texture,replace,replace,replace,True,SUCCESS,,True,True,JPEG,58.36,3cf124fd-4032-4172-959a-defa3d0b09e2
+eval-011-texture.webp,WEBP,texture,set artist,metadata,set_fields,True,SUCCESS,,True,True,WEBP,312.87,de4f3992-fd20-41ae-939d-2def5cf4c12f
+eval-011-texture.webp,WEBP,texture,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,WEBP,287.28,fbd93e1e-4870-4563-ba49-3948cd5d388d
+eval-011-texture.webp,WEBP,texture,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,WEBP,288.28,37ce42d7-d72a-468e-8d8c-f8ba6dc25bd2
+eval-011-texture.webp,WEBP,texture,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is WEBP. Use convert_format instead.,,,,0.43,c5e1cd20-6602-4d77-ae0f-f4af01e70601
+eval-011-texture.webp,WEBP,texture,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is WEBP. Use convert_format instead.,,,,0.37,2f0a4a56-3c20-463c-b600-98d64e18a417
+eval-011-texture.webp,WEBP,texture,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is WEBP. Use convert_format instead.,,,,0.35,72e23e1e-286c-40a8-966e-362cf51b7f9e
+eval-011-texture.webp,WEBP,texture,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,160.5,629cb7d4-ecb5-4b7e-bb8f-7e76a92165a1
+eval-011-texture.webp,WEBP,texture,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,89.09,c26c088d-2641-438c-967b-6d3709327a33
+eval-011-texture.webp,WEBP,texture,bit flip (middle),binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,83.83,b63a5a25-5c90-4798-91ea-5b86c7435684
+eval-011-texture.webp,WEBP,texture,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,82.71,a94794cf-f7e6-4d93-94ed-521df9d3cefa
+eval-011-texture.webp,WEBP,texture,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,69.18,f814d758-3364-4923-b083-36a5a9fffbac
+eval-011-texture.webp,WEBP,texture,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,72.17,f17bd27d-92a2-42fc-be32-c0bbf609d768
+eval-012-shapes.jpg,JPEG,shapes,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,JPEG,56.3,c7089edc-541d-43fd-9f73-df30b3245cf8
+eval-012-shapes.jpg,JPEG,shapes,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,JPEG,73.43,83e4e65b-6271-4ed6-b3c6-1c96567aa148
+eval-012-shapes.jpg,JPEG,shapes,circle,pixel,draw_circle,True,SUCCESS,,True,True,JPEG,64.32,754075fe-11e2-4992-b650-fd402e3ebfa1
+eval-012-shapes.jpg,JPEG,shapes,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,55.79,141db006-cc7e-4aef-b277-b80bb3555de4
+eval-012-shapes.jpg,JPEG,shapes,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,50.85,063dab45-4506-42d9-a98b-62075402695e
+eval-012-shapes.jpg,JPEG,shapes,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,JPEG,64.32,10572bcc-d4e3-4e9f-982c-be8b2eb86c41
+eval-012-shapes.jpg,JPEG,shapes,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,JPEG,50.63,cfc9e79f-0f07-4641-96a8-4f458596a2dd
+eval-012-shapes.jpg,JPEG,shapes,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,JPEG,55.74,f417a0fb-6d63-4dba-863b-4b5e9354e2cd
+eval-012-shapes.jpg,JPEG,shapes,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,JPEG,63.13,3e1416ce-8e50-4a4e-9ae8-30a004569193
+eval-012-shapes.jpg,JPEG,shapes,crop 90%,transform,crop,True,SUCCESS,,True,True,JPEG,50.49,e1854d05-3ce1-48ab-8fc7-7f316b72bd5f
+eval-012-shapes.jpg,JPEG,shapes,resize 50%,transform,resize,True,SUCCESS,,True,True,JPEG,54.73,c788a019-1177-4993-82de-e2b27bace9b2
+eval-012-shapes.jpg,JPEG,shapes,rotate 90°,transform,rotate,True,SUCCESS,,True,True,JPEG,77.96,e5193275-5c6d-44b9-b554-73aab96651a4
+eval-012-shapes.jpg,JPEG,shapes,rotate 3°,transform,rotate,True,SUCCESS,,True,True,JPEG,70.82,557ffc52-e724-4a4d-abc5-b36060ba9bda
+eval-012-shapes.jpg,JPEG,shapes,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,JPEG,57.94,2d0aeeb1-d856-4fb3-8dd3-205e516d5d12
+eval-012-shapes.jpg,JPEG,shapes,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,JPEG,51.45,90ccd204-c649-4820-9d2d-0471e554b44a
+eval-012-shapes.jpg,JPEG,shapes,replace,replace,replace,True,SUCCESS,,True,True,PNG,82.34,91073400-8ace-47c3-8ed1-5e00294e2e28
+eval-012-shapes.jpg,JPEG,shapes,set artist,metadata,set_fields,True,SUCCESS,,True,True,JPEG,53.14,436ee919-5296-4269-8661-883a9ffedd20
+eval-012-shapes.jpg,JPEG,shapes,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,JPEG,51.82,20fa0c8e-3d0f-43e1-9ab3-d63d6f1ec65c
+eval-012-shapes.jpg,JPEG,shapes,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,JPEG,46.59,72f185b4-76f9-48be-a698-9a6ec0aa17dc
+eval-012-shapes.jpg,JPEG,shapes,JPEG q95,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,59.52,754b9293-588a-453e-9a39-8124f9f23c13
+eval-012-shapes.jpg,JPEG,shapes,JPEG q75,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,49.68,15edf774-46f5-4759-9982-85d87fd40924
+eval-012-shapes.jpg,JPEG,shapes,JPEG q50,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,49.66,e5d10cc7-6d87-4094-8492-1e3c620ee1f5
+eval-012-shapes.jpg,JPEG,shapes,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,82.36,77acc230-a2da-4158-9ed6-fb2947378b01
+eval-012-shapes.jpg,JPEG,shapes,convert to JPEG,compression,convert_format,False,FAILED,The image is already JPEG; choose a different target format.,,,,0.28,31d06c3e-3143-4b76-a821-e61f6932cccb
+eval-012-shapes.jpg,JPEG,shapes,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,JPEG,56.95,31a36cf2-b062-489e-b502-42e7b00f8183
+eval-012-shapes.jpg,JPEG,shapes,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,68.31,7b92c053-ec0f-44e7-848c-e731df2319ab
+eval-012-shapes.jpg,JPEG,shapes,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,49.46,eca8ffbc-efac-4e8b-96d0-64aef3f73b98
+eval-012-shapes.jpg,JPEG,shapes,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,50.64,724668a6-b1e3-4a3b-ab87-b7ee85babb52
+eval-013-fractal.png,PNG,fractal,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,PNG,107.95,b65ccb20-d01e-4d9f-865e-6815a1c2a215
+eval-013-fractal.png,PNG,fractal,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,PNG,127.92,43f2b96b-7aa0-43aa-8a14-b4182b9d6efe
+eval-013-fractal.png,PNG,fractal,circle,pixel,draw_circle,True,SUCCESS,,True,True,PNG,98.1,fefb0b9a-d87c-4666-b0e8-06fa1b4a2cf1
+eval-013-fractal.png,PNG,fractal,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,PNG,103.31,1cd09852-2c1d-4821-82f1-79747df03b43
+eval-013-fractal.png,PNG,fractal,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,PNG,93.94,d40d186b-ec9e-4f9a-8267-ddd3ddd2bfb6
+eval-013-fractal.png,PNG,fractal,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,PNG,108.25,3e37963b-9cad-45fa-97bb-1215bdc600f4
+eval-013-fractal.png,PNG,fractal,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,PNG,104.29,3108035e-405b-4dbb-89d7-cf3d599cd9df
+eval-013-fractal.png,PNG,fractal,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,PNG,354.59,b1a6c9c2-e97a-4cdb-ba17-231d248ab968
+eval-013-fractal.png,PNG,fractal,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,PNG,108.05,8a93f3dd-4f03-4c34-a317-9cae27f2b165
+eval-013-fractal.png,PNG,fractal,crop 90%,transform,crop,True,SUCCESS,,True,True,PNG,93.52,808a9e4a-2f3c-42b1-ab8b-ec0a127e8a4d
+eval-013-fractal.png,PNG,fractal,resize 50%,transform,resize,True,SUCCESS,,True,True,PNG,87.49,23a6c0bf-08d7-4ec3-aef3-d94516e2dfda
+eval-013-fractal.png,PNG,fractal,rotate 90°,transform,rotate,True,SUCCESS,,True,True,PNG,116.38,614b3630-e22d-4858-ab4c-3abfacb8bcf1
+eval-013-fractal.png,PNG,fractal,rotate 3°,transform,rotate,True,SUCCESS,,True,True,PNG,142.46,908e373c-4c6c-40f3-a174-1f904baac79d
+eval-013-fractal.png,PNG,fractal,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,PNG,101.99,b411cdd3-9f6d-44d2-8400-7d26d62ef810
+eval-013-fractal.png,PNG,fractal,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,PNG,137.92,beae34b0-2f3f-412f-b173-b13e2ea7fe68
+eval-013-fractal.png,PNG,fractal,replace,replace,replace,True,SUCCESS,,True,True,JPEG,90.87,15e826a8-bb5c-4a1f-be99-bfd2deb09ef4
+eval-013-fractal.png,PNG,fractal,set artist,metadata,set_fields,True,SUCCESS,,True,True,PNG,78.3,eac2a942-f4f1-4352-aec0-49ee83ab89fd
+eval-013-fractal.png,PNG,fractal,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,PNG,86.81,bb3f9ad2-1876-4ad0-b02a-3c72274ad202
+eval-013-fractal.png,PNG,fractal,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,PNG,75.5,00be86b0-1712-4229-ab4a-71ed485d12b6
+eval-013-fractal.png,PNG,fractal,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.39,20f43230-48f9-4490-8e33-0b16302bda60
+eval-013-fractal.png,PNG,fractal,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.39,771eccba-6b97-42c1-82a5-433227909ea2
+eval-013-fractal.png,PNG,fractal,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.48,e974323a-ce2e-45d9-b769-f4800010d6fc
+eval-013-fractal.png,PNG,fractal,convert to PNG,compression,convert_format,False,FAILED,The image is already PNG; choose a different target format.,,,,0.58,5ce09be6-510a-4798-871e-56e21a4b26b2
+eval-013-fractal.png,PNG,fractal,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,66.5,730b7b68-d104-4c84-8566-ffa0c22ac433
+eval-013-fractal.png,PNG,fractal,bit flip (middle),binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,78.21,6b26e387-fe11-4514-885d-04eae6b2ee71
+eval-013-fractal.png,PNG,fractal,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,86.87,207b90aa-430f-49c0-9a30-95ac0e7376ca
+eval-013-fractal.png,PNG,fractal,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,77.47,0e8ae03a-937c-4f7f-8fba-f68a80be48c5
+eval-013-fractal.png,PNG,fractal,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,129.94,244057ba-b984-4bab-ae67-a10117636f7f
+eval-014-document.jpg,JPEG,document,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,JPEG,165.51,ee6ff488-c870-43f3-a1d8-d4b9ae70cb62
+eval-014-document.jpg,JPEG,document,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,JPEG,128.82,cc71f3e4-ee65-43e9-8cc8-9691d892ddf1
+eval-014-document.jpg,JPEG,document,circle,pixel,draw_circle,True,SUCCESS,,True,True,JPEG,141.85,abeead7d-d640-4f57-9f0b-0f4aa9e4802d
+eval-014-document.jpg,JPEG,document,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,139.2,7ae18d5e-5dd8-43cb-9a06-22adf5d0a56b
+eval-014-document.jpg,JPEG,document,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,130.33,9fca143b-0c63-4730-bbbd-530dd6d67a31
+eval-014-document.jpg,JPEG,document,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,JPEG,143.89,a91bcbcc-0e7f-4a90-b7c2-953112129c98
+eval-014-document.jpg,JPEG,document,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,JPEG,141.15,d7a35322-9e0f-42cf-bdd6-866a51c56b52
+eval-014-document.jpg,JPEG,document,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,JPEG,231.07,854c0e31-94e6-49c2-893f-09fc6c78ae2e
+eval-014-document.jpg,JPEG,document,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,JPEG,161.73,6fbc403d-8bbe-46e6-8a01-6cfec8d954f2
+eval-014-document.jpg,JPEG,document,crop 90%,transform,crop,True,SUCCESS,,True,True,JPEG,115.37,04211a46-1b23-41d1-9772-ea270e2af0e4
+eval-014-document.jpg,JPEG,document,resize 50%,transform,resize,True,SUCCESS,,True,True,JPEG,150.7,b00e45dc-96e3-46ff-97bd-1d1140f5e069
+eval-014-document.jpg,JPEG,document,rotate 90°,transform,rotate,True,SUCCESS,,True,True,JPEG,127.32,026db172-7f8a-4257-aa87-cd690cb0d3de
+eval-014-document.jpg,JPEG,document,rotate 3°,transform,rotate,True,SUCCESS,,True,True,JPEG,313.18,9ea1d487-8590-4292-918d-e6dbd8961622
+eval-014-document.jpg,JPEG,document,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,JPEG,128.36,8b156002-5009-4931-8b22-2a7df33df6d6
+eval-014-document.jpg,JPEG,document,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,JPEG,106.19,f1dd84a0-8454-4e92-b2b3-11e5d5656102
+eval-014-document.jpg,JPEG,document,replace,replace,replace,True,SUCCESS,,True,True,WEBP,66.93,ee285ff8-72b2-4c7f-9548-a02d6464f10b
+eval-014-document.jpg,JPEG,document,set artist,metadata,set_fields,True,SUCCESS,,True,True,JPEG,74.03,692252ed-ddf1-4178-87fc-b922d38af522
+eval-014-document.jpg,JPEG,document,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,JPEG,79.53,12d66b73-df4f-48c9-b9c5-a2136ab35ace
+eval-014-document.jpg,JPEG,document,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,JPEG,76.03,982604ec-7f39-43f4-b5e5-5425a92adc2c
+eval-014-document.jpg,JPEG,document,JPEG q95,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,109.88,8945f3b1-7468-4597-b41c-d0637d3dc34f
+eval-014-document.jpg,JPEG,document,JPEG q75,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,89.02,ec1b9a54-c7bd-4c00-a129-3babc6489e1d
+eval-014-document.jpg,JPEG,document,JPEG q50,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,97.02,e913ea5a-6c99-4e5c-a42a-6638ebbec5ba
+eval-014-document.jpg,JPEG,document,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,781.04,eaaf1aa3-43d8-4c62-b3d5-c47c6a64f3a8
+eval-014-document.jpg,JPEG,document,convert to JPEG,compression,convert_format,False,FAILED,The image is already JPEG; choose a different target format.,,,,0.6,938aea58-d128-451d-85e8-0b1947e508ee
+eval-014-document.jpg,JPEG,document,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,JPEG,77.83,a5149dbf-e6d5-426e-b6f0-8d888c99d9ed
+eval-014-document.jpg,JPEG,document,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,66.23,8a773292-8f10-4d05-bd5a-f7ec741b1bc7
+eval-014-document.jpg,JPEG,document,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,69.12,c619dda3-13dd-42f0-b6a1-6112b45ef9dd
+eval-014-document.jpg,JPEG,document,corrupt 32 bytes,binary,corrupt,True,SUCCESS,,True,True,JPEG,78.33,7848f4b4-75b7-42d9-9af3-cc07e5b2348a
+eval-015-landscape.webp,WEBP,landscape,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,WEBP,84.89,23de1ab7-d43b-41c8-b564-18ac2326506c
+eval-015-landscape.webp,WEBP,landscape,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,WEBP,84.06,b4c8f29d-3a06-405d-a574-db222743ce1b
+eval-015-landscape.webp,WEBP,landscape,circle,pixel,draw_circle,True,SUCCESS,,True,True,WEBP,77.88,e7301870-40c6-4ac8-978e-19ceaebf814d
+eval-015-landscape.webp,WEBP,landscape,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,WEBP,81.93,9ca4c9ad-9c5b-4f17-9768-40c546b3b240
+eval-015-landscape.webp,WEBP,landscape,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,WEBP,77.05,d472b046-6ec5-436e-9529-37f75d037237
+eval-015-landscape.webp,WEBP,landscape,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,WEBP,77.87,a3aac689-aaa1-48f0-b2c8-fe9c7f2b032d
+eval-015-landscape.webp,WEBP,landscape,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,WEBP,84.13,f6d341a4-634f-4b79-aede-87f9b9a26db2
+eval-015-landscape.webp,WEBP,landscape,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,WEBP,79.76,18d59063-0caa-4d01-a6c1-e9cc9c9892aa
+eval-015-landscape.webp,WEBP,landscape,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,WEBP,110.62,8653a539-6ce0-4ca9-943a-13fed81305c7
+eval-015-landscape.webp,WEBP,landscape,crop 90%,transform,crop,True,SUCCESS,,True,True,WEBP,96.01,597a781b-2720-40ae-90b5-184bf4820823
+eval-015-landscape.webp,WEBP,landscape,resize 50%,transform,resize,True,SUCCESS,,True,True,WEBP,96.71,5d669939-d92c-415e-a8fe-9357adde163a
+eval-015-landscape.webp,WEBP,landscape,rotate 90°,transform,rotate,True,SUCCESS,,True,True,WEBP,76.19,66f30dfe-a1a2-45ac-bb38-dd7a48c62a98
+eval-015-landscape.webp,WEBP,landscape,rotate 3°,transform,rotate,True,SUCCESS,,True,True,WEBP,73.65,ebdf8b8c-f3f3-40dc-a307-20741bbab726
+eval-015-landscape.webp,WEBP,landscape,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,WEBP,72.67,6096bf5c-b38c-4d06-83dd-3832db3f0c40
+eval-015-landscape.webp,WEBP,landscape,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,WEBP,84.45,0497b53a-0882-4d3c-8413-ace2eb8afa95
+eval-015-landscape.webp,WEBP,landscape,replace,replace,replace,True,SUCCESS,,True,True,PNG,79.34,8f3e962c-65c0-4568-a2af-8f0d2caee506
+eval-015-landscape.webp,WEBP,landscape,set artist,metadata,set_fields,True,SUCCESS,,True,True,WEBP,262.67,7de0d221-c859-46a5-a70c-e745f073f2cb
+eval-015-landscape.webp,WEBP,landscape,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,WEBP,244.15,63298f10-49bc-44e0-9379-0da7accde48e
+eval-015-landscape.webp,WEBP,landscape,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,WEBP,188.43,a88d32a6-e303-4005-8de3-1c40bab6be46
+eval-015-landscape.webp,WEBP,landscape,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is WEBP. Use convert_format instead.,,,,0.3,cb7e8d1b-ab79-4eb9-974c-760b707bd864
+eval-015-landscape.webp,WEBP,landscape,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is WEBP. Use convert_format instead.,,,,0.25,e4ec3b5c-1acc-4218-86a1-b1bf815fcac7
+eval-015-landscape.webp,WEBP,landscape,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is WEBP. Use convert_format instead.,,,,0.22,ec81a7f5-8af1-43eb-a2d2-037d091d0697
+eval-015-landscape.webp,WEBP,landscape,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,98.09,8411865b-894e-4668-a990-88baa89eab43
+eval-015-landscape.webp,WEBP,landscape,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,48.39,992e9690-565a-4c5d-836e-06abeb77c8a9
+eval-015-landscape.webp,WEBP,landscape,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,WEBP,77.49,5008cba6-01d8-4dba-895b-9f7c637ce340
+eval-015-landscape.webp,WEBP,landscape,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,69.53,7ceeec5f-0de3-4269-abae-3302d48acf6e
+eval-015-landscape.webp,WEBP,landscape,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,76.07,a66452e1-858b-4575-b3f6-6c478fa9cc0f
+eval-015-landscape.webp,WEBP,landscape,corrupt 32 bytes,binary,corrupt,True,SUCCESS,,True,True,WEBP,87.31,74146d8a-63ad-4a8a-a32b-a5970b809176
+eval-016-texture.png,PNG,texture,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,PNG,163.77,d5b5ac2f-06ab-4d4b-9793-923fc518d6f0
+eval-016-texture.png,PNG,texture,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,PNG,132.74,9a1d9a68-f88a-4f27-95a4-02d2cd9ee0f3
+eval-016-texture.png,PNG,texture,circle,pixel,draw_circle,True,SUCCESS,,True,True,PNG,120.13,b8cd25d6-9857-42f0-847b-c76417894305
+eval-016-texture.png,PNG,texture,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,PNG,128.23,ba426aab-2a91-45aa-94a7-079e9c9d32c4
+eval-016-texture.png,PNG,texture,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,PNG,139.47,c0fd8824-41a9-4e5a-a1ed-da0bb4ea063b
+eval-016-texture.png,PNG,texture,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,PNG,108.95,f6a50986-997f-4958-9165-ccb4452a0735
+eval-016-texture.png,PNG,texture,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,PNG,107.88,fbf8b9e1-6355-42cb-919a-dc581432193f
+eval-016-texture.png,PNG,texture,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,PNG,243.83,af1e6d26-d381-4222-bc8b-5e3953accc05
+eval-016-texture.png,PNG,texture,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,PNG,159.69,a1099d88-1a3d-40c4-92ef-94bc9140ee80
+eval-016-texture.png,PNG,texture,crop 90%,transform,crop,True,SUCCESS,,True,True,PNG,106.24,9f05f981-a813-49bc-b667-528a2f53af44
+eval-016-texture.png,PNG,texture,resize 50%,transform,resize,True,SUCCESS,,True,True,PNG,87.65,6f092f23-84ee-4d2e-9187-d5e3de2c4816
+eval-016-texture.png,PNG,texture,rotate 90°,transform,rotate,True,SUCCESS,,True,True,PNG,125.41,3b936014-612a-4b2e-808c-597f99fb8351
+eval-016-texture.png,PNG,texture,rotate 3°,transform,rotate,True,SUCCESS,,True,True,PNG,196.13,3915221b-2eb7-4405-828b-d7bc6759ec3c
+eval-016-texture.png,PNG,texture,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,PNG,112.32,02d1e526-cefc-4d2d-ba7e-a1b841c625e2
+eval-016-texture.png,PNG,texture,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,PNG,117.38,64639d80-0504-4b70-8647-8240a55d6d90
+eval-016-texture.png,PNG,texture,replace,replace,replace,True,SUCCESS,,True,True,TIFF,85.18,89e149cf-d207-4e21-b4a8-6fa2816cf66d
+eval-016-texture.png,PNG,texture,set artist,metadata,set_fields,True,SUCCESS,,True,True,PNG,104.48,6da183cd-5233-4f84-b402-932e9e2956ce
+eval-016-texture.png,PNG,texture,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,PNG,89.79,974a85ff-57f1-40b5-9192-bcb507c496e5
+eval-016-texture.png,PNG,texture,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,PNG,81.49,70041dd2-f798-490d-85bd-6276a10e8d13
+eval-016-texture.png,PNG,texture,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.4,65cc8d7c-3d6e-4e3b-abad-95ab9d65302c
+eval-016-texture.png,PNG,texture,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.37,be6874a0-b2c4-41bb-a6e3-df5e9f8c8d49
+eval-016-texture.png,PNG,texture,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.39,b42bcefb-06d2-4054-9d06-6bf41fa81d25
+eval-016-texture.png,PNG,texture,convert to PNG,compression,convert_format,False,FAILED,The image is already PNG; choose a different target format.,,,,0.37,454deef0-c5d1-401a-a12d-222eda467156
+eval-016-texture.png,PNG,texture,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,60.48,5b2b1123-04ba-4cf7-950d-a2a496216a3f
+eval-016-texture.png,PNG,texture,bit flip (middle),binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,71.92,5dd5d6da-9a89-4b32-8fbd-c5b179f25c77
+eval-016-texture.png,PNG,texture,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,85.75,5b0cc848-9165-4b02-8281-d7f82d55c180
+eval-016-texture.png,PNG,texture,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,81.43,073e58af-9a58-49ee-8951-de10432f816d
+eval-016-texture.png,PNG,texture,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,67.29,bfe180eb-20d5-4cad-adeb-7e7821ab9e62
+eval-017-shapes.tiff,TIFF,shapes,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,TIFF,115.29,51b2bc98-789d-4836-a5ac-95242a31c423
+eval-017-shapes.tiff,TIFF,shapes,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,TIFF,125.77,d60884f9-69e1-4750-afda-02e7a1916d78
+eval-017-shapes.tiff,TIFF,shapes,circle,pixel,draw_circle,True,SUCCESS,,True,True,TIFF,106.05,dc03d2d0-2a34-481a-b7b6-d87843e02506
+eval-017-shapes.tiff,TIFF,shapes,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,TIFF,135.09,b29b4de3-0fc9-4069-a439-c267f274c621
+eval-017-shapes.tiff,TIFF,shapes,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,TIFF,106.4,e846f778-1a24-495f-85f4-5f05173a3d2c
+eval-017-shapes.tiff,TIFF,shapes,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,TIFF,130.06,e104b5e6-2184-409b-adfe-af80f8f5d9d3
+eval-017-shapes.tiff,TIFF,shapes,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,TIFF,115.64,54effd4e-d5d7-4054-910e-0a81ada5d837
+eval-017-shapes.tiff,TIFF,shapes,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,TIFF,144.63,95725f4e-0dae-4442-a0cb-afa185835f3e
+eval-017-shapes.tiff,TIFF,shapes,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,TIFF,110.72,1d6933a0-9824-4bfd-b513-06bb803147a8
+eval-017-shapes.tiff,TIFF,shapes,crop 90%,transform,crop,True,SUCCESS,,True,True,TIFF,103.81,aa038e7f-c1c4-4295-bfe9-358cb0aaf49c
+eval-017-shapes.tiff,TIFF,shapes,resize 50%,transform,resize,True,SUCCESS,,True,True,TIFF,112.58,fb61a45e-331d-494e-bd3d-d1bbeba3d0ca
+eval-017-shapes.tiff,TIFF,shapes,rotate 90°,transform,rotate,True,SUCCESS,,True,True,TIFF,122.72,ea3f0726-6be0-48f2-a3bd-1de6e970df04
+eval-017-shapes.tiff,TIFF,shapes,rotate 3°,transform,rotate,True,SUCCESS,,True,True,TIFF,153.68,b4749dc2-1396-42ae-aa6c-0830eff252e2
+eval-017-shapes.tiff,TIFF,shapes,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,TIFF,98.02,97627388-0a93-4ff9-9219-eeb1ec9aa3e5
+eval-017-shapes.tiff,TIFF,shapes,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,TIFF,113.26,0b71f711-6be5-4162-ab8e-7ac5b3bcbf2f
+eval-017-shapes.tiff,TIFF,shapes,replace,replace,replace,True,SUCCESS,,True,True,JPEG,57.93,92afac1b-b6ae-447c-b57b-88a95640231f
+eval-017-shapes.tiff,TIFF,shapes,set artist,metadata,set_fields,True,SUCCESS,,True,True,TIFF,272.07,bb19bacc-a0fd-4f7f-bfcd-c92bf64e2cf3
+eval-017-shapes.tiff,TIFF,shapes,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,TIFF,281.72,6bc00d95-20ce-4a6d-aae7-a69b641089ed
+eval-017-shapes.tiff,TIFF,shapes,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,TIFF,327.28,1c7a41e8-a122-4604-bcfe-7105a7d84864
+eval-017-shapes.tiff,TIFF,shapes,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is TIFF. Use convert_format instead.,,,,0.55,7830babc-dd7f-465e-8830-fd7fad8e4c28
+eval-017-shapes.tiff,TIFF,shapes,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is TIFF. Use convert_format instead.,,,,0.49,36fce005-d1d7-4bf7-9a37-cb533d8107f8
+eval-017-shapes.tiff,TIFF,shapes,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is TIFF. Use convert_format instead.,,,,0.42,383aa56e-7eab-430a-b587-c746de1e8e9c
+eval-017-shapes.tiff,TIFF,shapes,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,111.05,9d6982a4-dd3d-4cc2-8de3-3613bd4bd112
+eval-017-shapes.tiff,TIFF,shapes,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,63.21,bf6f83d4-4bb8-4947-8e55-40fa4a605653
+eval-017-shapes.tiff,TIFF,shapes,bit flip (middle),binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,81.4,82859500-2d7f-4624-ad84-5b14a31924ee
+eval-017-shapes.tiff,TIFF,shapes,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,89.95,506f53ab-872b-4553-8939-28e9ac8beaea
+eval-017-shapes.tiff,TIFF,shapes,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,98.62,60132176-e827-4644-af8f-081af8956286
+eval-017-shapes.tiff,TIFF,shapes,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,71.05,0a03dff3-7d7b-41a3-960a-155facfc8f71
+eval-018-fractal.jpg,JPEG,fractal,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,JPEG,66.59,ed4124a7-7cdc-40eb-868f-184ddcea8092
+eval-018-fractal.jpg,JPEG,fractal,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,JPEG,59.36,f86d2a81-4509-4e38-bcbc-e77cf576c8be
+eval-018-fractal.jpg,JPEG,fractal,circle,pixel,draw_circle,True,SUCCESS,,True,True,JPEG,62.27,993ee9e4-d724-41bd-bd7a-747820f44e8e
+eval-018-fractal.jpg,JPEG,fractal,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,50.99,143df3d1-aa7c-4ee1-895b-be59dff6745a
+eval-018-fractal.jpg,JPEG,fractal,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,61.85,1310a7d0-e592-4a76-8536-3c166b8f1e04
+eval-018-fractal.jpg,JPEG,fractal,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,JPEG,63.76,c26873c9-a1b8-48f8-befe-1ddcbad7f08f
+eval-018-fractal.jpg,JPEG,fractal,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,JPEG,56.95,a45f0392-ce3b-4653-a945-940e34ee566a
+eval-018-fractal.jpg,JPEG,fractal,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,JPEG,59.31,85f502d1-4985-4376-8b06-d578b1e603c1
+eval-018-fractal.jpg,JPEG,fractal,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,JPEG,53.84,62e74f11-514f-43ba-8216-cf847b4b6b82
+eval-018-fractal.jpg,JPEG,fractal,crop 90%,transform,crop,True,SUCCESS,,True,True,JPEG,81.21,a82f35ac-0707-4024-ac86-c9b9df694b9c
+eval-018-fractal.jpg,JPEG,fractal,resize 50%,transform,resize,True,SUCCESS,,True,True,JPEG,56.53,58096b0e-fc37-4bcc-8d45-6d0c574c3047
+eval-018-fractal.jpg,JPEG,fractal,rotate 90°,transform,rotate,True,SUCCESS,,True,True,JPEG,55.1,a10a2260-728f-4e72-b229-20e712d44017
+eval-018-fractal.jpg,JPEG,fractal,rotate 3°,transform,rotate,True,SUCCESS,,True,True,JPEG,51.31,071781b4-ba0d-48ba-971b-e8195ef71697
+eval-018-fractal.jpg,JPEG,fractal,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,JPEG,69.84,d5109448-1715-4be3-b09d-d04d8c0c57c9
+eval-018-fractal.jpg,JPEG,fractal,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,JPEG,66.22,c5525fe5-29bd-4cf0-a1c7-8b48cbe6a204
+eval-018-fractal.jpg,JPEG,fractal,replace,replace,replace,True,SUCCESS,,True,True,GIF,100.76,708e950c-2e18-48f1-96e1-3aa0299bea1e
+eval-018-fractal.jpg,JPEG,fractal,set artist,metadata,set_fields,True,SUCCESS,,True,True,JPEG,57.36,9f35f58c-142e-4e6c-9342-00e58ef6ff61
+eval-018-fractal.jpg,JPEG,fractal,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,JPEG,67.51,7016211a-4a44-43f6-a064-7f211a3ab349
+eval-018-fractal.jpg,JPEG,fractal,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,JPEG,49.19,348490db-75dd-4482-8882-9f4bf7b46266
+eval-018-fractal.jpg,JPEG,fractal,JPEG q95,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,46.98,101e9fc9-1ea8-49c8-b128-68e8bb6db0d9
+eval-018-fractal.jpg,JPEG,fractal,JPEG q75,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,47.7,c81e1fc5-afb3-4e9b-a537-09338d9ed8dd
+eval-018-fractal.jpg,JPEG,fractal,JPEG q50,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,49.59,bc8eb13e-02b3-4bad-bde9-2c95a167d63b
+eval-018-fractal.jpg,JPEG,fractal,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,78.51,688ef557-d422-4d6a-8f78-6bee2ac9c7c3
+eval-018-fractal.jpg,JPEG,fractal,convert to JPEG,compression,convert_format,False,FAILED,The image is already JPEG; choose a different target format.,,,,0.38,6be2bfb2-5c47-4743-af8f-d5a287391ed8
+eval-018-fractal.jpg,JPEG,fractal,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,JPEG,56.78,defd13b7-3d79-4067-8983-cdf6ba8df12b
+eval-018-fractal.jpg,JPEG,fractal,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,76.5,222a1bca-2dbe-412d-9d55-0eb98be6e61c
+eval-018-fractal.jpg,JPEG,fractal,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,47.21,8ff97470-0a91-45c9-8b34-9aaa3ec8d3aa
+eval-018-fractal.jpg,JPEG,fractal,corrupt 32 bytes,binary,corrupt,True,SUCCESS,,True,True,JPEG,47.74,617180ca-1de1-4958-89e5-3defaefd7e0e
+eval-019-document.gif,GIF,document,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,GIF,303.87,5c9b5df7-849d-4544-819a-13afbdcdadce
+eval-019-document.gif,GIF,document,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,GIF,325.36,af47945a-6d5c-42b9-9531-a43a9e484b6b
+eval-019-document.gif,GIF,document,circle,pixel,draw_circle,True,SUCCESS,,True,True,GIF,330.83,6e36316e-e1fb-4ac6-8189-8d3caf7d90b5
+eval-019-document.gif,GIF,document,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,GIF,345.3,cebaf014-2d3b-4a8b-a1c2-0e0cbb1d76be
+eval-019-document.gif,GIF,document,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,GIF,204.45,46f1613d-58b0-421d-955b-8027533391cb
+eval-019-document.gif,GIF,document,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,GIF,309.46,9442b379-6b79-4df0-bd1d-be812cdeeb2f
+eval-019-document.gif,GIF,document,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,GIF,277.42,5c4a071d-0336-4847-8738-4e99c8978394
+eval-019-document.gif,GIF,document,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,GIF,361.47,18ebf4a7-f472-4b6b-9a6e-43b97e928c13
+eval-019-document.gif,GIF,document,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,GIF,368.45,b3be8e51-1a22-4b69-a239-f9e304e0ad0d
+eval-019-document.gif,GIF,document,crop 90%,transform,crop,True,SUCCESS,,True,True,GIF,301.4,d9cd7566-afd9-4599-8a79-7a03fd181605
+eval-019-document.gif,GIF,document,resize 50%,transform,resize,True,SUCCESS,,True,True,GIF,178.56,adeb488e-105c-46af-bcbc-c66f3629d681
+eval-019-document.gif,GIF,document,rotate 90°,transform,rotate,True,SUCCESS,,True,True,GIF,345.72,5d1075e3-e2be-4722-a6b8-7aa8934c1048
+eval-019-document.gif,GIF,document,rotate 3°,transform,rotate,True,SUCCESS,,True,True,GIF,520.9,68c7b517-51e2-4319-9f7a-5adc9c619abd
+eval-019-document.gif,GIF,document,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,GIF,384.62,2ccceb23-b867-4663-8ae2-5b0a8a67f881
+eval-019-document.gif,GIF,document,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,GIF,376.93,5acc1c35-b0fd-4753-8018-3d93a6735a4d
+eval-019-document.gif,GIF,document,replace,replace,replace,True,SUCCESS,,True,True,PNG,102.64,a804546f-802a-4287-a541-d3c5474a2369
+eval-019-document.gif,GIF,document,set artist,metadata,set_fields,False,FAILED,GIF files have no standard EXIF metadata container.,,,,3.09,fd2db219-7691-49a9-9ba6-5bc6c9339d8a
+eval-019-document.gif,GIF,document,set timestamp,metadata,set_fields,False,FAILED,GIF files have no standard EXIF metadata container.,,,,2.61,0ad4bfaa-acd7-46ac-a74c-d75de39a4697
+eval-019-document.gif,GIF,document,remove metadata,metadata,remove_metadata,False,FAILED,GIF files have no standard metadata container to remove.,,,,2.53,6731b1fd-d546-480a-b342-271a205b49e6
+eval-019-document.gif,GIF,document,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is GIF. Use convert_format instead.,,,,2.51,466c4d5a-9685-4b0d-93de-e92ea63601b4
+eval-019-document.gif,GIF,document,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is GIF. Use convert_format instead.,,,,2.48,a9a8b2db-fc5b-478b-9068-2e6f168b1813
+eval-019-document.gif,GIF,document,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is GIF. Use convert_format instead.,,,,2.51,58284a9a-d630-4584-ae69-d7ba194bb03a
+eval-019-document.gif,GIF,document,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,164.31,e9d2075c-1ecb-419c-9b3c-783b3818c8ab
+eval-019-document.gif,GIF,document,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,97.75,fa18188c-5acc-4b50-9683-8f9943eba45e
+eval-019-document.gif,GIF,document,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,GIF,97.53,a71e7e47-10e9-4412-bddd-db26fc03cedd
+eval-019-document.gif,GIF,document,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,85.02,4ef7eb38-369c-4376-863a-987b20515408
+eval-019-document.gif,GIF,document,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,100.95,5f54b676-f3b4-4046-987d-212ec285f918
+eval-019-document.gif,GIF,document,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,95.18,e6d16321-8992-45a0-b975-5b1168b91c10
+eval-020-landscape.png,PNG,landscape,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,PNG,175.76,c7011f65-499d-4671-aad4-f86e262d58b9
+eval-020-landscape.png,PNG,landscape,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,PNG,158.89,31b92146-3d40-40f0-8f7c-3b0b207b70d6
+eval-020-landscape.png,PNG,landscape,circle,pixel,draw_circle,True,SUCCESS,,True,True,PNG,151.6,8837e3d5-c7d4-4a95-888d-0674ee8c2965
+eval-020-landscape.png,PNG,landscape,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,PNG,157.18,76049dd3-207a-4ce6-a7a6-5911a6e2dc54
+eval-020-landscape.png,PNG,landscape,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,PNG,188.11,7c9e15b0-cc55-4de7-b518-f2a529768af4
+eval-020-landscape.png,PNG,landscape,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,PNG,195.72,0cb5beb9-bc2a-4622-b2af-84502a6006fb
+eval-020-landscape.png,PNG,landscape,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,PNG,144.51,4ecd55f1-8ba5-40cd-b5a5-ac6e1a235228
+eval-020-landscape.png,PNG,landscape,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,PNG,154.17,3ce52d76-7eac-4b28-b592-5e6ec6ad1f11
+eval-020-landscape.png,PNG,landscape,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,PNG,175.65,d5f0ea07-260a-4670-800b-4f7f6dff85f7
+eval-020-landscape.png,PNG,landscape,crop 90%,transform,crop,True,SUCCESS,,True,True,PNG,137.07,ed3d85a9-083c-499a-8b5a-f029c7cc9ea4
+eval-020-landscape.png,PNG,landscape,resize 50%,transform,resize,True,SUCCESS,,True,True,PNG,137.75,a88dacb7-0041-4772-b425-b7c017c938e6
+eval-020-landscape.png,PNG,landscape,rotate 90°,transform,rotate,True,SUCCESS,,True,True,PNG,157.77,811ebae2-e391-4c3b-ae9a-7037a88497e2
+eval-020-landscape.png,PNG,landscape,rotate 3°,transform,rotate,True,SUCCESS,,True,True,PNG,176.88,7e30d711-d767-4ab1-bfd6-8c4582dd34e6
+eval-020-landscape.png,PNG,landscape,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,PNG,147.46,86a396b0-90ee-4807-a152-de3913471f7d
+eval-020-landscape.png,PNG,landscape,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,PNG,138.87,68b3ea7e-fb81-42f4-9633-46b38e6dfe40
+eval-020-landscape.png,PNG,landscape,replace,replace,replace,True,SUCCESS,,True,True,BMP,89.33,ab301ed1-7268-4c26-a35c-2fb39a2b041c
+eval-020-landscape.png,PNG,landscape,set artist,metadata,set_fields,True,SUCCESS,,True,True,PNG,97.48,0b8489cc-a11c-4545-b716-0912416af500
+eval-020-landscape.png,PNG,landscape,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,PNG,77.47,4addc5ac-7600-481c-b2f4-6f57dec66e27
+eval-020-landscape.png,PNG,landscape,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,PNG,75.36,f99f7d3b-451c-423e-b750-699fc1d04752
+eval-020-landscape.png,PNG,landscape,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.69,a4e2ca71-9d7e-4734-b153-3d0cc2ca9f5b
+eval-020-landscape.png,PNG,landscape,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.69,f833b1cf-e304-40e1-9fd3-5ee2298329db
+eval-020-landscape.png,PNG,landscape,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is PNG. Use convert_format instead.,,,,0.56,1ebb2c44-9ec8-4f85-9689-c55bcbc287b3
+eval-020-landscape.png,PNG,landscape,convert to PNG,compression,convert_format,False,FAILED,The image is already PNG; choose a different target format.,,,,0.54,5291c1bc-003b-4842-8ed8-11560e06c807
+eval-020-landscape.png,PNG,landscape,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,64.0,693aad88-f0e6-4a92-bce2-2d3f63e7a6a7
+eval-020-landscape.png,PNG,landscape,bit flip (middle),binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,75.28,e748ce46-0c4d-4299-af66-23abb8160732
+eval-020-landscape.png,PNG,landscape,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,74.09,aa171094-5b7f-4e78-8be1-6e79b503fc0b
+eval-020-landscape.png,PNG,landscape,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,73.7,3c061375-89e6-4ad2-b468-b6241068400c
+eval-020-landscape.png,PNG,landscape,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,76.27,c3d8203a-3729-4a81-9e8d-5c00592601c0
+eval-021-texture.bmp,BMP,texture,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,BMP,85.53,2fd88d31-8307-410d-94d8-876ad6476a37
+eval-021-texture.bmp,BMP,texture,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,BMP,88.49,3a2e4f87-9733-4b40-9129-49524709e9f0
+eval-021-texture.bmp,BMP,texture,circle,pixel,draw_circle,True,SUCCESS,,True,True,BMP,86.6,0a1bf542-db96-413c-b4a6-089295a66c92
+eval-021-texture.bmp,BMP,texture,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,BMP,95.28,328b1b90-230a-4e99-af66-c0d1dd4b16e9
+eval-021-texture.bmp,BMP,texture,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,BMP,78.33,60411a73-47c8-4e8e-94fc-497742e0cbd3
+eval-021-texture.bmp,BMP,texture,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,BMP,90.68,4d65f3b4-4d26-4f65-adce-97fc5bcd6178
+eval-021-texture.bmp,BMP,texture,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,BMP,91.18,41a97cc5-37fd-4407-a168-ecfef3a09a43
+eval-021-texture.bmp,BMP,texture,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,BMP,85.88,598e5288-111b-47cb-b9fe-749d385b72b9
+eval-021-texture.bmp,BMP,texture,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,BMP,78.57,ef2a9da6-0962-47e2-8439-95049b724bea
+eval-021-texture.bmp,BMP,texture,crop 90%,transform,crop,True,SUCCESS,,True,True,BMP,81.44,26fdc26e-b0cd-45fd-8d04-63128d8189dd
+eval-021-texture.bmp,BMP,texture,resize 50%,transform,resize,True,SUCCESS,,True,True,BMP,92.67,441d66f9-1950-4274-8bde-f97a4a4cec24
+eval-021-texture.bmp,BMP,texture,rotate 90°,transform,rotate,True,SUCCESS,,True,True,BMP,87.83,4ad2f6bf-ea7f-408f-9a7b-bae8337b0c3d
+eval-021-texture.bmp,BMP,texture,rotate 3°,transform,rotate,True,SUCCESS,,True,True,BMP,110.18,1595656b-c3d9-4e14-ba90-ddd86a1a7405
+eval-021-texture.bmp,BMP,texture,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,BMP,89.13,020e3a92-a376-4b8d-9765-8397707809bd
+eval-021-texture.bmp,BMP,texture,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,BMP,87.94,f7990d8c-61a5-4bc9-a475-f170f066447f
+eval-021-texture.bmp,BMP,texture,replace,replace,replace,True,SUCCESS,,True,True,JPEG,88.61,d0282050-7413-46fb-af6d-844b75446613
+eval-021-texture.bmp,BMP,texture,set artist,metadata,set_fields,False,FAILED,BMP files have no standard EXIF metadata container.,,,,1.68,bf3e2791-dd8b-4e32-bb15-9ead1a6b042f
+eval-021-texture.bmp,BMP,texture,set timestamp,metadata,set_fields,False,FAILED,BMP files have no standard EXIF metadata container.,,,,1.79,ee088dae-1f0c-489b-88d2-385c086b43a3
+eval-021-texture.bmp,BMP,texture,remove metadata,metadata,remove_metadata,False,FAILED,BMP files have no standard metadata container to remove.,,,,1.61,a33cc32b-4068-4069-8ec7-3d8085f7851b
+eval-021-texture.bmp,BMP,texture,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is BMP. Use convert_format instead.,,,,1.3,ceffa42e-fe43-4949-a3b7-0b7c751cfba0
+eval-021-texture.bmp,BMP,texture,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is BMP. Use convert_format instead.,,,,1.19,16dee31e-72ac-4d22-a6ed-08a0290dadbd
+eval-021-texture.bmp,BMP,texture,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is BMP. Use convert_format instead.,,,,1.27,f9b6bb00-467c-4ad8-ba52-f3bf25d669db
+eval-021-texture.bmp,BMP,texture,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,119.68,6e8b6952-b5fc-4fc9-aec1-f54a4927a0fb
+eval-021-texture.bmp,BMP,texture,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,46.19,f09efa7b-bd92-45f6-96d4-a4555385798e
+eval-021-texture.bmp,BMP,texture,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,BMP,73.27,ea7a3f6d-9e8d-4669-bc2c-f5669a969967
+eval-021-texture.bmp,BMP,texture,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,68.74,01dc08cb-cda3-4733-89e7-233d08c623f6
+eval-021-texture.bmp,BMP,texture,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,64.94,d19bd0c0-38cc-42ad-98ca-7fd329c6cfca
+eval-021-texture.bmp,BMP,texture,corrupt 32 bytes,binary,corrupt,True,SUCCESS,,True,True,BMP,68.43,fa09f9d3-70dc-427e-9a7c-750cecbe624c
+eval-022-shapes.jpg,JPEG,shapes,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,JPEG,93.39,d059b6e7-a715-4c45-bce2-19050fdc8e9a
+eval-022-shapes.jpg,JPEG,shapes,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,JPEG,87.42,0a79b79e-9322-44ca-864a-9a7c034d2521
+eval-022-shapes.jpg,JPEG,shapes,circle,pixel,draw_circle,True,SUCCESS,,True,True,JPEG,86.53,192f09d5-253e-4fa2-87b2-731e57075726
+eval-022-shapes.jpg,JPEG,shapes,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,109.43,42a2d16a-54ff-4015-83e3-385441eb8032
+eval-022-shapes.jpg,JPEG,shapes,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,JPEG,128.08,8a7a75e8-4c48-43cc-9a2e-34d6a0b5384d
+eval-022-shapes.jpg,JPEG,shapes,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,JPEG,140.42,2d460f83-2ec7-4123-8b7d-0522bb5c9991
+eval-022-shapes.jpg,JPEG,shapes,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,JPEG,112.11,b339b114-375b-4def-9723-c2c014849456
+eval-022-shapes.jpg,JPEG,shapes,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,JPEG,212.3,975e3fc3-620f-4aa5-9d06-c19848699dd6
+eval-022-shapes.jpg,JPEG,shapes,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,JPEG,155.53,77816ba9-4e48-4842-ad12-dd7b902a0fb3
+eval-022-shapes.jpg,JPEG,shapes,crop 90%,transform,crop,True,SUCCESS,,True,True,JPEG,96.74,ba7b377a-c384-4a4d-bb15-a8de6b32bc4e
+eval-022-shapes.jpg,JPEG,shapes,resize 50%,transform,resize,True,SUCCESS,,True,True,JPEG,108.21,ecd71cfb-e953-45c5-9f8d-a627e4fc3acf
+eval-022-shapes.jpg,JPEG,shapes,rotate 90°,transform,rotate,True,SUCCESS,,True,True,JPEG,95.0,960708db-8830-4e9f-bb89-1418ee38ed87
+eval-022-shapes.jpg,JPEG,shapes,rotate 3°,transform,rotate,True,SUCCESS,,True,True,JPEG,272.23,46ad41d2-20b2-4cd8-a80a-01e5f29df4f2
+eval-022-shapes.jpg,JPEG,shapes,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,JPEG,99.5,1c3f9e75-3f33-4290-a826-4de49d71a077
+eval-022-shapes.jpg,JPEG,shapes,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,JPEG,92.2,3440e238-a70f-4669-8132-9934a015d797
+eval-022-shapes.jpg,JPEG,shapes,replace,replace,replace,True,SUCCESS,,True,True,WEBP,76.78,b509897c-2ce2-458e-a3e5-4450797a9ffd
+eval-022-shapes.jpg,JPEG,shapes,set artist,metadata,set_fields,True,SUCCESS,,True,True,JPEG,68.34,293446f5-fd6c-412d-97e9-0c331f2c45a0
+eval-022-shapes.jpg,JPEG,shapes,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,JPEG,85.28,12245aaa-c322-40a2-bc15-a4d32fab01a7
+eval-022-shapes.jpg,JPEG,shapes,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,JPEG,84.35,8611f778-1075-4461-bd69-ed7ddc8deb59
+eval-022-shapes.jpg,JPEG,shapes,JPEG q95,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,102.57,6db1a99d-3324-44db-afc0-e8a6c2a85b4f
+eval-022-shapes.jpg,JPEG,shapes,JPEG q75,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,89.99,5e0db8f6-5f2a-4003-94cb-4b249f363370
+eval-022-shapes.jpg,JPEG,shapes,JPEG q50,compression,jpeg_recompress,True,SUCCESS,,True,True,JPEG,102.33,a6a1d1d2-8cc7-4202-bf3b-bb9cbee99adb
+eval-022-shapes.jpg,JPEG,shapes,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,205.02,dee86845-ffa3-4fb9-a697-c8ac802b5707
+eval-022-shapes.jpg,JPEG,shapes,convert to JPEG,compression,convert_format,False,FAILED,The image is already JPEG; choose a different target format.,,,,0.51,ccd93138-f343-4448-a247-a2ef7439dbfa
+eval-022-shapes.jpg,JPEG,shapes,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,JPEG,80.01,af42a1c9-6c99-416d-9e0f-8e2f9bc94f8a
+eval-022-shapes.jpg,JPEG,shapes,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,67.2,b9b494d9-f70a-4541-a487-5fbcb4045616
+eval-022-shapes.jpg,JPEG,shapes,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,58.28,31eaa25d-0e3a-466c-a39a-ea44d233dd92
+eval-022-shapes.jpg,JPEG,shapes,corrupt 32 bytes,binary,corrupt,True,SUCCESS,,True,True,JPEG,78.9,d1791b82-a08f-4b56-9797-c9d807160d7a
+eval-023-fractal.webp,WEBP,fractal,single pixel,pixel,set_pixels,True,SUCCESS,,True,True,WEBP,80.7,0db9e3a5-d123-4eb0-8a3e-90985c7feb03
+eval-023-fractal.webp,WEBP,fractal,rectangle 10%,pixel,draw_rectangle,True,SUCCESS,,True,True,WEBP,82.21,66bfe48e-b81a-4a0f-9f8e-9413e0b2a925
+eval-023-fractal.webp,WEBP,fractal,circle,pixel,draw_circle,True,SUCCESS,,True,True,WEBP,78.44,7274a492-1119-4a66-922d-4d90bf40a19e
+eval-023-fractal.webp,WEBP,fractal,brightness +5%,pixel,adjust_brightness,True,SUCCESS,,True,True,WEBP,87.76,69f7cb13-bc8d-413e-a113-927bd575b425
+eval-023-fractal.webp,WEBP,fractal,brightness +50%,pixel,adjust_brightness,True,SUCCESS,,True,True,WEBP,84.8,f5ea8b75-434c-4d8f-bfe7-d480104158a6
+eval-023-fractal.webp,WEBP,fractal,contrast -20%,pixel,adjust_contrast,True,SUCCESS,,True,True,WEBP,73.2,cd6aa511-88b4-4729-93df-846439a24dff
+eval-023-fractal.webp,WEBP,fractal,greyscale,pixel,adjust_saturation,True,SUCCESS,,True,True,WEBP,69.83,1ce9f7f5-b4d5-4969-96fa-adf6161dce64
+eval-023-fractal.webp,WEBP,fractal,noise ±3,pixel,add_noise,True,SUCCESS,,True,True,WEBP,74.75,b2f00943-2f3f-4a54-b3ca-c08fc5022ef0
+eval-023-fractal.webp,WEBP,fractal,salt & pepper 1%,pixel,add_noise,True,SUCCESS,,True,True,WEBP,111.43,773eafaf-15a8-4396-965b-bb2378a4738c
+eval-023-fractal.webp,WEBP,fractal,crop 90%,transform,crop,True,SUCCESS,,True,True,WEBP,78.92,d79ad0c9-8280-4714-8aab-d239d874c0c9
+eval-023-fractal.webp,WEBP,fractal,resize 50%,transform,resize,True,SUCCESS,,True,True,WEBP,77.68,55781d33-196e-4705-be7e-1bdac5acd754
+eval-023-fractal.webp,WEBP,fractal,rotate 90°,transform,rotate,True,SUCCESS,,True,True,WEBP,69.18,d530de26-d868-4223-b028-30b977815a20
+eval-023-fractal.webp,WEBP,fractal,rotate 3°,transform,rotate,True,SUCCESS,,True,True,WEBP,95.67,584a430f-a0cc-496d-8d2d-e08805d286df
+eval-023-fractal.webp,WEBP,fractal,flip horizontal,transform,flip_horizontal,True,SUCCESS,,True,True,WEBP,84.41,dfc6ac7c-ddcb-4e97-b57c-63d2992241df
+eval-023-fractal.webp,WEBP,fractal,flip vertical,transform,flip_vertical,True,SUCCESS,,True,True,WEBP,87.09,6b7baeba-445b-4012-9519-f78098c8a94d
+eval-023-fractal.webp,WEBP,fractal,replace,replace,replace,True,SUCCESS,,True,True,JPEG,60.75,bd217b5f-43ad-432b-94f6-4fd2b32933c1
+eval-023-fractal.webp,WEBP,fractal,set artist,metadata,set_fields,True,SUCCESS,,True,True,WEBP,240.15,677dfc35-6f63-4a0e-8815-7b4aa4925da7
+eval-023-fractal.webp,WEBP,fractal,set timestamp,metadata,set_fields,True,SUCCESS,,True,True,WEBP,331.12,1a8dcf5f-d86d-4e32-a364-b1c86d079c77
+eval-023-fractal.webp,WEBP,fractal,remove metadata,metadata,remove_metadata,True,SUCCESS,,True,True,WEBP,226.84,5cb54b31-52d1-452e-8214-2af23b2bb002
+eval-023-fractal.webp,WEBP,fractal,JPEG q95,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is WEBP. Use convert_format instead.,,,,0.3,62ad1258-e765-42b8-84ab-cc38845cb342
+eval-023-fractal.webp,WEBP,fractal,JPEG q75,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is WEBP. Use convert_format instead.,,,,0.27,42138404-07b5-467a-ab4e-1d4b0f85b16f
+eval-023-fractal.webp,WEBP,fractal,JPEG q50,compression,jpeg_recompress,False,FAILED,JPEG recompression requires a JPEG source; this image is WEBP. Use convert_format instead.,,,,0.26,08e61ded-d8a1-4086-91fb-4d8119af8473
+eval-023-fractal.webp,WEBP,fractal,convert to PNG,compression,convert_format,True,SUCCESS,,True,True,PNG,85.26,21809266-5685-4bca-9abf-034b0ac91e7e
+eval-023-fractal.webp,WEBP,fractal,convert to JPEG,compression,convert_format,True,SUCCESS,,True,True,JPEG,52.06,33899b48-2ca0-4e92-bda9-ce7a3ad44760
+eval-023-fractal.webp,WEBP,fractal,bit flip (middle),binary,modify_byte,True,SUCCESS,,True,True,WEBP,78.45,87ed450c-a7b3-4999-b587-703778bbdbd3
+eval-023-fractal.webp,WEBP,fractal,header byte,binary,modify_byte,True,CORRUPTED_OUTPUT,,True,False,,72.55,01e7f4c4-4756-432a-b1d4-dfaf8a5e2b73
+eval-023-fractal.webp,WEBP,fractal,truncate 50%,binary,truncate,True,CORRUPTED_OUTPUT,,True,False,,66.76,dd359309-785c-453d-b4d8-78dbc54718c9
+eval-023-fractal.webp,WEBP,fractal,corrupt 32 bytes,binary,corrupt,True,CORRUPTED_OUTPUT,,True,False,,70.0,636a5cdf-0874-4120-bf8e-5d908a72355a
