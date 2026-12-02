@@ -67,6 +67,7 @@ class Config:
     outside_lab: bool = True
     tamper_subset: int = 6
     benchmark_sizes_mb: tuple[int, ...] = (1, 8, 32)
+    battery_labels: tuple[str, ...] | None = None  # restrict the battery (tests); None = all variants
 
 
 @dataclass
@@ -138,6 +139,7 @@ class Evaluation:
     def __init__(self, config: Config) -> None:
         self.config = config
         self.work = Path(tempfile.mkdtemp(prefix="iis-eval-"))
+        self.battery = [b for b in BATTERY if config.battery_labels is None or b.label in config.battery_labels]
         self.log: list[str] = []
 
     # -- helpers ---------------------------------------------------------------------------------------------
@@ -204,7 +206,7 @@ class Evaluation:
             replacement = registered[(index + 1) % len(registered)]
             ctx = {"seed": self.config.seed + index, "size": len(img.data),
                    "replacement_id": ids[replacement.name], "exiftool_available": exiftool}
-            for spec in BATTERY:
+            for spec in self.battery:
                 applicable = spec.applicable(img, ctx)
                 resp = client.post(f"/api/attacks/{spec.category}", json={
                     "image_id": ids[img.name], "operation": spec.operation, "parameters": spec.params(img, ctx)})
@@ -340,8 +342,6 @@ class Evaluation:
     def _tamper_experiment(self, client, registered, unregistered, ids) -> list[dict]:
         db_path = self.work / "instance-a" / "data" / "eval.db"
         attacker = ReferenceSigner.load_or_create(self.work / "attacker.pem", passphrase=None, auto_generate=True)
-        forgery = unregistered[0].data if unregistered else ds.generate(self.config.seed + 99, 1, 0, quick=True)[0].data
-        forgery_sha = sha256_bytes(forgery)
         kinds = ["record_sha256_edited", "record_width_edited", "db_columns_rehashed_to_forgery",
                  "signature_bit_flipped", "resigned_with_attacker_key", "reference_row_deleted"]
         rows: list[dict] = []
@@ -351,6 +351,10 @@ class Evaluation:
             for k, img in enumerate(targets):
                 kind = kinds[k % len(kinds)]
                 image_id = ids[img.name]
+                # A distinct, decodable forgery per target: images.sha256 is unique, so two tampered rows
+                # cannot point at the same forged fingerprint.
+                forgery = self._forgery(k, unregistered)
+                forgery_sha = sha256_bytes(forgery)
                 record, signature = conn.execute(
                     "SELECT canonical_record, digital_signature FROM trusted_references WHERE image_id=?", (image_id,)
                 ).fetchone()
@@ -406,6 +410,11 @@ class Evaluation:
                      "explicit_classification": "", "automatic_classification": ""})
         self.say(f"Reference tampering: {len(targets)} tampered references, {len(controls)} untampered controls")
         return rows
+
+    def _forgery(self, k: int, unregistered: list[ds.SourceImage]) -> bytes:
+        if k < len(unregistered):
+            return unregistered[k].data
+        return ds.generate(self.config.seed + 1000 + k, 1, 0, quick=True)[0].data
 
     # -- phase 6 ---------------------------------------------------------------------------------------------
     def _hash_benchmark(self) -> list[dict]:
@@ -503,7 +512,7 @@ class Evaluation:
             "config": {"seed": self.config.seed, "registered": sum(i.role == "registered" for i in images),
                        "unregistered": sum(i.role == "unregistered" for i in images), "quick": self.config.quick,
                        "dataset": "user directory" if self.config.images_dir else "procedural (seeded)",
-                       "battery_size": len(BATTERY)},
+                       "battery_size": len(self.battery)},
             "environment": _environment(),
             "dataset": {
                 "formats": dict(Counter(i.format for i in images)),

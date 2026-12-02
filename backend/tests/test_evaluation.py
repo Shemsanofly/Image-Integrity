@@ -87,3 +87,15 @@ def test_small_end_to_end_evaluation(tmp_path):
     assert result["reference_tampering"]["detected"]["value"] == 1.0
     assert result["attacks"]["unexpected_outcomes"] == []
     assert "## 2. Detection performance" in (out / "report.md").read_text()
+
+
+def test_every_reference_tampering_scenario_runs_and_is_detected(tmp_path):
+    """Regression: two scenarios once pointed different rows at the same forged hash (unique constraint)."""
+    result = Evaluation(Config(out_dir=tmp_path / "r", registered=6, unregistered=1, quick=True, outside_lab=False,
+                               tamper_subset=6, benchmark_sizes_mb=(1,),
+                               battery_labels=("single pixel", "truncate 50%"))).run()
+    rows = [r for r in result["reference_tampering"]["rows"] if r["tamper"] != "none"]
+    assert len({r["tamper"] for r in rows}) == 6
+    assert all(r["reference_trusted"] is False for r in rows)
+    assert all(r["explicit_classification"] == "REFERENCE_UNTRUSTED" for r in rows)
+    assert result["mismatches"] == []
