@@ -35,7 +35,7 @@ class ImageOut(BaseModel):
 
 class ImageDetailOut(ImageOut):
     trusted_reference: TrustedReferenceOut | None
-    version_count: int
+    version_count: int | None = Field(description="Number of attack versions; null for the defender role.")
 
 
 class ImageRegistrationOut(BaseModel):
@@ -85,6 +85,16 @@ class HealthOut(BaseModel):
     signing_key_id: str
     auth_enabled: bool
     exiftool_available: bool
+
+
+class WhoAmIOut(BaseModel):
+    auth_enabled: bool
+    authenticated: bool
+    role: str | None = Field(description="admin, attacker, defender, lab (no authentication configured) or null")
+    attacker_workspace: bool
+    defender_workspace: bool
+    overview: bool = Field(description="Instructor overview with both sides' records")
+    roles_enforced: bool = Field(description="False in local-lab mode: workspaces are separated only in the UI")
 
 
 class SystemInfoOut(BaseModel):

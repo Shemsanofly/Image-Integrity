@@ -15,7 +15,7 @@ The system is a single deployable web application with a strict layering:
 | Layer | Responsibility | Package |
 |---|---|---|
 | Presentation | React single-page application; typed API client | `frontend/src` |
-| HTTP | Routing, request validation, status codes, middleware (body-size limit, CORS, security headers, error envelope, optional token) | `backend/app/api`, `core/middleware.py`, `main.py` |
+| HTTP | Routing, request validation, status codes, middleware (body-size limit, CORS, security headers, error envelope), **role check per endpoint** (attacker / defender / admin) | `backend/app/api` (`deps.py`), `core/middleware.py`, `main.py` |
 | Use cases | Registration, attack orchestration, verification, reports, audit | `backend/app/services` |
 | Offensive engine | 20 tampering operations as pure functions on in-memory copies; lossless container editing | `backend/app/offensive` |
 | Defensive engine | Ed25519 signing, canonical records, reference verification, classification, comparison | `backend/app/defensive` |
@@ -29,24 +29,31 @@ Two isolation boundaries carry the security design:
    other file.
 
 Offensive and defensive responsibilities live in separate packages; the attack service has no access to the
-signing key.
+signing key. The same separation runs through the interface and the API:
+
+* **The attacker workspace and the defender workspace** are separate parts of the frontend, with their own
+  navigation, dashboards and colour identity.
+* **Role tokens** let the server enforce the separation on every endpoint. The full permission matrix is in
+  `docs/ROLE_SEPARATION.md`.
 
 ## 4.2 Use cases
 
 ![Figure 4.2 – Use-case diagram](diagrams/use-case.svg)
 
-*Figure 4.2 – Use-case diagram. The attacker is an external threat whose behaviour the offensive laboratory
-simulates; it is not a user of the system.*
+*Figure 4.2 – Use-case diagram. Each role works in its own workspace. The tampered file passes from attacker
+to defender outside the system, as it would in reality. The instructor (admin) may use both workspaces and the
+combined overview.*
 
 | Use case | Actor | Main success scenario | Alternative flows |
 |---|---|---|---|
-| UC1 Register image | Analyst | Upload → validated → SHA-256 → stored read-only → signed reference → ID and fingerprint shown | Unsupported format (415), invalid image (422), too large (413), duplicate (409 with the existing ID) |
-| UC3 Run controlled attack | Analyst | Choose image, category, operation, parameters → copy modified → version stored → experiment recorded | Invalid parameters (422, nothing recorded); inapplicable to this image (FAILED); output undecodable (CORRUPTED_OUTPUT); original altered on disk (FAILED + audit) |
-| UC5 Verify submitted image | Verifier / Analyst | Upload (optionally naming the expected image) → classification with evidence → record stored | Invalid file (INVALID_FILE); no reference (UNKNOWN); reference fails checks (REFERENCE_UNTRUSTED) |
+| UC1 Register image | Defender | Upload → validated → SHA-256 → stored read-only → signed reference → ID and fingerprint shown | Unsupported format (415), invalid image (422), too large (413), duplicate (409 with the existing ID) |
+| UC3 Run controlled attack | Attacker | Choose image, category, operation, parameters → copy modified → version stored → experiment recorded | Invalid parameters (422, nothing recorded); inapplicable to this image (FAILED); output undecodable (CORRUPTED_OUTPUT); original altered on disk (FAILED + audit) |
+| UC5 Verify submitted image | Defender | Upload (optionally naming the expected image) → classification with evidence → record stored | Invalid file (INVALID_FILE); no reference (UNKNOWN); reference fails checks (REFERENCE_UNTRUSTED) |
 | UC6 Compare with reference | (included in UC5) | Metadata differences, pixel statistics, difference image, perceptual distance | Different dimensions, or the submission doesn't decode → only byte-level evidence |
-| UC7 Check reference signature | Analyst | Signature, key, canonical form and DB consistency all valid → trusted | Any check fails → untrusted, with reasons |
-| UC9 Reports | Analyst / Verifier | Per-record report (JSON or printable HTML); CSV export of histories | — |
-| UC8, UC2, UC4, UC10 | Analyst | Dashboard statistics, browsing, history, settings | — |
+| UC7 Check reference signature | Defender | Signature, key, canonical form and DB consistency all valid → trusted | Any check fails → untrusted, with reasons |
+| UC9 Reports | Defender (verifications), Attacker (own experiments), Instructor (both) | Per-record report (JSON or printable HTML); CSV export of histories | Wrong role → 403 |
+| Hand-over | Attacker → Defender | The attacker downloads the tampered file; the defender uploads it for verification | With the defender role the lab's records are never used: UNKNOWN unless the expected image is named (or chosen from the similarity hint) |
+| Dashboards, history, settings | Each role | Role-specific dashboard (own side only), history, token and settings | — |
 
 ## 4.3 Activity diagrams
 
@@ -97,7 +104,7 @@ Design rules:
 
 ## 4.6 API design
 
-The REST API has 24 operations in five groups (the six attack categories share one parameterised route,
+The REST API has 25 operations in five groups (the six attack categories share one parameterised route,
 `POST /api/attacks/{category}`). They are documented interactively at `/docs` (OpenAPI); the full list is
 in the project README.
 
@@ -107,7 +114,7 @@ in the project README.
 | Offensive | `GET /api/attacks`, `POST /api/attacks/{pixel,transform,replace,metadata,compression,binary}`, `GET /api/attacks/experiments`, `…/{id}`, `…/{id}/output` |
 | Defensive | `POST /api/integrity/verify`, `GET /api/integrity/records`, `…/{id}`, `…/{id}/submission`, `…/{id}/difference`, `POST /api/integrity/verify-reference/{image_id}` |
 | Reports | `GET /api/reports/summary`, `…/experiments/{id}`, `…/verification/{id}`, `…/export/{experiments,verifications}.csv` |
-| System | `GET /api/health`, `GET /api/keys/public`, `GET /api/system/info` |
+| System | `GET /api/health`, `GET /api/keys/public`, `GET /api/auth/whoami`, `GET /api/system/info` |
 
 All errors share one envelope: `{"error": {"code", "message", "details"}}`.
 
@@ -127,7 +134,9 @@ All errors share one envelope: `{"error": {"code", "message", "details"}}`.
 | Markup injection via file names in reports | HTML escaping; CSP `default-src 'none'` on reports | `test_html_reports_are_self_contained_and_escaped` |
 | Formula injection via file names in CSV exports | Values starting with `= + - @` are prefixed | `test_csv_safe`, `test_csv_exports` |
 | Information leakage in errors | Uniform envelope; generic 500 | `test_unhandled_errors_return_generic_message` |
-| Unauthorised mutating requests | Optional bearer token on every POST | token tests in three API test modules |
+| Unauthenticated requests | Role tokens; 401 without a valid token on every role-specific endpoint | `test_roles.py` |
+| Attacker uses defensive functions (or vice versa) | Per-endpoint role check, 403 for the wrong role; separate workspaces in the UI | permission matrix in `test_roles.py`; `e2e/roles.spec.ts` |
+| Defender learns how a file was produced | Lab records never used for the defender role; attack versions and their count hidden; dashboards and activity scoped to the caller's side | `test_red_blue_exercise_without_lab_records`, `test_defender_does_not_see_attack_versions`, `test_each_side_sees_only_its_own_summary_and_activity` |
 | Tampering with the stored original on disk | Original re-hashed before every attack; reported separately during verification | `test_tampered_original_on_disk_is_detected` |
 
 ## 4.8 Storage layout

@@ -46,6 +46,7 @@ Status: **Implemented** = built and covered by automated tests. **Partial** = bu
 | FR-16 | Store verification records and audit events | `models/verification.py`, `models/audit.py`, `services/audit.py` | audit assertions in API tests | Implemented |
 | FR-17 | Reports: summary, per-experiment, per-verification; exportable | `services/reports.py`, `services/report_html.py`, `api/reports.py` | `test_reports_api.py` | Implemented |
 | FR-18 | Frontend: dashboard, registration, offensive laboratory, verification, comparison, experiment history, reports, settings | `frontend/src/pages/*` | Playwright acceptance test, Vitest, visual review | Implemented |
+| FR-21 | Separate interfaces for the attacker and the defender, with the separation enforced by the server | Attacker and defender workspaces (`frontend/src/workspaces.ts`, `RequireWorkspace.tsx`); role tokens and per-endpoint checks (`api/deps.py`); role-scoped summary, hidden attack versions, no lab records for the defender | `test_roles.py` (permission matrix for every endpoint × role), `e2e/roles.spec.ts`, `workspaces.test.ts` | Implemented (UI-only in local-lab mode) |
 | FR-19 | Documented REST API with proper status codes and validation | FastAPI OpenAPI at `/docs`; uniform error envelope | status-code assertions across API tests | Implemented |
 | FR-20 | Public key available; private key never exposed | `GET /api/keys/public` | `test_responses_never_expose_internal_paths`, `test_repr_does_not_leak_private_key` | Implemented |
 
@@ -60,20 +61,21 @@ Status: **Implemented** = built and covered by automated tests. **Partial** = bu
 | NFR-05 | Security | Decode untrusted images in a resource-limited worker | Separate `python -I -B` process with RLIMIT_AS/CPU/FSIZE, a timeout and a decompression-bomb limit | `test_decoder_memory_limit_contains_large_decode`, `test_decompression_bomb_rejected`, `test_decoder_timeout_is_handled` | Implemented (POSIX) |
 | NFR-06 | Security | No SVG or active content as trusted images | No signature on the allow-list; Pillow restricted to six formats (EPS is unreachable) | `test_non_image_content_rejected` | Implemented |
 | NFR-07 | Security | Errors never expose paths or secrets | Uniform error envelope; generic 500 | `test_unhandled_errors_return_generic_message`, path-leak tests | Implemented |
-| NFR-08 | Security | Authentication for mutating operations beyond a local lab | Optional bearer token (`IIS_API_TOKEN`) on all POST endpoints | `test_api_token_protects_registration`, attack and verification token tests | Partial: single shared token; no user accounts |
+| NFR-08 | Security | Authentication for mutating operations beyond a local lab | Role tokens (`IIS_ATTACKER_TOKEN`, `IIS_DEFENDER_TOKEN`, `IIS_API_TOKEN`) checked on every role-specific endpoint; 401 without a valid token, 403 for the wrong role | `test_roles.py`, `test_api_token_protects_registration` | Partial: one token per role, no individual accounts |
 | NFR-09 | Security | Protect the signing key | PKCS#8 file, mode 0600, exclusive create, optional passphrase, separate from the database | `test_signing.py` | Implemented (key file; no HSM) |
 | NFR-10 | Reliability | Transactions, keys and constraints | Foreign keys on, CHECK and UNIQUE constraints, one transaction per use case, file rollback on failure | `test_foreign_key_and_check_constraints_enforced`, rollback paths | Implemented |
 | NFR-11 | Performance | Runs on an ordinary computer | Verification median 164.7 ms, p95 285.6 ms (4-core Xeon) | §6.4.5 | Implemented |
 | NFR-12 | Usability | Responsive, professional, no unnecessary animation | Tailwind layout down to 390 px; icon + label badges; chart with table view; animations off | visual review at 1400 and 390 px | Implemented; no formal accessibility audit |
-| NFR-13 | Maintainability | Modular, testable, typed | Layered packages; separate offensive and defensive packages; Pydantic and TypeScript types | 217 backend + 18 frontend tests | Implemented |
+| NFR-13 | Maintainability | Modular, testable, typed | Layered packages; separate offensive and defensive packages; Pydantic and TypeScript types | 233 backend + 22 frontend tests | Implemented |
 | NFR-14 | Portability | Run locally with documented commands; optional isolated tests | Setup, run and test scripts; Docker test image | README; container run (§6.2) | Implemented |
 | NFR-15 | Reproducibility | Repeatable experiments | Seeded dataset and attacks; results generated from data | `python -m evaluation`; §6.3 | Implemented |
 | NFR-16 | Simplicity | No unnecessary infrastructure | SQLite, single process, no Kubernetes, Redis or cloud services | architecture | Implemented |
 
 ## 3.5 Constraints and assumptions
 
-* **Lab conditions.** The system is designed for a local lab or a trusted internal network. Exposure to the
-  internet would require real user authentication and TLS termination (future work).
+* **Lab conditions.** The system is designed for a local lab or a trusted internal network. Without role tokens
+  (local-lab mode) the attacker/defender separation exists only in the interface. Exposure to the internet
+  would require individual user authentication and TLS termination (future work).
 * **Permitted images.** Users must only register images they own or have permission to use. The evaluation
   uses procedurally generated images for this reason.
 * **One trusted key.** Each server has one trusted signing key. Key rotation is not implemented.

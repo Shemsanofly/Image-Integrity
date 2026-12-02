@@ -1,7 +1,9 @@
 import { ArrowRight, Download, FileText, ShieldQuestion } from "lucide-react";
+import { AuthImage } from "./AuthImage";
+import { useSession } from "../session";
 import { Link } from "react-router-dom";
 import { formatBytes, formatDateTime } from "../lib/format";
-import { api } from "../services/api";
+import { api, downloadAuthorized, openAuthorized } from "../services/api";
 import type { Experiment } from "../types/api";
 import { StatusBadge } from "./badges";
 import { buttonClass, DetailList, HashValue } from "./ui";
@@ -16,6 +18,11 @@ function DetailValue({ value }: { value: unknown }) {
 export function ExperimentResult({ experiment }: { experiment: Experiment }) {
   const e = experiment;
   const output = e.output;
+  const { me } = useSession();
+  // Handing a file straight to the defender's workspace is a shortcut only where one person may use both
+  // workspaces (admin, or local-lab mode). Otherwise the attacker downloads the file and hands it over.
+  const canHandOver = Boolean(me?.defender_workspace);
+  const outputName = output ? `tampered-${e.id.slice(0, 8)}.${(output.image_format ?? "bin").toLowerCase().replace("jpeg", "jpg")}` : "";
   return (
     <div className="space-y-5" data-testid="experiment-result">
       <div className="flex flex-wrap items-center gap-3">
@@ -51,12 +58,12 @@ export function ExperimentResult({ experiment }: { experiment: Experiment }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <figure>
           <figcaption className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">Registered original</figcaption>
-          <img src={api.imageContentUrl(e.original_image_id)} alt="Registered original" className="max-h-64 w-full rounded border border-slate-200 bg-slate-100 object-contain" />
+          <AuthImage src={api.imageContentUrl(e.original_image_id)} alt="Registered original" className="max-h-64 w-full rounded border border-slate-200 bg-slate-100 object-contain" />
         </figure>
         <figure>
           <figcaption className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">Attack output</figcaption>
           {output?.is_decodable ? (
-            <img src={output.download_url} alt="Attack output" className="max-h-64 w-full rounded border border-slate-200 bg-slate-100 object-contain" />
+            <AuthImage src={output.download_url} alt="Attack output" className="max-h-64 w-full rounded border border-slate-200 bg-slate-100 object-contain" />
           ) : (
             <div className="flex h-40 items-center justify-center rounded border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-sm text-slate-500">
               {output ? "The output no longer decodes as an image (corrupted sample)." : "No output was produced."}
@@ -75,18 +82,18 @@ export function ExperimentResult({ experiment }: { experiment: Experiment }) {
 
       <div className="flex flex-wrap gap-2">
         {output && (
-          <Link to={`/verify?experiment=${e.id}`} className={buttonClass("primary")}>
-            <ShieldQuestion className="h-4 w-4" /> Verify this output <ArrowRight className="h-4 w-4" />
+          <button type="button" onClick={() => downloadAuthorized(output.download_url, outputName)} className={buttonClass("danger")}>
+            <Download className="h-4 w-4" /> Download tampered file
+          </button>
+        )}
+        {output && canHandOver && (
+          <Link to={`/defender/verify?experiment=${e.id}`} className={buttonClass("secondary")} title="Lab shortcut: opens the defender workspace with this file loaded">
+            <ShieldQuestion className="h-4 w-4" /> Hand over to defender <ArrowRight className="h-4 w-4" />
           </Link>
         )}
-        {output && (
-          <a href={output.download_url} download className={buttonClass("secondary")}>
-            <Download className="h-4 w-4" /> Download output
-          </a>
-        )}
-        <a href={api.reportUrl("experiments", e.id, "html")} target="_blank" rel="noreferrer" className={buttonClass("secondary")}>
+        <button type="button" onClick={() => openAuthorized(api.reportUrl("experiments", e.id, "html"))} className={buttonClass("secondary")}>
           <FileText className="h-4 w-4" /> Report
-        </a>
+        </button>
       </div>
     </div>
   );

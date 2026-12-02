@@ -23,9 +23,10 @@ Supporting material:
 * [`figures/`](figures/): application screenshots captured from the running system
 * [`../EVALUATION.md`](../EVALUATION.md) and [`../evaluation/results/`](../evaluation/results/report.md): evaluation method, generated report and raw data
 * [`../DEMO.md`](../DEMO.md): repeatable demonstration script
+* [`../ROLE_SEPARATION.md`](../ROLE_SEPARATION.md): attacker / defender separation and permission matrix
 * [`../defense/`](../defense/): presentation slides and anticipated questions
 * [`../milestones/`](../milestones/): delivery report for each milestone
-* [`../IMPLEMENTATION_PLAN.md`](../IMPLEMENTATION_PLAN.md): design decisions D1–D44
+* [`../IMPLEMENTATION_PLAN.md`](../IMPLEMENTATION_PLAN.md): design decisions D1–D48
 
 ## Required documentation items (§14 of the brief)
 

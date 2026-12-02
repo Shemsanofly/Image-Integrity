@@ -1,16 +1,23 @@
-import { ArrowLeft, FlaskConical, ShieldCheck, ShieldQuestion } from "lucide-react";
+import { ArrowLeft, ShieldCheck, ShieldQuestion } from "lucide-react";
+import { AuthImage } from "../components/AuthImage";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { buttonClass, Card, DetailList, ErrorAlert, HashValue, PageHeader, Spinner } from "../components/ui";
 import type { ReferenceCheck } from "../types/api";
 import { useAsync } from "../hooks/useAsync";
+import { useSession } from "../session";
 import { formatBytes, formatDateTime, prettyJson, shortHash } from "../lib/format";
-import { api } from "../services/api";
+import { api, openAuthorized } from "../services/api";
 
 export default function ImageDetailPage() {
   const { imageId = "" } = useParams();
   const image = useAsync(() => api.getImage(imageId), [imageId]);
-  const versions = useAsync(() => api.getImageVersions(imageId), [imageId]);
+  const { me } = useSession();
+  const showVersions = Boolean(me?.attacker_workspace);
+  const versions = useAsync(
+    () => (showVersions ? api.getImageVersions(imageId) : Promise.resolve([])),
+    [imageId, showVersions],
+  );
   const [check, setCheck] = useState<ReferenceCheck | null>(null);
   const [checkError, setCheckError] = useState<Error | null>(null);
   const [checking, setChecking] = useState(false);
@@ -29,8 +36,8 @@ export default function ImageDetailPage() {
 
   return (
     <div className="space-y-6">
-      <Link to="/images" className="inline-flex items-center gap-1 text-sm text-slate-600 hover:text-slate-900">
-        <ArrowLeft className="h-4 w-4" /> Registered images
+      <Link to="/defender/images" className="inline-flex items-center gap-1 text-sm text-slate-600 hover:text-slate-900">
+        <ArrowLeft className="h-4 w-4" /> Trusted references
       </Link>
       {image.loading && <Spinner />}
       {image.error && <ErrorAlert error={image.error} title="Could not load image" />}
@@ -38,10 +45,7 @@ export default function ImageDetailPage() {
         <>
           <PageHeader title={image.data.original_filename} description={`Image ID ${image.data.id}`} />
           <div className="flex flex-wrap gap-2">
-            <Link to={`/lab?image=${image.data.id}`} className={buttonClass("secondary")}>
-              <FlaskConical className="h-4 w-4" /> Open in offensive lab
-            </Link>
-            <Link to={`/verify?reference=${image.data.id}`} className={buttonClass("secondary")}>
+            <Link to={`/defender/verify?reference=${image.data.id}`} className={buttonClass("secondary")}>
               <ShieldQuestion className="h-4 w-4" /> Verify a file against this image
             </Link>
             <button type="button" onClick={runCheck} disabled={checking} className={buttonClass("secondary")}>
@@ -67,7 +71,7 @@ export default function ImageDetailPage() {
           )}
           <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <Card title="Registered original">
-              <img
+              <AuthImage
                 src={api.imageContentUrl(image.data.id)}
                 alt={`Registered original ${image.data.original_filename}`}
                 className="max-h-[28rem] w-full rounded border border-slate-200 bg-slate-100 object-contain"
@@ -81,7 +85,9 @@ export default function ImageDetailPage() {
                   ["Dimensions", `${image.data.width} × ${image.data.height} px`],
                   ["File size", formatBytes(image.data.file_size)],
                   ["Registered at", formatDateTime(image.data.registered_at)],
-                  ["Modified versions", String(image.data.version_count)],
+                  ...(image.data.version_count !== null
+                    ? [["Attack versions (lab)", String(image.data.version_count)] as [string, string]]
+                    : []),
                 ]}
               />
             </Card>
@@ -116,14 +122,14 @@ export default function ImageDetailPage() {
             )}
           </Card>
 
-          <Card title="Modified versions">
+          {showVersions && (
+          <Card title="Attack versions (visible to instructor / lab mode only)">
             {versions.loading && <Spinner />}
             {versions.error && <ErrorAlert error={versions.error} />}
             {versions.data && versions.data.length === 0 && (
               <p className="text-sm text-slate-500">
-                No modified versions have been produced from this image. Versions are copies created in the{" "}
-                <Link to={`/lab?image=${imageId}`} className="text-teal-700 hover:underline">offensive lab</Link>; the registered
-                original is never changed.
+                No attack versions have been produced from this image. Versions are copies created in the attacker
+                workspace; the registered original is never changed.
               </p>
             )}
             {versions.data && versions.data.length > 0 && (
@@ -157,7 +163,7 @@ export default function ImageDetailPage() {
                       <td className="py-2 pr-4">{formatBytes(v.file_size).split(" (")[0]}</td>
                       <td className="py-2 pr-4 font-mono text-xs" title={v.sha256}>
                         {v.content_url ? (
-                          <a href={v.content_url} className="text-teal-700 hover:underline" target="_blank" rel="noreferrer">
+                          <a href={v.content_url} onClick={(ev) => { ev.preventDefault(); void openAuthorized(v.content_url!); }} className="text-teal-700 hover:underline">
                             {shortHash(v.sha256, 16)}
                           </a>
                         ) : (
@@ -172,6 +178,7 @@ export default function ImageDetailPage() {
               </div>
             )}
           </Card>
+          )}
         </>
       )}
     </div>

@@ -10,7 +10,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -46,9 +46,16 @@ class Settings(BaseSettings):
 
     # --- HTTP -------------------------------------------------------------------------------------------
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    # Role tokens. If any is set, every role-specific endpoint requires "Authorization: Bearer <token>" and the
+    # token decides the role. If none is set the server runs in local-lab mode (no authentication).
     api_token: SecretStr | None = Field(
-        default=None,
-        description="If set, mutating endpoints require 'Authorization: Bearer <token>'.",
+        default=None, description="Admin / instructor token: full access to both workspaces."
+    )
+    attacker_token: SecretStr | None = Field(
+        default=None, description="Attacker (red team) token: offensive laboratory only."
+    )
+    defender_token: SecretStr | None = Field(
+        default=None, description="Defender (blue team) token: registration, verification and its reports only."
     )
 
     @field_validator("storage_dir", "database_path", "signing_key_path", mode="after")
@@ -67,9 +74,26 @@ class Settings(BaseSettings):
     def signing_public_key_path(self) -> Path:
         return self.signing_key_path.with_suffix(".pub")
 
+    @model_validator(mode="after")
+    def _distinct_role_tokens(self) -> Settings:
+        # Note: SecretStr("") is falsy, so test for None explicitly or empty tokens would slip through.
+        tokens = [
+            t.get_secret_value() for t in (self.api_token, self.attacker_token, self.defender_token) if t is not None
+        ]
+        if any(not t for t in tokens):
+            raise ValueError("Role tokens must not be empty strings; leave them unset instead.")
+        if len(set(tokens)) != len(tokens):
+            raise ValueError("Admin, attacker and defender tokens must all be different.")
+        return self
+
+    def role_tokens(self) -> list[tuple[str, str]]:
+        """(role, token) pairs for every configured role."""
+        pairs = (("admin", self.api_token), ("attacker", self.attacker_token), ("defender", self.defender_token))
+        return [(role, secret.get_secret_value()) for role, secret in pairs if secret is not None]
+
     @property
     def auth_enabled(self) -> bool:
-        return self.api_token is not None and bool(self.api_token.get_secret_value())
+        return bool(self.role_tokens())
 
 
 @lru_cache

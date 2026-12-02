@@ -2,7 +2,9 @@ import { AlertTriangle, CheckCircle2, FileText, Repeat, XCircle } from "lucide-r
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { formatBytes, formatDateTime } from "../lib/format";
-import { api } from "../services/api";
+import { useSession } from "../session";
+import { AuthImage } from "./AuthImage";
+import { api, downloadAuthorized, fetchBlob, openAuthorized } from "../services/api";
 import type { Verification } from "../types/api";
 import { ClassificationBadge, SignatureBadge } from "./badges";
 import { buttonClass, Card, DetailList, EmptyState, ErrorAlert, HashValue } from "./ui";
@@ -23,7 +25,7 @@ function Preview({ title, src, fallback }: { title: string; src: string | null; 
     <figure>
       <figcaption className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">{title}</figcaption>
       {src ? (
-        <img src={src} alt={title} className="max-h-64 w-full rounded border border-slate-200 bg-slate-100 object-contain" />
+        <AuthImage src={src} alt={title} className="max-h-64 w-full rounded border border-slate-200 bg-slate-100 object-contain" />
       ) : (
         <div className="flex h-40 items-center justify-center rounded border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-sm text-slate-500">
           {fallback}
@@ -40,6 +42,7 @@ export function VerificationResult({ verification }: { verification: Verificatio
   const pixels = comp.pixels;
   const meta = comp.metadata_differences;
   const navigate = useNavigate();
+  const { me } = useSession();
   const [rechecking, setRechecking] = useState(false);
   const [recheckError, setRecheckError] = useState<Error | null>(null);
 
@@ -47,11 +50,10 @@ export function VerificationResult({ verification }: { verification: Verificatio
     setRechecking(true);
     setRecheckError(null);
     try {
-      const response = await fetch(v.links.submission);
-      const blob = await response.blob();
+      const blob = await fetchBlob(v.links.submission);
       const file = new File([blob], v.submitted_filename, { type: blob.type });
-      const result = await api.verifyImage(file, imageId);
-      navigate(`/verify/records/${result.id}`);
+      const result = await api.verifyImage(file, imageId, false);
+      navigate(`/defender/records/${result.id}`);
     } catch (err) {
       setRecheckError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -73,7 +75,7 @@ export function VerificationResult({ verification }: { verification: Verificatio
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
               The submitted bytes are exactly a different registered image:{" "}
-              <Link className="underline" to={`/images/${d.matches_other_registered_image.image_id}`}>
+              <Link className="underline" to={`/defender/images/${d.matches_other_registered_image.image_id}`}>
                 {d.matches_other_registered_image.original_filename}
               </Link>{" "}
               (possible replacement).
@@ -81,12 +83,12 @@ export function VerificationResult({ verification }: { verification: Verificatio
           </p>
         )}
         <div className="mt-4 flex flex-wrap gap-2">
-          <a href={api.reportUrl("verification", v.id, "html")} target="_blank" rel="noreferrer" className={buttonClass("secondary")}>
+          <button type="button" onClick={() => openAuthorized(api.reportUrl("verification", v.id, "html"))} className={buttonClass("secondary")}>
             <FileText className="h-4 w-4" /> Printable report
-          </a>
-          <a href={api.reportUrl("verification", v.id, "json", true)} className={buttonClass("secondary")}>
+          </button>
+          <button type="button" onClick={() => downloadAuthorized(api.reportUrl("verification", v.id, "json", true), `verification-${v.id}.json`)} className={buttonClass("secondary")}>
             Download JSON
-          </a>
+          </button>
         </div>
       </section>
 
@@ -119,7 +121,7 @@ export function VerificationResult({ verification }: { verification: Verificatio
           {d.reference ? (
             <DetailList
               items={[
-                ["Image", <Link key="i" to={`/images/${d.reference.image_id}`} className="text-teal-700 hover:underline">{d.reference.original_filename}</Link>],
+                ["Image", <Link key="i" to={`/defender/images/${d.reference.image_id}`} className="text-teal-700 hover:underline">{d.reference.original_filename}</Link>],
                 ["How it was found", RESOLUTION_TEXT[d.reference.resolution] ?? d.reference.resolution],
                 ["Signature", <SignatureBadge key="sig" value={d.signature.status} />],
                 ["Signing key", d.signature.signing_key_id ?? "—"],
@@ -128,7 +130,7 @@ export function VerificationResult({ verification }: { verification: Verificatio
                   ? [["Problems", <ul key="r" className="list-disc pl-4 text-red-700">{d.signature.reasons.map((r) => <li key={r}>{r}</li>)}</ul>] as [string, ReactNode]]
                   : []),
                 ...(d.reference.experiment_ids?.length
-                  ? [["Experiments", <span key="e" className="flex flex-wrap gap-2">{d.reference.experiment_ids.map((id) => <Link key={id} to={`/lab/experiments/${id}`} className="font-mono text-xs text-teal-700 hover:underline">{id.slice(0, 8)}</Link>)}</span>] as [string, ReactNode]]
+                  ? [["Experiments", <span key="e" className="flex flex-wrap gap-2">{d.reference.experiment_ids.map((id) => me?.attacker_workspace ? <Link key={id} to={`/attacker/experiments/${id}`} className="font-mono text-xs text-teal-700 hover:underline">{id.slice(0, 8)}</Link> : <code key={id} className="font-mono text-xs">{id.slice(0, 8)}</code>)}</span>] as [string, ReactNode]]
                   : []),
               ]}
             />
@@ -207,8 +209,8 @@ export function VerificationResult({ verification }: { verification: Verificatio
               <ul className="space-y-2">
                 {d.similar_registered_images.map((s) => (
                   <li key={s.image_id} className="flex flex-wrap items-center gap-3 text-sm">
-                    <img src={api.imageContentUrl(s.image_id)} alt="" className="h-10 w-10 rounded border border-slate-200 object-cover" />
-                    <Link to={`/images/${s.image_id}`} className="text-teal-700 hover:underline">{s.original_filename}</Link>
+                    <AuthImage src={api.imageContentUrl(s.image_id)} alt="" className="h-10 w-10 rounded border border-slate-200 object-cover" />
+                    <Link to={`/defender/images/${s.image_id}`} className="text-teal-700 hover:underline">{s.original_filename}</Link>
                     <span className="text-xs text-slate-500">distance {s.perceptual_distance}/64</span>
                     <button type="button" disabled={rechecking} onClick={() => recheckAgainst(s.image_id)} className={buttonClass("secondary")}>
                       <Repeat className="h-4 w-4" /> Verify against this image

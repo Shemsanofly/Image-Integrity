@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import uuid
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Response
+from fastapi import APIRouter, HTTPException, Query, Response
 from fastapi.responses import JSONResponse
 
-from app.api.deps import DbDep, ServicesDep
+from app.api.deps import FULL_ACCESS, AnyRole, AttackerAccess, DbDep, DefenderAccess, Role, ServicesDep
 from app.models import AttackExperiment, Image, VerificationRecord
 from app.schemas.image import ErrorResponse
 from app.services import report_html, reports
@@ -36,13 +36,32 @@ def _json(content: dict[str, Any], filename: str, download: bool) -> Response:
     return JSONResponse(content=content, headers=headers)
 
 
-@router.get("/summary", summary="Dashboard statistics and recent activity")
-def get_summary(db: DbDep) -> dict[str, Any]:
-    return reports.summary(db)
+@router.get(
+    "/summary",
+    summary="Dashboard statistics and recent activity",
+    description="Attackers receive only offensive figures and activity, defenders only defensive ones; admin and "
+    "local-lab mode receive both. Sections not visible to the caller are null.",
+)
+def get_summary(
+    db: DbDep,
+    role: Annotated[Role, AnyRole],
+    scope: Annotated[
+        Literal["all", "attacks", "defense"],
+        Query(description="Narrow the summary to one side (each workspace asks only for its own). Never widens "
+              "what the role may see."),
+    ] = "all",
+) -> dict[str, Any]:
+    full = role in FULL_ACCESS
+    include_attacks = (full or role is Role.ATTACKER) and scope in ("all", "attacks")
+    include_defense = (full or role is Role.DEFENDER) and scope in ("all", "defense")
+    if not (include_attacks or include_defense):
+        raise HTTPException(status_code=403, detail=f"The {role.value} role cannot see the requested scope.")
+    return reports.summary(db, include_attacks=include_attacks, include_defense=include_defense)
 
 
 @router.get(
     "/experiments/{experiment_id}",
+    dependencies=[AttackerAccess],
     responses={404: {"model": ErrorResponse}, 200: {"content": {"application/json": {}, "text/html": {}}}},
     summary="Report for one attack experiment",
     description="`format=json` (default) or `format=html` (printable, self-contained). `download=true` sets an "
@@ -69,6 +88,7 @@ def experiment_report(
 
 @router.get(
     "/verification/{verification_id}",
+    dependencies=[DefenderAccess],
     responses={404: {"model": ErrorResponse}, 200: {"content": {"application/json": {}, "text/html": {}}}},
     summary="Report for one verification, with evidence",
     description="`format=json` (default) or `format=html` (printable, self-contained, with embedded previews "
@@ -101,7 +121,7 @@ def verification_report(
     return _html(report_html.render_verification(report, previews), f"{name}.html", download)
 
 
-@router.get("/export/experiments.csv", summary="Export all attack experiments as CSV")
+@router.get("/export/experiments.csv", summary="Export all attack experiments as CSV", dependencies=[AttackerAccess])
 def export_experiments(db: DbDep) -> Response:
     return Response(
         content=reports.experiments_csv(db),
@@ -110,7 +130,9 @@ def export_experiments(db: DbDep) -> Response:
     )
 
 
-@router.get("/export/verifications.csv", summary="Export all verification records as CSV")
+@router.get(
+    "/export/verifications.csv", summary="Export all verification records as CSV", dependencies=[DefenderAccess]
+)
 def export_verifications(db: DbDep) -> Response:
     return Response(
         content=reports.verifications_csv(db),

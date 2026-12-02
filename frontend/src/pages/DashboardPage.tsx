@@ -12,9 +12,9 @@ const CLASSIFICATIONS: Classification[] = ["AUTHENTIC", "MODIFIED", "UNKNOWN", "
 
 function activityLink(eventType: string, entityId: string | null): string | null {
   if (!entityId) return null;
-  if (eventType.startsWith("IMAGE_REGISTERED") || eventType.startsWith("REFERENCE") || eventType.startsWith("ORIGINAL")) return `/images/${entityId}`;
-  if (eventType.startsWith("ATTACK")) return `/lab/experiments/${entityId}`;
-  if (eventType.startsWith("VERIFICATION")) return `/verify/records/${entityId}`;
+  if (eventType.startsWith("IMAGE_REGISTERED") || eventType.startsWith("REFERENCE") || eventType.startsWith("ORIGINAL")) return `/defender/images/${entityId}`;
+  if (eventType.startsWith("ATTACK")) return `/attacker/experiments/${entityId}`;
+  if (eventType.startsWith("VERIFICATION")) return `/defender/records/${entityId}`;
   return null;
 }
 
@@ -23,13 +23,13 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Dashboard"
-        description="Overview of registered images, simulated attacks and integrity verifications."
+        title="Instructor overview"
+        description="Both sides of the exercise: registered references, the attacker's experiments and the defender's verifications."
       />
       <div className="flex flex-wrap gap-2">
-        <Link to="/register" className={buttonClass("secondary")}><Upload className="h-4 w-4" /> Register image</Link>
-        <Link to="/lab" className={buttonClass("secondary")}><FlaskConical className="h-4 w-4" /> Offensive lab</Link>
-        <Link to="/verify" className={buttonClass("secondary")}><ShieldQuestion className="h-4 w-4" /> Verify image</Link>
+        <Link to="/attacker" className={buttonClass("secondary")}><FlaskConical className="h-4 w-4" /> Attacker workspace</Link>
+        <Link to="/defender" className={buttonClass("secondary")}><ShieldQuestion className="h-4 w-4" /> Defender workspace</Link>
+        <Link to="/overview/reports" className={buttonClass("secondary")}><Upload className="h-4 w-4 rotate-180" /> All reports &amp; exports</Link>
       </div>
       {loading && <Spinner />}
       {error && <ErrorAlert error={error} />}
@@ -37,9 +37,9 @@ export default function DashboardPage() {
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <StatCard label="Registered images" value={data.totals.registered_images} icon={<Images className="h-4 w-4" />} />
-            <StatCard label="Attack experiments" value={data.totals.attack_experiments} hint={`${data.totals.image_versions} modified versions stored`} icon={<FlaskConical className="h-4 w-4" />} />
-            <StatCard label="Verification attempts" value={data.totals.verification_attempts} icon={<ShieldQuestion className="h-4 w-4" />} />
-            <StatCard label="Invalid signatures seen" value={data.signature_statuses.INVALID ?? 0} hint="verifications whose reference failed signature checks" />
+            <StatCard label="Attack experiments" value={data.totals.attack_experiments ?? 0} hint={`${data.totals.image_versions ?? 0} modified versions stored`} icon={<FlaskConical className="h-4 w-4" />} />
+            <StatCard label="Verification attempts" value={data.totals.verification_attempts ?? 0} icon={<ShieldQuestion className="h-4 w-4" />} />
+            <StatCard label="Invalid signatures seen" value={data.signature_statuses?.INVALID ?? 0} hint="verifications whose reference failed signature checks" />
           </div>
 
           <Card title="Verification results">
@@ -47,7 +47,7 @@ export default function DashboardPage() {
               {CLASSIFICATIONS.map((c) => (
                 <li key={c} className="rounded-md border border-slate-200 p-3">
                   <ClassificationBadge value={c} />
-                  <p className="mt-2 text-2xl font-semibold tabular-nums" data-testid={`count-${c}`}>{data.verification_classifications[c]}</p>
+                  <p className="mt-2 text-2xl font-semibold tabular-nums" data-testid={`count-${c}`}>{data.verification_classifications?.[c] ?? 0}</p>
                 </li>
               ))}
             </ul>
@@ -55,7 +55,7 @@ export default function DashboardPage() {
 
           <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <Card title="Attack category statistics">
-              <AttackCategoryChart data={data.attack_categories} />
+              <AttackCategoryChart data={data.attack_categories ?? []} />
             </Card>
             <Card title="Recent activity">
               {data.recent_activity.length === 0 ? (

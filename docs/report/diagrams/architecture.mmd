@@ -1,15 +1,19 @@
 %% System architecture (implemented components)
 flowchart LR
-  user([Authorised user<br/>web browser])
+  red([Attacker<br/>red-team browser])
+  blue([Defender<br/>blue-team browser])
 
   subgraph FE["Frontend — React + TypeScript (Vite)"]
-    pages["Pages: Dashboard · Register · Images<br/>Offensive Lab · Verify · Reports · Settings"]
-    client["Typed API client<br/>(optional bearer token)"]
-    pages --> client
+    wsA["Attacker workspace<br/>targets · attack lab · experiments"]
+    wsD["Defender workspace<br/>register · references · verify · reports"]
+    wsO["Instructor overview"]
+    client["Typed API client<br/>(role token)"]
+    wsA & wsD & wsO --> client
   end
 
   subgraph BE["Backend — FastAPI (Python 3.12)"]
     mw["Middleware: body-size limit · CORS<br/>security headers · error envelope"]
+    rbac["Role check per endpoint<br/>attacker · defender · admin"]
     api["REST routers<br/>/api/images · /api/attacks<br/>/api/integrity · /api/reports · /api/system"]
     subgraph SVC["Services (use cases)"]
       reg["Registration"]
@@ -33,7 +37,7 @@ flowchart LR
       val["Upload validation<br/>(magic bytes)"]
       store["Storage service<br/>(random names, no overwrite)"]
     end
-    mw --> api --> SVC
+    mw --> rbac --> api --> SVC
     reg --> sign
     atk --> ops --> cont
     ver --> refv --> cls
@@ -47,7 +51,8 @@ flowchart LR
   key[["Ed25519 private key<br/>0600, outside DB"]]
   exif["ExifTool<br/>(optional)"]
 
-  user --> pages
+  red --> wsA
+  blue --> wsD
   client -- "HTTP/JSON, multipart" --> mw
   val --> worker
   SVC --> db

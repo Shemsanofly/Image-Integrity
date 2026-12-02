@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
-from app.api.deps import DbDep, ServicesDep, WriteAccess
+from app.api.deps import AttackerAccess, DbDep, ServicesDep
 from app.core.errors import NotFoundError
 from app.core.image_validation import SUPPORTED_FORMATS
 from app.models import AttackExperiment, ExecutionStatus
@@ -29,7 +29,7 @@ from app.schemas.attack import (
 from app.schemas.image import ErrorResponse
 from app.services.attacks import AttackService, AttackSettings
 
-router = APIRouter(prefix="/api/attacks", tags=["Offensive module"])
+router = APIRouter(prefix="/api/attacks", tags=["Offensive module"], dependencies=[AttackerAccess])
 
 AttackCategory = StrEnum("AttackCategory", {c: c for c in CATEGORIES})  # type: ignore[misc]
 StatusFilter = StrEnum("StatusFilter", {s.value: s.value for s in ExecutionStatus})  # type: ignore[misc]
@@ -145,7 +145,6 @@ def get_experiment_output(services: ServicesDep, db: DbDep, experiment_id: uuid.
     "/{category}",
     response_model=ExperimentOut,
     status_code=status.HTTP_201_CREATED,
-    dependencies=[WriteAccess],
     responses={404: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
     summary="Run an attack operation on a copy of a registered image",
     description=(

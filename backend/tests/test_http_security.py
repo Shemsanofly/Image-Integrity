@@ -73,8 +73,9 @@ def test_api_token_protects_registration(secured_client):
     assert upload(secured_client, data, headers={"Authorization": "Bearer wrong"}).status_code == 401
     ok = upload(secured_client, data, headers={"Authorization": "Bearer s3cret-token"})
     assert ok.status_code == 201
-    # Read-only endpoints stay open in this configuration
-    assert secured_client.get("/api/images").status_code == 200
+    # With role tokens configured, role-specific reads need a token too; health stays public.
+    assert secured_client.get("/api/images").status_code == 401
+    assert secured_client.get("/api/images", headers={"Authorization": "Bearer s3cret-token"}).status_code == 200
     assert secured_client.get("/api/health").json()["auth_enabled"] is True
 
 

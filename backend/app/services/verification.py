@@ -102,7 +102,12 @@ class VerificationService:
 
     # -- verification ------------------------------------------------------------------------------------------
     def verify(
-        self, stream: BinaryIO, client_filename: str | None, reference_image_id: uuid.UUID | None = None
+        self,
+        stream: BinaryIO,
+        client_filename: str | None,
+        reference_image_id: uuid.UUID | None = None,
+        *,
+        use_lab_records: bool = True,
     ) -> VerificationRecord:
         started = time.perf_counter()
         filename = sanitize_client_filename(client_filename)
@@ -132,7 +137,7 @@ class VerificationService:
             extension = info.format.extension if info else (sniffed.extension if sniffed else "bin")
             stored = self.storage.store_copy(staged.path, StorageArea.SUBMISSIONS, extension, read_only=True)
 
-            resolved = self._resolve_reference(submitted_sha256, explicit)
+            resolved = self._resolve_reference(submitted_sha256, explicit, use_lab_records=use_lab_records)
             check = self.check_reference(resolved.image) if resolved else None
             classification = classify(
                 file_valid=info is not None,
@@ -153,6 +158,7 @@ class VerificationService:
                 check=check,
                 submission_bytes=stored.absolute_path.read_bytes(),
             )
+            details["lab_records_used"] = use_lab_records
             details["timing"] = {
                 "hash_ms": round(hash_ms, 3),
                 "total_ms": round((time.perf_counter() - started) * 1000, 3),
@@ -193,7 +199,9 @@ class VerificationService:
             staged.path.unlink(missing_ok=True)
 
     # -- helpers -----------------------------------------------------------------------------------------------
-    def _resolve_reference(self, sha256: str, explicit: Image | None) -> ResolvedReference | None:
+    def _resolve_reference(
+        self, sha256: str, explicit: Image | None, *, use_lab_records: bool = True
+    ) -> ResolvedReference | None:
         if explicit is not None:
             return ResolvedReference(explicit, "explicit")
         image = self.session.scalar(select(Image).where(Image.sha256 == sha256))
@@ -202,6 +210,8 @@ class VerificationService:
             image = ref.image if ref else None
         if image is not None:
             return ResolvedReference(image, "registered_sha256_match")
+        if not use_lab_records:
+            return None
         versions = self.session.scalars(select(ImageVersion).where(ImageVersion.sha256 == sha256)).all()
         originals = {v.original_image_id for v in versions}
         if len(originals) == 1:

@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
-from app.api.deps import DbDep, ServicesDep, WriteAccess
+from app.api.deps import FULL_ACCESS, AnyRole, AttackerAccess, DbDep, DefenderAccess, Role, ServicesDep
 from app.core.errors import NotFoundError
 from app.core.image_validation import SUPPORTED_FORMATS
 from app.models import Image, ImageVersion
@@ -47,7 +47,7 @@ def _get_image_or_404(db: DbDep, image_id: uuid.UUID) -> Image:
     "/register",
     response_model=ImageRegistrationOut,
     status_code=status.HTTP_201_CREATED,
-    dependencies=[WriteAccess],
+    dependencies=[DefenderAccess],
     responses=_ERRORS,
     summary="Register an image as a trusted reference",
     description=(
@@ -77,7 +77,7 @@ def register_image(
     )
 
 
-@router.get("", response_model=ImageListOut, summary="List registered images")
+@router.get("", response_model=ImageListOut, summary="List registered images", dependencies=[AnyRole])
 def list_images(
     db: DbDep,
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
@@ -91,17 +91,20 @@ def list_images(
 
 
 @router.get("/{image_id}", response_model=ImageDetailOut, responses={404: {"model": ErrorResponse}})
-def get_image(db: DbDep, image_id: uuid.UUID) -> ImageDetailOut:
+def get_image(db: DbDep, image_id: uuid.UUID, role: Annotated[Role, AnyRole]) -> ImageDetailOut:
     image = _get_image_or_404(db, image_id)
-    version_count = db.scalar(
-        select(func.count()).select_from(ImageVersion).where(ImageVersion.original_image_id == image.id)
-    )
+    # The number of attack versions is offensive information: hidden from the defender role.
+    version_count = None
+    if role in FULL_ACCESS or role is Role.ATTACKER:
+        version_count = db.scalar(
+            select(func.count()).select_from(ImageVersion).where(ImageVersion.original_image_id == image.id)
+        ) or 0
     return ImageDetailOut(
         **ImageOut.model_validate(image).model_dump(),
         trusted_reference=(
             TrustedReferenceOut.model_validate(image.trusted_reference) if image.trusted_reference else None
         ),
-        version_count=version_count or 0,
+        version_count=version_count,
     )
 
 
@@ -109,6 +112,7 @@ def get_image(db: DbDep, image_id: uuid.UUID) -> ImageDetailOut:
     "/{image_id}/versions",
     response_model=list[ImageVersionOut],
     responses={404: {"model": ErrorResponse}},
+    dependencies=[AttackerAccess],
     summary="List modified versions produced from this image by offensive experiments",
 )
 def list_image_versions(db: DbDep, image_id: uuid.UUID) -> list[ImageVersionOut]:
@@ -135,6 +139,7 @@ def list_image_versions(db: DbDep, image_id: uuid.UUID) -> list[ImageVersionOut]
     "/{image_id}/content",
     response_class=FileResponse,
     responses={404: {"model": ErrorResponse}, 200: {"content": {f.mime_type: {} for f in SUPPORTED_FORMATS.values()}}},
+    dependencies=[AnyRole],
     summary="Download the registered original (served through the API, never from a public directory)",
 )
 def get_image_content(services: ServicesDep, db: DbDep, image_id: uuid.UUID) -> FileResponse:

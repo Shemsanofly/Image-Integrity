@@ -25,7 +25,8 @@ implementation; the evaluation makes most of them measurable.
 | Limitation | Notes |
 |---|---|
 | Single trusted signing key, stored in a file | No key rotation, keyring or HSM/KMS. Old references cannot be verified after a key change |
-| Optional shared API token instead of user accounts | Suitable for a lab, not for multi-user or internet deployment |
+| One token per role instead of user accounts | The attacker/defender separation is enforced per role, not per person; actions are audited per role. Suitable for a lab exercise, not for internet deployment |
+| Local-lab mode separates roles in the UI only | Without role tokens anyone can open either workspace; the interface says so |
 | Decoder memory and CPU limits rely on POSIX `resource` | On Windows only the timeout and pixel limit apply |
 | Multi-frame images | Attacks and comparisons use the first frame only |
 | Metadata attacks | GIF/BMP are unsupported; WebP/TIFF need ExifTool; ExifTool cannot remove all TIFF IFD0 tags; the JPEG Exif thumbnail is not preserved |
@@ -75,15 +76,15 @@ structurally prevented from changing the verdict, and every AUTHENTIC result sta
 ## 7.3 What was implemented
 
 Everything in Chapters 3 to 6 marked *Implemented* exists in the repository and is covered by automated tests.
-The *Partial* items (FR-07 metadata on GIF/BMP and without ExifTool; NFR-05 on Windows; NFR-08 single
-token) are built with the stated restrictions. Nothing in §7.4 is implemented.
+The *Partial* items (FR-07 metadata on GIF/BMP and without ExifTool; NFR-05 on Windows; NFR-08 one token per
+role; FR-21 enforced only when role tokens are configured) are built with the stated restrictions. Nothing in §7.4 is implemented.
 
 ## 7.4 Future improvements (not implemented)
 
 | Area | Proposal | Motivation |
 |---|---|---|
 | Key management | Store the signing key in an HSM, cloud KMS or OS keystore; support key rotation with a keyring of retired public keys; optionally timestamp signatures | L8; keeps old references verifiable after rotation |
-| Users and access | Proper authentication (accounts, roles: analyst vs verifier), TLS deployment guidance, rate limiting | NFR-08 is only a shared token |
+| Users and access | Individual accounts within the existing attacker / defender / admin roles, per-user audit, TLS deployment guidance, rate limiting | NFR-08: one token per role |
 | Provenance | Read and verify C2PA manifests; optionally emit a manifest at registration | Records *how* an image changed, not just *that* it changed (§2.7) |
 | Forensic signals | Add content-based forensic indicators (e.g. JPEG double-compression traces, copy-move detection) for UNKNOWN files, clearly labelled as probabilistic | Gives some information about unregistered files (L6) |
 | Better similarity hints | Use stronger perceptual hashes (pHash, block-mean) or learned embeddings, plus crop/rotation-invariant matching | L7: geometric hint accuracy was 36.11 % |

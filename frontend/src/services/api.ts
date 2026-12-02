@@ -14,6 +14,7 @@ import type {
   SystemInfo,
   Verification,
   VerificationList,
+  WhoAmI,
 } from "../types/api";
 
 export const TOKEN_STORAGE_KEY = "iis.apiToken";
@@ -104,8 +105,39 @@ function postJson<T>(path: string, body: unknown): Promise<T> {
   });
 }
 
+/** Fetch a protected file (image, report, CSV) with the stored bearer token. */
+export async function fetchBlob(path: string): Promise<Blob> {
+  const response = await rawRequest(path);
+  return response.blob();
+}
+
+/** Trigger a browser download of a protected file. */
+export async function downloadAuthorized(path: string, filename: string): Promise<void> {
+  const url = URL.createObjectURL(await fetchBlob(path));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+/** Open a protected document (e.g. a printable report) in a new tab. */
+export async function openAuthorized(path: string): Promise<void> {
+  if (!readToken()) {
+    window.open(path, "_blank", "noopener");
+    return;
+  }
+  const tab = window.open("", "_blank");
+  const url = URL.createObjectURL(await fetchBlob(path));
+  if (tab) tab.location.href = url;
+  else window.location.href = url;
+}
+
 export const api = {
   health: () => request<Health>("/api/health"),
+  whoami: () => request<WhoAmI>("/api/auth/whoami"),
   publicKey: () => request<PublicKey>("/api/keys/public"),
   listImages: (limit = 50, offset = 0) =>
     request<ImageList>(`/api/images?limit=${limit}&offset=${offset}`),
@@ -136,10 +168,11 @@ export const api = {
   },
 
   // defensive module
-  verifyImage: (file: File, referenceImageId?: string | null) => {
+  verifyImage: (file: File, referenceImageId?: string | null, useLabRecords = false) => {
     const form = new FormData();
     form.append("file", file, file.name);
     if (referenceImageId) form.append("reference_image_id", referenceImageId);
+    form.append("use_lab_records", useLabRecords ? "true" : "false");
     return request<Verification>("/api/integrity/verify", { method: "POST", body: form });
   },
   listVerifications: (params: { classification?: string; reference_image_id?: string; limit?: number; offset?: number } = {}) =>
@@ -149,7 +182,7 @@ export const api = {
     request<ReferenceCheck>(`/api/integrity/verify-reference/${encodeURIComponent(imageId)}`, { method: "POST" }),
 
   // reports & system
-  summary: () => request<Summary>("/api/reports/summary"),
+  summary: (scope: "all" | "attacks" | "defense" = "all") => request<Summary>(`/api/reports/summary${query({ scope })}`),
   systemInfo: () => request<SystemInfo>("/api/system/info"),
   reportUrl: (kind: "experiments" | "verification", id: string, format: "html" | "json", download = false) =>
     `/api/reports/${kind}/${encodeURIComponent(id)}${query({ format, download: download ? "true" : undefined })}`,

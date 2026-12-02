@@ -1,10 +1,11 @@
 import { FlaskConical, Info } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { ExperimentResult } from "../components/ExperimentResult";
 import { ExperimentTable } from "../components/ExperimentTable";
 import { ImageSelect } from "../components/ImageSelect";
 import { ParamForm } from "../components/ParamForm";
+import { AuthImage } from "../components/AuthImage";
 import { buttonClass, Card, EmptyState, ErrorAlert, InfoNote, PageHeader, Spinner } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
 import { buildParameters, fieldsFromSchema, initialValues, type FormValues } from "../lib/schemaForm";
@@ -74,7 +75,7 @@ export default function LabPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Offensive laboratory"
+        title="Attack lab"
         description="Simulate controlled tampering on a copy of a registered image. The registered original is never modified; every run is recorded as an experiment and its output stored as a new version."
       />
       {(images.error || catalog.error) && <ErrorAlert error={(images.error ?? catalog.error)!} />}
@@ -82,7 +83,7 @@ export default function LabPage() {
 
       {images.data && images.data.items.length === 0 && (
         <EmptyState>
-          No registered images yet. <Link to="/register" className="text-teal-700 hover:underline">Register one first.</Link>
+          No targets yet: the defender has not registered any image.
         </EmptyState>
       )}
 
@@ -103,7 +104,7 @@ export default function LabPage() {
                 />
               </div>
               {selectedImage && (
-                <img src={api.imageContentUrl(selectedImage.id)} alt="Selected original" className="max-h-40 rounded border border-slate-200 bg-slate-100 object-contain" />
+                <AuthImage src={api.imageContentUrl(selectedImage.id)} alt="Selected original" className="max-h-40 rounded border border-slate-200 bg-slate-100 object-contain" />
               )}
 
               <div>

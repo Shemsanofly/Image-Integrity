@@ -72,9 +72,22 @@ Operations receive only in-memory bytes, never paths. Originals are read-only on
 before every attack. A test runs every attack variant on PNG and JPEG originals and compares them byte for
 byte afterwards. The lab only manipulates registered images that the user uploaded.
 
-**Q11. Is there authentication?**
-There is an optional shared bearer token for all POST endpoints, intended for lab use. User accounts, roles
-and TLS deployment are not implemented (NFR-08 Partial; §7.4).
+**Q11. Is there authentication? Are the attacker and the defender really separated?**
+Yes, by role. There are separate attacker and defender workspaces in the interface. With role tokens
+configured (`IIS_ATTACKER_TOKEN`, `IIS_DEFENDER_TOKEN`, `IIS_API_TOKEN` for the instructor), the server
+checks the role on every endpoint:
+
+* the attacker cannot register, verify or read verification records;
+* the defender cannot run attacks, list experiments or see attack versions.
+
+A test checks the full permission matrix. The defender is also never given the lab's records, so a handed-over
+file is UNKNOWN until the expected image is named, as it would be in reality.
+
+Two limits remain:
+
+* Without tokens (local-lab mode) the separation is only in the interface, and the UI says so.
+* Tokens identify a role, not a person, so there are no individual accounts and no TLS deployment
+  (NFR-08 Partial; §7.4).
 
 ## Evaluation
 

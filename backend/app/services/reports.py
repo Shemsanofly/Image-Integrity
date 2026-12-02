@@ -13,7 +13,7 @@ import json
 from typing import Any
 
 from PIL import Image as PILImage
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import NotFoundError
@@ -48,7 +48,14 @@ def _counts(db: Session, column, keys: list[str]) -> dict[str, int]:
     return {k: int(rows.get(k, 0)) for k in keys}
 
 
-def summary(db: Session, *, activity_limit: int = 15) -> dict[str, Any]:
+ATTACK_EVENTS = ("ATTACK_", "ORIGINAL_INTEGRITY_FAILURE")
+DEFENSE_EVENTS = ("IMAGE_REGISTERED", "IMAGE_REGISTRATION_REJECTED", "VERIFICATION_", "REFERENCE_")
+
+
+def summary(
+    db: Session, *, include_attacks: bool = True, include_defense: bool = True, activity_limit: int = 15
+) -> dict[str, Any]:
+    """Dashboard statistics. Each side sees only its own figures and activity (role separation)."""
     by_category: dict[str, dict[str, int]] = {
         c: {s.value: 0 for s in ExecutionStatus} for c in CATEGORIES
     }
@@ -59,9 +66,14 @@ def summary(db: Session, *, activity_limit: int = 15) -> dict[str, Any]:
     ).all():
         by_category.setdefault(category, {s.value: 0 for s in ExecutionStatus})[status] = int(count)
 
-    activity = db.scalars(select(AuditLog).order_by(AuditLog.created_at.desc(), AuditLog.id.desc()).limit(activity_limit))
-    return {
+    prefixes = (ATTACK_EVENTS if include_attacks else ()) + (DEFENSE_EVENTS if include_defense else ())
+    activity_query = select(AuditLog).order_by(AuditLog.created_at.desc(), AuditLog.id.desc())
+    if not (include_attacks and include_defense):
+        activity_query = activity_query.where(or_(*[AuditLog.event_type.startswith(p) for p in prefixes]))
+    activity = db.scalars(activity_query.limit(activity_limit))
+    result = {
         "generated_at": utcnow().isoformat(),
+        "scope": {"attacks": include_attacks, "defense": include_defense},
         "totals": {
             "registered_images": db.scalar(select(func.count()).select_from(Image)) or 0,
             "image_versions": db.scalar(select(func.count()).select_from(ImageVersion)) or 0,
@@ -96,6 +108,16 @@ def summary(db: Session, *, activity_limit: int = 15) -> dict[str, Any]:
         ],
         "notes": REPORT_NOTES,
     }
+    if not include_attacks:
+        result["totals"]["image_versions"] = None
+        result["totals"]["attack_experiments"] = None
+        result["experiment_statuses"] = None
+        result["attack_categories"] = None
+    if not include_defense:
+        result["totals"]["verification_attempts"] = None
+        result["verification_classifications"] = None
+        result["signature_statuses"] = None
+    return result
 
 
 def _image_summary(db: Session, image_id: str | None) -> dict[str, Any] | None:

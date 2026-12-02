@@ -13,7 +13,10 @@ an experiment. The **defensive module** registers images as trusted references. 
 fingerprint inside a canonical record signed with Ed25519. Submitted files are classified as AUTHENTIC,
 MODIFIED, UNKNOWN, REFERENCE_UNTRUSTED or INVALID_FILE, with supplementary evidence (metadata differences,
 pixel statistics, difference images and perceptual similarity) that never overrides the cryptographic result.
-Untrusted files are decoded only in a separate, resource-limited process. The system is built with FastAPI,
+Untrusted files are decoded only in a separate, resource-limited process. The attacker and the defender work
+in **separate workspaces**, and with role tokens configured the server enforces the separation on every
+endpoint: the attacker cannot register or verify, and the defender cannot run attacks or see how a file was
+produced. The system is built with FastAPI,
 SQLite and Pillow on the backend and React with TypeScript on the frontend.
 
 The system was evaluated with a reproducible, labelled dataset: 36 generated images, 672 attack attempts, and

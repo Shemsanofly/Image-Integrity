@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import shutil
 
-from fastapi import APIRouter
+from typing import Annotated
 
-from app.api.deps import ServicesDep
+from fastapi import APIRouter, Header
+
+from app.api.deps import FULL_ACCESS, AnyRole, Role, ServicesDep, identify_role
 from app.defensive.signing import ALGORITHM
 from app.core.image_validation import SUPPORTED_FORMATS
 from app.database.session import SCHEMA_VERSION
-from app.schemas.image import HealthOut, PublicKeyOut, SystemInfoOut
+from app.schemas.image import HealthOut, PublicKeyOut, SystemInfoOut, WhoAmIOut
 
 router = APIRouter(prefix="/api", tags=["System"])
 
@@ -38,7 +40,29 @@ def public_key(services: ServicesDep) -> PublicKeyOut:
 
 
 @router.get(
+    "/auth/whoami",
+    response_model=WhoAmIOut,
+    summary="Which role the supplied token has, and which workspaces it may use",
+    description="Never fails with 401: an absent or unknown token is reported as not authenticated, so the UI "
+    "can show its start page.",
+)
+def whoami(services: ServicesDep, authorization: Annotated[str | None, Header()] = None) -> WhoAmIOut:
+    role = identify_role(services.settings, authorization)
+    full = role in FULL_ACCESS
+    return WhoAmIOut(
+        auth_enabled=services.settings.auth_enabled,
+        authenticated=role is not None,
+        role=role.value if role else None,
+        attacker_workspace=full or role is Role.ATTACKER,
+        defender_workspace=full or role is Role.DEFENDER,
+        overview=full,
+        roles_enforced=services.settings.auth_enabled,
+    )
+
+
+@router.get(
     "/system/info",
+    dependencies=[AnyRole],
     response_model=SystemInfoOut,
     summary="Read-only configuration relevant to users (no secrets, no filesystem paths)",
 )

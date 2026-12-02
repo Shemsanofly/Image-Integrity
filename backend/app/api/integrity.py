@@ -10,7 +10,7 @@ from fastapi import APIRouter, File, Form, Query, Response, UploadFile, status
 from fastapi.responses import FileResponse
 from sqlalchemy import func, select
 
-from app.api.deps import AppServices, DbDep, ServicesDep, WriteAccess
+from app.api.deps import AppServices, DbDep, DefenderAccess, Role, RoleDep, ServicesDep
 from app.core.errors import NotFoundError
 from app.core.image_validation import SUPPORTED_FORMATS
 from app.models import Classification, VerificationRecord
@@ -19,7 +19,7 @@ from app.schemas.image import ErrorResponse
 from app.schemas.integrity import ReferenceVerificationOut, VerificationListOut, VerificationOut, verification_out
 from app.services.verification import VerificationService, VerificationSettings
 
-router = APIRouter(prefix="/api/integrity", tags=["Defensive module"])
+router = APIRouter(prefix="/api/integrity", tags=["Defensive module"], dependencies=[DefenderAccess])
 
 ClassificationFilter = StrEnum("ClassificationFilter", {c.value: c.value for c in Classification})  # type: ignore[misc]
 
@@ -41,7 +41,6 @@ def _service(services: AppServices, db) -> VerificationService:
     "/verify",
     response_model=VerificationOut,
     status_code=status.HTTP_201_CREATED,
-    dependencies=[WriteAccess],
     responses={404: {"model": ErrorResponse}, 413: {"model": ErrorResponse}},
     summary="Verify a submitted image against the trusted references",
     description=(
@@ -54,10 +53,19 @@ def _service(services: AppServices, db) -> VerificationService:
 def verify_image(
     services: ServicesDep,
     db: DbDep,
+    role: RoleDep,
     file: Annotated[UploadFile, File(description="The image to verify.")],
     reference_image_id: Annotated[uuid.UUID | None, Form(description="Expected registered image (optional).")] = None,
+    use_lab_records: Annotated[
+        bool,
+        Form(description="Allow the offensive lab's experiment records to locate the reference (admin and "
+             "local-lab mode only; always false for the defender role). False verifies like a real recipient."),
+    ] = True,
 ) -> VerificationOut:
-    record = _service(services, db).verify(file.file, file.filename, reference_image_id)
+    # The defender role must not learn how a file was produced: lab records are never used on its behalf.
+    if role is Role.DEFENDER:
+        use_lab_records = False
+    record = _service(services, db).verify(file.file, file.filename, reference_image_id, use_lab_records=use_lab_records)
     return verification_out(record)
 
 
@@ -147,7 +155,6 @@ def get_difference(services: ServicesDep, db: DbDep, verification_id: uuid.UUID)
 @router.post(
     "/verify-reference/{image_id}",
     response_model=ReferenceVerificationOut,
-    dependencies=[WriteAccess],
     responses={404: {"model": ErrorResponse}},
     summary="Verify the trusted reference record of a registered image",
     description="Checks the Ed25519 signature, the signing key, canonical form and consistency between the "

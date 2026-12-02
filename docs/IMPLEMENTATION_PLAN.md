@@ -147,6 +147,15 @@ All three locations are configurable via environment variables (`.env.example`).
 | D43 | Every measured number in the report is copied from the generated evaluation report and checked by script; figures are screenshots of the running system | No fabricated or hand-adjusted results |
 | D44 | The demonstration runs on a separate, freshly created data directory | Repeatable demo; never touches real data |
 
+### 4.6 Decisions added for the attacker/defender separation
+
+| # | Decision | Rationale |
+|---|---|---|
+| D45 | Separate attacker, defender and instructor workspaces in the UI, each with its own routes, navigation and dashboard; no links cross between attacker and defender | The two roles are opposing parties; the interface should not let one drift into the other's tools |
+| D46 | Server-enforced roles through three distinct bearer tokens (attacker, defender, admin), checked per endpoint; 401 without a valid token, 403 for the wrong role; no tokens = local-lab mode with UI-only separation, stated in the UI | Separation must not depend on the frontend; tokens are enough for a lab exercise without building an account system |
+| D47 | The defender role never uses the lab's records, never sees attack versions or their count, and gets only defensive dashboard data and activity | Otherwise the system would tell the defender how the file was produced, which a real defender cannot know |
+| D48 | The tampered file passes from attacker to defender as a download and an upload; protected files are fetched with the token (`AuthImage`, authorised downloads) | Mirrors a real hand-over; `<img>` and links cannot carry bearer tokens |
+
 ## 5. Reference resolution and classification (designed now, implemented in M3)
 
 Order used when a file is submitted for verification:
@@ -184,3 +193,4 @@ Order used when a file is submitted for verification:
 * Milestone 4 — `docs/milestones/milestone-4.md` (integration, UI, reports, acceptance test)
 * Milestone 5 — `docs/milestones/milestone-5.md` (evaluation: `docs/EVALUATION.md`)
 * Milestone 6 — `docs/milestones/milestone-6.md` (report: `docs/report/`, demo: `docs/DEMO.md`, defence: `docs/defense/`)
+* Attacker/defender separation — `docs/milestones/role-separation.md` (details: `docs/ROLE_SEPARATION.md`)

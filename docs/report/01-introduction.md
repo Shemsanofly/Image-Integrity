@@ -47,7 +47,7 @@ analysis.
 | 2 | Implement an offensive engine capable of performing controlled image modifications | §5.3 |
 | 3 | Develop a defensive verification engine using SHA-256 | §5.4.2 |
 | 4 | Detect modified, replaced, corrupted and unregistered images | §5.4.3, §6.4 |
-| 5 | Implement integrity verification reports with evidence | §5.4.4, §5.5 |
+| 5 | Implement integrity verification reports with evidence | §5.4.4, §5.6 |
 | 6 | Protect trusted reference records against unauthorised modification using digital signatures | §5.4.1, §6.4.3 |
 | 7 | Evaluate the effectiveness and limitations of the system through controlled experiments | §6.3–§6.4, Chapter 7 |
 
@@ -70,7 +70,8 @@ analysis.
 * registration of JPEG, PNG, GIF, WebP, BMP and TIFF images as Ed25519-signed SHA-256 references;
 * 20 tampering operations in six categories, applied only to copies, with recorded experiments;
 * verification with five classifications and supplementary evidence;
-* a web interface (dashboard, registration, offensive laboratory, verification, reports, settings);
+* a web interface with separate **attacker** and **defender** workspaces plus an instructor overview, with
+  role-based access control enforced by the server when role tokens are configured;
 * reports (JSON, printable HTML, CSV export) and an audit log;
 * automated tests and a reproducible controlled evaluation.
 
@@ -80,7 +81,7 @@ analysis.
 * forensic detection of manipulation in images that were never registered;
 * proving who took a photograph, or whether a registered image was truthful when registered;
 * exploit development against image parsers;
-* multi-user accounts, role management and internet deployment (an optional API token is provided);
+* individual user accounts and internet deployment (one token per role is provided, not per person);
 * SVG and other active or vector formats.
 
 ## 1.6 Structure of this report

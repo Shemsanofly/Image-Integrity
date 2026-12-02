@@ -17,7 +17,7 @@ reports are in `docs/milestones/`.
 
 Practices applied in every milestone:
 
-1. **Design decisions recorded with their rationale.** Forty-four decisions, D1–D44, are listed in
+1. **Design decisions recorded with their rationale.** Forty-eight decisions, D1–D48, are listed in
    `docs/IMPLEMENTATION_PLAN.md`.
 2. **Automated tests written with each feature.** They test behaviour at the HTTP boundary as well as in
    units.
@@ -37,6 +37,7 @@ Defects found this way and fixed, rather than worked around:
 | M3 | The pixel limit was set via Pillow's process-wide `MAX_IMAGE_PIXELS`, which leaked between callers (found by a test) | Explicit per-call pixel check; the global is never modified |
 | M4 | Chart legend and tooltip coloured by series and out of stack order; animation hid bars in screenshots | Text-coloured, stack-ordered legend and tooltip; animation disabled |
 | M5 | The evaluation crashed: two tamper scenarios pointed at the same forged hash (unique constraint). A shell pipeline then hid the failure status | Distinct forgery per scenario plus a regression test; `pipefail` for long runs |
+| Role separation | An empty token (`SecretStr("")` is falsy) slipped past validation (found by a test); in local-lab mode the defender dashboard listed attack events (found in screenshot review) | Explicit `is not None` check; summary `scope` parameter that narrows but never widens what a role may see |
 
 ## 5.2 Technology stack
 
@@ -98,8 +99,8 @@ decodability, duration and operation-specific facts.
 
 ![Figure 5.1 – Offensive laboratory](figures/fig-02-offensive-lab.png)
 
-*Figure 5.1 – Offensive laboratory after a rectangle attack: a configuration form generated from the
-operation's schema, before/after fingerprints, previews and history.*
+*Figure 5.1 – Attack lab in the attacker workspace after a rectangle attack: a configuration form generated
+from the operation's schema, before/after fingerprints, previews, and the "Download tampered file" hand-over.*
 
 ### 5.3.4 Lossless metadata manipulation
 
@@ -165,8 +166,9 @@ truthful.
 
 ![Figure 5.3 – MODIFIED result](figures/fig-03-verification-modified.png)
 
-*Figure 5.3 – Verification of the attack output: MODIFIED, valid signature, how the reference was found,
-and reference/submission/difference previews.*
+*Figure 5.3 – In the defender workspace, verification of the handed-over file (lab records enabled,
+local-lab mode): MODIFIED, valid signature, how the reference was found, and reference/submission/difference
+previews.*
 
 ### 5.4.4 Supplementary evidence
 
@@ -205,20 +207,61 @@ and runs `verify()` followed by a full `load()`. The parent process enforces a w
 returns only JSON (format, dimensions, mode, frames, perceptual hash and metadata summary), so the untrusted
 parsing never happens in the API process.
 
-## 5.5 Reporting and user interface
+## 5.5 Separate attacker and defender interfaces
 
-The frontend has seven pages (Dashboard, Register, Images, Offensive Lab, Verify, Reports, Settings), plus
-detail pages for images, experiments and verifications. Reports are generated on demand (D28):
+The start page offers three workspaces (Figure 5.0). Each has its own navigation, dashboard and colour, and no
+link crosses from one to the other:
+
+| Workspace | Pages | Role allowed |
+|---|---|---|
+| Attacker (red team) | dashboard, targets, attack lab, experiments | attacker, admin |
+| Defender (blue team) | dashboard, register, trusted references, verify, verification reports | defender, admin |
+| Instructor overview | combined dashboard, all reports | admin |
+
+Enforcement is on the server (`api/deps.py`). Each request's bearer token is matched in constant time against
+the three role tokens, and every endpoint declares which roles it admits. The UI asks `GET /api/auth/whoami`
+which workspaces to unlock, but the server's 401/403 decides; the UI never grants access on its own.
+
+Three information flows needed explicit handling so the defender cannot learn what the attacker did:
+
+* **Lab records are never used for the defender role.** A handed-over tampered file is therefore UNKNOWN until
+  the defender names the expected image, or follows the perceptual-similarity hint. This is the realistic
+  situation measured as mode C in the evaluation.
+* **Attack versions and their count are hidden** from the defender.
+* **Dashboards and recent activity are scoped** to the caller's side.
+
+The attacker hands over a file by downloading it; the defender uploads it. Browsers do not send bearer tokens
+for `<img>` elements or download links, so protected images, reports and downloads are fetched with the token
+and shown from object URLs (`AuthImage`, `downloadAuthorized`, `openAuthorized`).
+
+Without role tokens (local-lab mode) the server cannot tell the roles apart. The workspaces stay separated in
+the interface, and a banner states that the roles are not enforced.
+
+![Figure 5.6 – Workspace selection](figures/fig-12-workspace-selection.png)
+
+*Figure 5.6 – Start page: attacker workspace, defender workspace and instructor overview (local-lab mode).*
+
+![Figure 5.7 – Attacker dashboard](figures/fig-13-attacker-dashboard.png)
+
+*Figure 5.7 – Attacker dashboard: only offensive figures and activity.*
+
+![Figure 5.8 – Defender dashboard](figures/fig-14-defender-dashboard.png)
+
+*Figure 5.8 – Defender dashboard: only verification outcomes and defensive activity.*
+
+## 5.6 Reporting
+
+Reports are generated on demand (D28):
 
 * **JSON**;
 * **printable HTML**: self-contained, with embedded thumbnails and a strict CSP;
 * **CSV histories**, with spreadsheet-formula neutralisation.
 
-![Figure 5.6 – Dashboard](figures/fig-07-dashboard.png)
+![Figure 5.9 – Instructor overview](figures/fig-07-dashboard.png)
 
-*Figure 5.6 – Dashboard: totals, verification results by classification, attack-category statistics (chart
-with a table view) and recent audit activity.*
+*Figure 5.9 – Instructor overview: both sides' totals, verification results by classification, attack-category
+statistics (chart with a table view) and recent audit activity.*
 
-![Figure 5.7 – Reports](figures/fig-08-reports.png)
+![Figure 5.10 – Reports](figures/fig-08-reports.png)
 
-*Figure 5.7 – Reports page with filters, printable per-record reports and CSV export.*
+*Figure 5.10 – Reports page with filters, printable per-record reports and CSV export.*

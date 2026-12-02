@@ -152,7 +152,7 @@ export default function RegisterPage() {
             <div className="space-y-3">
               <ErrorAlert error={error} title="Registration rejected" />
               {duplicateId && (
-                <Link to={`/images/${duplicateId}`} className="text-sm text-teal-700 hover:underline">
+                <Link to={`/defender/images/${duplicateId}`} className="text-sm text-teal-700 hover:underline">
                   View the already registered image
                 </Link>
               )}
@@ -221,11 +221,8 @@ function RegistrationResult({ result, localHash }: { result: ImageRegistration; 
       </details>
 
       <div className="flex flex-wrap gap-4 text-sm">
-        <Link to={`/images/${image.id}`} className="text-teal-700 hover:underline">
-          Open image record
-        </Link>
-        <Link to={`/lab?image=${image.id}`} className="text-teal-700 hover:underline">
-          Open in offensive lab
+        <Link to={`/defender/images/${image.id}`} className="text-teal-700 hover:underline">
+          Open trusted reference
         </Link>
       </div>
     </div>

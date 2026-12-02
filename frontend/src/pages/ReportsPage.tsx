@@ -6,7 +6,7 @@ import { ExperimentTable } from "../components/ExperimentTable";
 import { buttonClass, Card, EmptyState, ErrorAlert, InfoNote, inputClass, PageHeader, Spinner } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
 import { formatDateTime, shortHash } from "../lib/format";
-import { api } from "../services/api";
+import { api, downloadAuthorized, openAuthorized } from "../services/api";
 
 const PAGE = 25;
 
@@ -21,7 +21,7 @@ function Pager({ offset, total, onChange }: { offset: number; total: number; onC
   );
 }
 
-function VerificationHistory() {
+export function VerificationHistory() {
   const [classification, setClassification] = useState("");
   const [offset, setOffset] = useState(0);
   const { data, error, loading } = useAsync(() => api.listVerifications({ classification, limit: PAGE, offset }), [classification, offset]);
@@ -29,9 +29,9 @@ function VerificationHistory() {
     <Card
       title="Verification history"
       actions={
-        <a href={api.exportUrl("verifications")} download className={buttonClass("secondary")}>
+        <button type="button" onClick={() => downloadAuthorized(api.exportUrl("verifications"), "verifications.csv")} className={buttonClass("secondary")}>
           <Download className="h-4 w-4" /> Export CSV
-        </a>
+        </button>
       }
     >
       <div className="mb-3 max-w-xs">
@@ -61,14 +61,14 @@ function VerificationHistory() {
               {data.items.map((r) => (
                 <tr key={r.id} className="hover:bg-slate-50">
                   <td className="whitespace-nowrap py-2 pr-4 text-slate-600">{formatDateTime(r.verified_at)}</td>
-                  <td className="max-w-[14rem] truncate py-2 pr-4"><Link to={`/verify/records/${r.id}`} className="text-teal-700 hover:underline">{r.submitted_filename}</Link></td>
+                  <td className="max-w-[14rem] truncate py-2 pr-4"><Link to={`/defender/records/${r.id}`} className="text-teal-700 hover:underline">{r.submitted_filename}</Link></td>
                   <td className="py-2 pr-4"><ClassificationBadge value={r.classification} /></td>
                   <td className="py-2 pr-4"><SignatureBadge value={r.signature_status} /></td>
                   <td className="py-2 pr-4 font-mono text-xs">{r.submitted_sha256 ? shortHash(r.submitted_sha256, 12) : "—"}</td>
                   <td className="py-2">
-                    <a href={api.reportUrl("verification", r.id, "html")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-teal-700 hover:underline">
+                    <button type="button" onClick={() => openAuthorized(api.reportUrl("verification", r.id, "html"))} className="inline-flex items-center gap-1 text-teal-700 hover:underline">
                       <FileText className="h-4 w-4" /> HTML
-                    </a>
+                    </button>
                   </td>
                 </tr>
               ))}
@@ -81,7 +81,7 @@ function VerificationHistory() {
   );
 }
 
-function ExperimentHistory() {
+export function ExperimentHistory() {
   const [status, setStatus] = useState("");
   const [attackType, setAttackType] = useState("");
   const [offset, setOffset] = useState(0);
@@ -93,9 +93,9 @@ function ExperimentHistory() {
     <Card
       title="Experiment history"
       actions={
-        <a href={api.exportUrl("experiments")} download className={buttonClass("secondary")}>
+        <button type="button" onClick={() => downloadAuthorized(api.exportUrl("experiments"), "experiments.csv")} className={buttonClass("secondary")}>
           <Download className="h-4 w-4" /> Export CSV
-        </a>
+        </button>
       }
     >
       <div className="mb-3 flex flex-wrap gap-3">
@@ -122,7 +122,7 @@ export default function ReportsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Reports"
+        title="All reports"
         description="Experiment and verification history with detailed evidence. Each record has a printable report; full histories can be exported as CSV."
       />
       {summary.data && (
@@ -130,7 +130,7 @@ export default function ReportsPage() {
           <div className="overflow-x-auto">
             <table className="text-sm tabular-nums">
               <tbody>
-                {Object.entries(summary.data.verification_classifications).map(([k, v]) => (
+                {Object.entries(summary.data.verification_classifications ?? {}).map(([k, v]) => (
                   <tr key={k}><td className="py-1 pr-6">{k}</td><td className="py-1 text-right font-medium">{v}</td></tr>
                 ))}
                 <tr className="border-t border-slate-200"><td className="py-1 pr-6">Total verifications</td><td className="py-1 text-right font-medium">{summary.data.totals.verification_attempts}</td></tr>

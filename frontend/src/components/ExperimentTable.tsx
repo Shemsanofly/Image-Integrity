@@ -21,7 +21,7 @@ export function ExperimentTable({ items, showImage = false }: { items: Experimen
           {items.map((e) => (
             <tr key={e.id} className="hover:bg-slate-50">
               <td className="whitespace-nowrap py-2 pr-4 text-slate-600">
-                <Link to={`/lab/experiments/${e.id}`} className="text-teal-700 hover:underline">
+                <Link to={`/attacker/experiments/${e.id}`} className="text-rose-700 hover:underline">
                   {formatDateTime(e.created_at)}
                 </Link>
               </td>
@@ -31,7 +31,7 @@ export function ExperimentTable({ items, showImage = false }: { items: Experimen
               </td>
               {showImage && (
                 <td className="py-2 pr-4">
-                  <Link to={`/images/${e.original_image_id}`} className="font-mono text-xs text-teal-700 hover:underline">
+                  <Link to={`/attacker/lab?image=${e.original_image_id}`} className="font-mono text-xs text-rose-700 hover:underline">
                     {shortHash(e.original_image_id, 8)}
                   </Link>
                 </td>

@@ -24,7 +24,8 @@ export interface ImageSummary {
 
 export interface ImageDetail extends ImageSummary {
   trusted_reference: TrustedReference | null;
-  version_count: number;
+  /** null for the defender role: attack versions are offensive information */
+  version_count: number | null;
 }
 
 export interface ImageRegistration {
@@ -248,6 +249,7 @@ export interface VerificationDetails {
   };
   similar_registered_images: { image_id: string; original_filename: string; perceptual_distance: number }[];
   notes: string[];
+  lab_records_used?: boolean;
   timing?: { hash_ms: number; total_ms: number };
 }
 
@@ -304,18 +306,20 @@ export interface ActivityItem {
   created_at: string;
 }
 
+/** Sections the caller's role may not see are null (role separation). */
 export interface Summary {
   generated_at: string;
+  scope: { attacks: boolean; defense: boolean };
   totals: {
     registered_images: number;
-    image_versions: number;
-    attack_experiments: number;
-    verification_attempts: number;
+    image_versions: number | null;
+    attack_experiments: number | null;
+    verification_attempts: number | null;
   };
-  verification_classifications: Record<Classification, number>;
-  signature_statuses: Record<string, number>;
-  experiment_statuses: Record<ExecutionStatus, number>;
-  attack_categories: CategoryStats[];
+  verification_classifications: Record<Classification, number> | null;
+  signature_statuses: Record<string, number> | null;
+  experiment_statuses: Record<ExecutionStatus, number> | null;
+  attack_categories: CategoryStats[] | null;
   recent_activity: ActivityItem[];
   notes: string[];
 }
@@ -336,4 +340,15 @@ export interface SystemInfo {
   decode_timeout_seconds: number;
   decode_memory_limit_mb: number;
   exiftool_available: boolean;
+}
+
+export interface WhoAmI {
+  auth_enabled: boolean;
+  authenticated: boolean;
+  role: "admin" | "attacker" | "defender" | "lab" | null;
+  attacker_workspace: boolean;
+  defender_workspace: boolean;
+  overview: boolean;
+  /** false in local-lab mode: workspaces are separated in the interface only */
+  roles_enforced: boolean;
 }

@@ -95,7 +95,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     services = build_services(settings)
     if not settings.auth_enabled:
-        logger.warning("IIS_API_TOKEN is not set: running in local-lab mode without authentication.")
+        logger.warning(
+            "No role tokens set (IIS_API_TOKEN, IIS_ATTACKER_TOKEN, IIS_DEFENDER_TOKEN): local-lab mode, "
+            "attacker and defender roles are NOT enforced by the server."
+        )
 
     app = FastAPI(
         title="Image Integrity API",
@@ -127,7 +130,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(StarletteHTTPException)
     async def _http_error(_: Request, exc: StarletteHTTPException) -> JSONResponse:
-        code = {401: "unauthorized", 404: "not_found", 405: "method_not_allowed", 413: "upload_too_large"}.get(exc.status_code, "http_error")
+        code = {401: "unauthorized", 403: "forbidden", 404: "not_found", 405: "method_not_allowed", 413: "upload_too_large"}.get(exc.status_code, "http_error")
         return _error(exc.status_code, code, str(exc.detail), headers=getattr(exc, "headers", None))
 
     @app.exception_handler(RequestValidationError)

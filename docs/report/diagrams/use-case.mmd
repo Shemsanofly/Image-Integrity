@@ -1,32 +1,48 @@
-%% Use-case diagram. UML notation approximated with a Mermaid flowchart:
-%% actors are grey boxes outside the system boundary, use cases are rounded shapes inside it.
+%% Use-case diagram. UML notation approximated with a Mermaid flowchart: actors are boxes outside the system
+%% boundary, use cases are rounded shapes inside it. Each role works in its own workspace; the server enforces
+%% the separation when role tokens are configured.
 flowchart LR
-  analyst["👤 Security analyst<br/>(authorised user)"]:::actor
-  verifier["👤 Recipient / verifier"]:::actor
-  attacker["⚠ Attacker<br/>(external threat, not a user)"]:::threat
+  attacker["⚔ Attacker<br/>(red team role)"]:::red
+  defender["🛡 Defender<br/>(blue team role)"]:::blue
+  instructor["👤 Instructor<br/>(admin role)"]:::admin
 
   subgraph SYS["Image Integrity system"]
     direction TB
-    uc1(["Register image as trusted reference"])
-    uc2(["Browse registered images and versions"])
-    uc7(["Check trusted reference signature"])
-    uc3(["Run controlled attack on a copy"])
-    uc4(["Review experiment history"])
-    uc8(["View dashboard statistics"])
-    uc10(["Configure API token, view settings"])
-    uc5(["Verify submitted image"])
-    uc6(["Compare with reference (evidence)"])
-    uc9(["Generate / export reports"])
-    uc11(["Write audit record"])
+    subgraph RED["Attacker workspace"]
+      direction TB
+      a1(["Browse targets (registered images)"])
+      a2(["Run controlled attack on a copy"])
+      a3(["Review own experiments"])
+      a4(["Download tampered file (hand-over)"])
+    end
+    subgraph BLUE["Defender workspace"]
+      direction TB
+      d1(["Register image as trusted reference"])
+      d2(["Verify received image"])
+      d3(["Compare with reference (evidence)"])
+      d4(["Check trusted reference signature"])
+      d5(["Verification reports / export"])
+    end
+    subgraph OVR["Instructor overview"]
+      o1(["View both sides' statistics, histories, exports"])
+    end
+    w(["Write audit record"])
   end
 
-  analyst --- uc1 & uc2 & uc7 & uc3 & uc4 & uc8 & uc10 & uc9
-  verifier --- uc5 & uc9
-  uc5 -. "«include»" .-> uc6
-  uc1 -. "«include»" .-> uc11
-  uc3 -. "«include»" .-> uc11
-  uc5 -. "«include»" .-> uc11
-  attacker -. "behaviour simulated by" .-> uc3
+  attacker --- a1 & a2 & a3 & a4
+  defender --- d1 & d2 & d4 & d5
+  instructor --- o1
+  instructor -. "may also use both workspaces" .- RED
+  instructor -. " " .- BLUE
+  d2 -. "«include»" .-> d3
+  a2 -. "«include»" .-> w
+  d1 -. "«include»" .-> w
+  d2 -. "«include»" .-> w
+  a4 -. "file passed outside the system" .-> d2
 
-  classDef actor fill:#e2e8f0,stroke:#475569,color:#0f172a
-  classDef threat fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+  classDef red fill:#ffe4e6,stroke:#be123c,color:#881337
+  classDef blue fill:#ccfbf1,stroke:#0f766e,color:#134e4a
+  classDef admin fill:#e0e7ff,stroke:#4338ca,color:#312e81
+  style RED fill:#fff1f2,stroke:#fda4af
+  style BLUE fill:#f0fdfa,stroke:#5eead4
+  style OVR fill:#eef2ff,stroke:#a5b4fc

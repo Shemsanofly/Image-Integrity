@@ -1,4 +1,5 @@
-import { FlaskConical, ShieldQuestion, Upload } from "lucide-react";
+import { ShieldQuestion, Upload } from "lucide-react";
+import { useSession } from "../session";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ClassificationBadge } from "../components/badges";
@@ -20,6 +21,11 @@ export default function VerifyPage() {
   const [loadingFile, setLoadingFile] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<Error | null>(null);
+  const { me } = useSession();
+  // Lab records can locate the reference of a file produced in the attack lab. The server never uses them for
+  // the defender role; admin and local-lab mode may choose. Default on, so the classic lab demonstration works.
+  const labRecordsAvailable = me?.role === "admin" || me?.role === "lab";
+  const [useLabRecords, setUseLabRecords] = useState(true);
 
   useEffect(() => {
     if (!experimentId) return;
@@ -46,8 +52,8 @@ export default function VerifyPage() {
     setSubmitting(true);
     setError(null);
     try {
-      const result = await api.verifyImage(file, reference || null);
-      navigate(`/verify/records/${result.id}`);
+      const result = await api.verifyImage(file, reference || null, labRecordsAvailable && useLabRecords);
+      navigate(`/defender/records/${result.id}`);
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
       setSubmitting(false);
@@ -97,6 +103,23 @@ export default function VerifyPage() {
                 lookup only finds exact fingerprints and outputs of recorded experiments.
               </p>
             </div>
+            {labRecordsAvailable ? (
+              <label className="flex items-start gap-2 text-sm text-slate-700">
+                <input type="checkbox" className="mt-1" checked={useLabRecords} onChange={(e) => setUseLabRecords(e.target.checked)} data-testid="use-lab-records" />
+                <span>
+                  Use the attack lab's records to locate the reference
+                  <span className="block text-xs text-slate-500">
+                    Instructor / lab-mode convenience. Untick to verify like a real recipient, who does not know how the file was
+                    produced. The defender role never has this option.
+                  </span>
+                </span>
+              </label>
+            ) : (
+              <p className="text-xs text-slate-500">
+                As defender you do not see the attack lab's records: if the file is not exactly a registered image, choose the
+                image it is supposed to be (or use the similarity hints on the result page).
+              </p>
+            )}
             {error && <ErrorAlert error={error} title="Verification not performed" />}
             <button type="submit" disabled={!file || submitting} className={buttonClass("primary")}>
               <ShieldQuestion className="h-4 w-4" />
@@ -112,19 +135,19 @@ export default function VerifyPage() {
               mean the file is safe or that its content is truthful. This tool is not a malware scanner.
             </p>
           </InfoNote>
-          <Card title="Recent verifications" actions={<Link to="/reports" className="text-xs text-teal-700 hover:underline">All records</Link>}>
+          <Card title="Recent verifications" actions={<Link to="/defender/reports" className="text-xs text-teal-700 hover:underline">All records</Link>}>
             {recent.loading && <Spinner />}
             {recent.error && <ErrorAlert error={recent.error} />}
             {recent.data && recent.data.items.length === 0 && (
               <EmptyState>
-                No verifications yet. Try the <Link to="/lab" className="text-teal-700 hover:underline"><FlaskConical className="inline h-3.5 w-3.5" /> lab</Link> first.
+                No verifications yet.
               </EmptyState>
             )}
             {recent.data && recent.data.items.length > 0 && (
               <ul className="divide-y divide-slate-100">
                 {recent.data.items.map((r) => (
                   <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-                    <Link to={`/verify/records/${r.id}`} className="max-w-[16rem] truncate text-teal-700 hover:underline">{r.submitted_filename}</Link>
+                    <Link to={`/defender/records/${r.id}`} className="max-w-[16rem] truncate text-teal-700 hover:underline">{r.submitted_filename}</Link>
                     <span className="flex items-center gap-3">
                       <ClassificationBadge value={r.classification} />
                       <span className="text-xs text-slate-500">{formatDateTime(r.verified_at)}</span>

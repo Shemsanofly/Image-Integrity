@@ -73,17 +73,22 @@ cd backend && .venv/bin/uvicorn app.main:create_app --factory --host 127.0.0.1 -
 cd frontend && npm ci && npm run dev
 ```
 
-### Using the application
+### Using the application: attacker and defender workspaces
 
-| Page | Purpose |
-|---|---|
-| Dashboard | Totals, verification results by classification, attack statistics, recent activity |
-| Register Image | Upload an image; see its SHA-256, detected format and signed reference |
-| Registered Images | Browse originals, check a reference's signature, see modified versions |
-| Offensive Lab | Pick an image, category and operation; set parameters; run on a copy; compare before/after fingerprints |
-| Verify Image | Upload any file (or "Verify this output" from the lab), optionally choose the expected reference; see the classification and evidence |
-| Reports | Verification and experiment history with filters, printable per-record reports, CSV export |
-| Settings | API token for this browser, server configuration, public key, technical limitations |
+The start page lets you choose a workspace. The attacker and the defender work in **separate workspaces**,
+and with role tokens configured the server enforces the separation (see
+[docs/ROLE_SEPARATION.md](docs/ROLE_SEPARATION.md)).
+
+| Workspace | Pages | Purpose |
+|---|---|---|
+| **Attacker** (red team) `/attacker` | Dashboard, Targets, Attack lab, My experiments | Pick a registered target, run controlled tampering on a copy, download the tampered file to hand over |
+| **Defender** (blue team) `/defender` | Dashboard, Register image, Trusted references, Verify image, Verification reports | Register references, verify received files (optionally naming the expected image), check reference signatures, print or export reports |
+| **Instructor overview** (admin) `/overview` | Overview dashboard, All reports | Both sides' statistics, histories and CSV exports |
+| Shared | Settings | Role token for this browser, server configuration, public key, technical limitations |
+
+Without tokens the server runs in **local-lab mode**: everything is reachable and the interface shows a banner
+saying the roles are not enforced. To enforce them, set `IIS_ATTACKER_TOKEN`, `IIS_DEFENDER_TOKEN` and
+`IIS_API_TOKEN` (see `.env.example`).
 
 ### Tests
 
@@ -130,14 +135,14 @@ Important ones:
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `IIS_API_TOKEN` | unset | If set, mutating endpoints require `Authorization: Bearer <token>`. **Set it whenever the API is reachable by anyone but you.** |
+| `IIS_ATTACKER_TOKEN`, `IIS_DEFENDER_TOKEN`, `IIS_API_TOKEN` | unset | Role tokens (attacker, defender, admin). If any is set, every role-specific endpoint requires `Authorization: Bearer <token>` and the token decides the role. **Set them whenever the API is reachable by anyone but you.** |
 | `IIS_SIGNING_KEY_PASSPHRASE` | unset | Encrypts the private signing key at rest |
 | `IIS_AUTO_GENERATE_SIGNING_KEY` | `true` | Set `false` in production so a missing key is an error |
 | `IIS_MAX_UPLOAD_BYTES` | 20 MiB | Upload size limit |
 | `IIS_MAX_IMAGE_PIXELS` | 50,000,000 | Decompression-bomb limit; also caps attack output dimensions |
 | `IIS_MAX_ATTACK_OUTPUT_BYTES` | 100 MiB | Largest file an attack may produce |
 
-If `IIS_API_TOKEN` is set, enter the same token on the frontend's Settings page; it is stored only in that
+If role tokens are set, enter the appropriate token on the frontend's Settings page; it is stored only in that
 browser.
 
 ## API
@@ -145,6 +150,7 @@ browser.
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/api/health` | Status, signing key ID, auth mode, ExifTool availability |
+| `GET` | `/api/auth/whoami` | Role of the supplied token and the workspaces it may use |
 | `GET` | `/api/keys/public` | Ed25519 public key (PEM) for independent signature verification |
 | `POST` | `/api/images/register` | Register an image (multipart field `file`); returns image + signed reference |
 | `GET` | `/api/images` | List registered images (`limit`, `offset`) |
@@ -156,13 +162,13 @@ browser.
 | `GET` | `/api/attacks/experiments` | List experiments (`image_id`, `attack_type`, `execution_status`, `limit`, `offset`) |
 | `GET` | `/api/attacks/experiments/{id}` | One experiment record |
 | `GET` | `/api/attacks/experiments/{id}/output` | The produced file (undecodable outputs served as a download, never rendered) |
-| `POST` | `/api/integrity/verify` | Verify an image (multipart `file`, optional `reference_image_id`) → AUTHENTIC / MODIFIED / UNKNOWN / REFERENCE_UNTRUSTED / INVALID_FILE with evidence |
+| `POST` | `/api/integrity/verify` | Verify an image (multipart `file`, optional `reference_image_id`, `use_lab_records`) → AUTHENTIC / MODIFIED / UNKNOWN / REFERENCE_UNTRUSTED / INVALID_FILE with evidence |
 | `GET` | `/api/integrity/records` | List verification records (`classification`, `reference_image_id`, `limit`, `offset`) |
 | `GET` | `/api/integrity/records/{id}` | One verification record with full evidence |
 | `GET` | `/api/integrity/records/{id}/submission` | The submitted file as received (invalid files only as a download) |
 | `GET` | `/api/integrity/records/{id}/difference` | Difference image (PNG), when available |
 | `POST` | `/api/integrity/verify-reference/{image_id}` | Check a trusted reference's signature and consistency |
-| `GET` | `/api/reports/summary` | Dashboard statistics and recent activity |
+| `GET` | `/api/reports/summary` | Dashboard statistics and recent activity (each role sees its own side; `scope` narrows) |
 | `GET` | `/api/reports/experiments/{id}` | Experiment report (`format=json\|html`, `download=true`) incl. verifications of its output |
 | `GET` | `/api/reports/verification/{id}` | Verification report with evidence (`format=json\|html`, `download=true`) |
 | `GET` | `/api/reports/export/{experiments,verifications}.csv` | Full history export |

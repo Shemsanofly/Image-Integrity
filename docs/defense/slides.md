@@ -10,6 +10,8 @@ style: |
   table { font-size: 22px; }
   .small { font-size: 18px; color: #475569; }
   .center { text-align: center; }
+  section.tight { font-size: 24px; }
+  section.tight table { font-size: 20px; }
 ---
 
 <!-- _paginate: false -->
@@ -40,7 +42,8 @@ Registering trusted image references, simulating tampering, and detecting it wit
 | Signed SHA-256 references for 6 formats | Malware or steganography detection |
 | 20 controlled attacks on copies | Forensics on unregistered images |
 | 5-class verification with evidence | Proving who took a photo, or that it is truthful |
-| Reports, audit log, web UI | Internet deployment with user accounts |
+| Separate attacker / defender workspaces, server-enforced roles | Internet deployment with individual accounts |
+| Reports, audit log, web UI | |
 | Reproducible evaluation | |
 
 **AUTHENTIC = byte-for-byte identical to a registered file whose signed reference is valid. Nothing more.**
@@ -50,6 +53,21 @@ Registering trusted image references, simulating tampering, and detecting it wit
 # Architecture
 
 ![w:1100](../report/diagrams/architecture.png)
+
+---
+
+<!-- _class: tight -->
+
+# Separate attacker and defender
+
+| | Attacker (red team) | Defender (blue team) |
+|---|---|---|
+| Can | pick targets, attack copies, download the tampered file | register, verify, check signatures, reports |
+| Cannot | register, verify, see verifications | run attacks, see attack versions or lab records |
+
+- **Realistic hand-over:** attacker downloads, defender uploads → UNKNOWN until the expected image is named
+- **Server-enforced** by role tokens: 401 without a token, 403 for the wrong role (whole matrix tested)
+- No tokens (local lab): separated in the UI only, and the UI says so
 
 ---
 
@@ -95,9 +113,9 @@ Supplementary evidence (metadata diff, pixel statistics, difference image, perce
 
 # Live demonstration
 
-1. Register `original.jpg` → signed reference
-2. Lab: rectangle attack on a copy → new version, experiment recorded
-3. Verify the output → **MODIFIED** with a difference image
+1. **Defender** registers `original.jpg` → signed reference
+2. **Attacker**: rectangle attack on a copy → download the tampered file
+3. **Defender** verifies it → UNKNOWN → names the expected image → **MODIFIED** with a difference image
 4. Metadata-only attack → **MODIFIED**, 0 % pixels differ
 5. Unchanged copy → **AUTHENTIC**; unregistered image → **UNKNOWN**
 6. Alter the reference in the database → **REFERENCE_UNTRUSTED**
@@ -153,8 +171,9 @@ Supplementary evidence (metadata diff, pixel statistics, difference image, perce
 | "Unregistered ⇒ UNKNOWN" | 5 failing tests |
 | Original re-hash before attacks | tamper test fails |
 | Hash compared on 1 hex char (evaluation) | detection drops to 92.45 % |
+| Server role check / UI workspace guard | 3 role tests fail / roles browser test fails |
 
-217 backend tests · 18 frontend tests · browser acceptance test · Docker run (non-root, read-only, no network)
+233 backend tests · 22 frontend tests · 2 browser tests (incl. enforced roles) · Docker run (non-root, read-only, no network)
 
 ---
 
@@ -164,14 +183,14 @@ Supplementary evidence (metadata diff, pixel statistics, difference image, perce
 - Cannot link an unknown modified file to its original
 - Trust depends on the **private key** (a file with 0600 permissions; no HSM or rotation)
 - Says nothing about the **truth of the content** or the **safety** of the file
-- Single shared API token, POSIX-only decoder limits, synthetic evaluation images
+- One token per role (no individual accounts), POSIX-only decoder limits, synthetic evaluation images
 
 ---
 
 # Future work (not implemented)
 
 - HSM/KMS key storage, key rotation with a keyring
-- User accounts and roles, TLS deployment
+- Individual user accounts within the roles, TLS deployment
 - C2PA provenance manifests
 - Probabilistic forensic indicators for UNKNOWN files
 - Stronger, rotation/crop-tolerant similarity hints

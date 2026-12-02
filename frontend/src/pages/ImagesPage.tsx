@@ -4,6 +4,7 @@ import { Card, ErrorAlert, PageHeader, Spinner } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
 import { formatBytes, formatDateTime, shortHash } from "../lib/format";
 import { api } from "../services/api";
+import { AuthImage } from "../components/AuthImage";
 
 export default function ImagesPage() {
   const { data, error, loading } = useAsync(() => api.listImages(200, 0), []);
@@ -11,7 +12,7 @@ export default function ImagesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Registered images"
+        title="Trusted references"
         description="Every image here has a trusted reference: its SHA-256 fingerprint inside a record signed by the server's Ed25519 key."
       />
       <Card title={data ? `${data.total} registered image${data.total === 1 ? "" : "s"}` : "Registered images"}>
@@ -20,7 +21,7 @@ export default function ImagesPage() {
         {data && data.items.length === 0 && (
           <p className="flex items-center gap-2 text-sm text-slate-500">
             <ImageOff className="h-4 w-4" /> No images registered yet.{" "}
-            <Link to="/register" className="text-teal-700 hover:underline">
+            <Link to="/defender/register" className="text-teal-700 hover:underline">
               Register one
             </Link>
           </p>
@@ -43,7 +44,7 @@ export default function ImagesPage() {
                 {data.items.map((img) => (
                   <tr key={img.id} className="hover:bg-slate-50">
                     <td className="py-2 pr-4">
-                      <img
+                      <AuthImage
                         src={api.imageContentUrl(img.id)}
                         alt=""
                         loading="lazy"
@@ -51,7 +52,7 @@ export default function ImagesPage() {
                       />
                     </td>
                     <td className="max-w-xs truncate py-2 pr-4">
-                      <Link to={`/images/${img.id}`} className="font-medium text-teal-700 hover:underline">
+                      <Link to={`/defender/images/${img.id}`} className="font-medium text-teal-700 hover:underline">
                         {img.original_filename}
                       </Link>
                     </td>

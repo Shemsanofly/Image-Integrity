@@ -4,6 +4,8 @@ import { buttonClass, Card, CopyButton, DetailList, ErrorAlert, inputClass, Page
 import { useAsync } from "../hooks/useAsync";
 import { formatBytes } from "../lib/format";
 import { api, readToken, saveToken } from "../services/api";
+import { useSession } from "../session";
+import { roleLabel } from "../workspaces";
 
 const LIMITATIONS = [
   "SHA-256 detects byte-level differences, not the intent behind them.",
@@ -22,22 +24,28 @@ export default function SettingsPage() {
   const key = useAsync(() => api.publicKey(), []);
   const [token, setToken] = useState(readToken() ?? "");
   const [saved, setSaved] = useState<string | null>(null);
+  const session = useSession();
 
   const save = (event: FormEvent) => {
     event.preventDefault();
     saveToken(token.trim() || null);
     setSaved(token.trim() ? "Token saved in this browser." : "Token cleared.");
+    session.refresh();
   };
 
   return (
     <div className="space-y-6">
       <PageHeader title="Settings" description="Connection settings for this browser and read-only information about the server configuration." />
       <div className="grid gap-6 xl:grid-cols-2">
-        <Card title="API access token">
+        <Card title="Role token">
           <form onSubmit={save} className="space-y-3">
             <p className="text-sm text-slate-600">
-              Required only if the server sets <code className="font-mono text-xs">IIS_API_TOKEN</code>. It is sent as a bearer token on
-              registration, attack and verification requests and is stored only in this browser.
+              The token decides your role: <strong>attacker</strong> (<code className="font-mono text-xs">IIS_ATTACKER_TOKEN</code>),{" "}
+              <strong>defender</strong> (<code className="font-mono text-xs">IIS_DEFENDER_TOKEN</code>) or <strong>instructor</strong>{" "}
+              (<code className="font-mono text-xs">IIS_API_TOKEN</code>). It is sent with every request and stored only in this browser.
+            </p>
+            <p className="text-sm" data-testid="settings-role">
+              Current role: <strong>{roleLabel(session.me)}</strong>
             </p>
             {info.data && (
               <p className="text-sm">
@@ -48,7 +56,7 @@ export default function SettingsPage() {
             <input id="api-token" type="password" autoComplete="off" className={inputClass} value={token} onChange={(e) => { setToken(e.target.value); setSaved(null); }} placeholder="Bearer token" />
             <div className="flex gap-2">
               <button type="submit" className={buttonClass("primary")}><Save className="h-4 w-4" /> Save</button>
-              <button type="button" className={buttonClass("secondary")} onClick={() => { setToken(""); saveToken(null); setSaved("Token cleared."); }}>
+              <button type="button" className={buttonClass("secondary")} onClick={() => { setToken(""); saveToken(null); setSaved("Token cleared."); session.refresh(); }}>
                 <Trash2 className="h-4 w-4" /> Clear
               </button>
             </div>

@@ -9,7 +9,7 @@
 | Unit | pytest, Vitest | Hashing, storage rules, validation, signing, attack operations, containers, classification, reference verification, comparison, metrics; frontend helpers and the schema-to-form logic |
 | API | pytest with FastAPI `TestClient` | Every endpoint through HTTP: status codes, records, files, audit events, security headers, tokens, leak checks |
 | Workflow | pytest (`test_integration_workflow.py`) | The 11-step integration workflow from the brief, through the HTTP API |
-| User interface | Playwright (Chromium) | The 14 acceptance criteria of the brief, driven through the browser against isolated servers |
+| User interface | Playwright (Chromium) | The 14 acceptance criteria, driven through the separate attacker and defender workspaces; a second test runs against a server with role tokens and checks the enforced separation |
 | Container | Docker | The backend suite as an unprivileged user, with a read-only filesystem and no network |
 | Controlled evaluation | `python -m evaluation` | Labelled dataset, three verification modes, reference tampering, timing (§6.3) |
 
@@ -28,15 +28,16 @@
 | | `test_reports_api.py` | 9 |
 | | `test_http_security.py` | 8 |
 | | `test_evaluation.py` | 8 |
+| | `test_roles.py` | 16 |
 | | `test_hashing.py` | 4 |
 | | `test_integration_workflow.py` | 1 |
-| | **Backend total** | **217** (171 test functions, some parametrised) |
-| Frontend | `schemaForm.test.ts` 8, `api.test.ts` 5, `format.test.ts` 4, `hash.test.ts` 1 | **18** |
-| UI acceptance | `e2e/acceptance.spec.ts` | **1** (covers criteria 1–14) |
+| | **Backend total** | **233** (181 test functions, some parametrised) |
+| Frontend | `schemaForm.test.ts` 8, `api.test.ts` 5, `format.test.ts` 4, `workspaces.test.ts` 4, `hash.test.ts` 1 | **22** |
+| UI (Playwright) | `e2e/acceptance.spec.ts` (criteria 1–14, local-lab mode), `e2e/roles.spec.ts` (enforced roles) | **2** |
 
-Final state: all 217 backend tests pass (also inside the Docker image), all 18 frontend tests pass, the
-TypeScript type-check is clean, the production build succeeds without warnings, and the UI acceptance test
-passes.
+Final state: all 233 backend tests pass, all 22 frontend tests pass, the TypeScript type-check is clean, the
+production build succeeds without warnings, and both browser tests pass. The Docker run (§6.1.1) was done
+before the role separation, with 217 tests.
 
 ### 6.1.3 Checking that the tests can fail
 
@@ -51,6 +52,8 @@ therefore disabled once, on purpose, and the relevant tests were run:
 | DB ↔ signed-record consistency check | 3 tests failed |
 | "Unregistered is UNKNOWN" rule (changed to MODIFIED) | 5 tests failed |
 | Signature check, during the UI acceptance test | failed at criterion 14 |
+| Server role check (every role admitted) | 3 role tests failed |
+| UI workspace guard (every workspace unlocked) | enforced-roles browser test failed |
 | Hash comparison reduced to one hex character, and references always trusted (evaluation harness) | evaluation reported 92.45 % detection and 0/4 tampered references detected |
 
 Each defect was reverted afterwards, and the suites passed again.
@@ -58,7 +61,10 @@ Each defect was reverted afterwards, and the suites passed again.
 ## 6.2 Acceptance demonstration
 
 The brief's 14 acceptance criteria are covered at two levels: through the API (`test_integration_workflow.py`)
-and through the browser (`e2e/acceptance.spec.ts`).
+and through the browser (`e2e/acceptance.spec.ts`). In the browser test, the defender registers the image in
+the defender workspace and the attacker attacks it in the attacker workspace. The attacker downloads the
+tampered file and the defender uploads it. The test verifies it twice: once using lab records (MODIFIED), and
+once as a real recipient (UNKNOWN, then MODIFIED after the expected image is chosen from the similarity hint).
 
 | # | Criterion | Shown by |
 |---|---|---|
