@@ -1,0 +1,78 @@
+%% Generated from the SQLAlchemy models (schema version 3) by scripts/generate_er_diagram.py
+erDiagram
+  audit_logs {
+    int id PK
+    string event_type
+    string entity_id "nullable"
+    text description
+    json details "nullable"
+    datetime created_at
+  }
+  images {
+    string id PK
+    string original_filename
+    string stored_filename UK
+    string file_path UK
+    string sha256 UK
+    int file_size
+    string mime_type
+    string image_format
+    int width
+    int height
+    datetime registered_at
+    string perceptual_hash "nullable"
+  }
+  attack_experiments {
+    string id PK
+    string original_image_id FK
+    string replacement_image_id FK "nullable"
+    string attack_type
+    string operation
+    json parameters
+    string original_sha256
+    string modified_sha256 "nullable"
+    string execution_status
+    text error_message "nullable"
+    json result_details
+    datetime created_at
+  }
+  trusted_references {
+    string id PK
+    string image_id FK, UK
+    string sha256
+    text canonical_record
+    string digital_signature
+    string signing_key_id
+    datetime created_at
+  }
+  verification_records {
+    string id PK
+    string submitted_filename
+    string submitted_sha256 "nullable"
+    int submitted_file_size "nullable"
+    string submitted_file_path "nullable"
+    string reference_image_id FK "nullable"
+    string classification
+    string signature_status
+    json verification_details
+    float processing_time_ms "nullable"
+    datetime verified_at
+  }
+  image_versions {
+    string id PK
+    string original_image_id FK
+    string experiment_id FK, UK "nullable"
+    string filename UK
+    string file_path UK
+    string sha256
+    int file_size
+    string image_format "nullable"
+    bool is_decodable
+    datetime created_at
+  }
+  images ||--o{ attack_experiments : "original_image_id"
+  images |o--o{ attack_experiments : "replacement_image_id"
+  images ||--o| trusted_references : "image_id"
+  images |o--o{ verification_records : "reference_image_id"
+  images ||--o{ image_versions : "original_image_id"
+  attack_experiments |o--o| image_versions : "experiment_id"

@@ -1,0 +1,32 @@
+%% Use-case diagram. UML notation approximated with a Mermaid flowchart:
+%% actors are grey boxes outside the system boundary, use cases are rounded shapes inside it.
+flowchart LR
+  analyst["👤 Security analyst<br/>(authorised user)"]:::actor
+  verifier["👤 Recipient / verifier"]:::actor
+  attacker["⚠ Attacker<br/>(external threat, not a user)"]:::threat
+
+  subgraph SYS["Image Integrity system"]
+    direction TB
+    uc1(["Register image as trusted reference"])
+    uc2(["Browse registered images and versions"])
+    uc7(["Check trusted reference signature"])
+    uc3(["Run controlled attack on a copy"])
+    uc4(["Review experiment history"])
+    uc8(["View dashboard statistics"])
+    uc10(["Configure API token, view settings"])
+    uc5(["Verify submitted image"])
+    uc6(["Compare with reference (evidence)"])
+    uc9(["Generate / export reports"])
+    uc11(["Write audit record"])
+  end
+
+  analyst --- uc1 & uc2 & uc7 & uc3 & uc4 & uc8 & uc10 & uc9
+  verifier --- uc5 & uc9
+  uc5 -. "«include»" .-> uc6
+  uc1 -. "«include»" .-> uc11
+  uc3 -. "«include»" .-> uc11
+  uc5 -. "«include»" .-> uc11
+  attacker -. "behaviour simulated by" .-> uc3
+
+  classDef actor fill:#e2e8f0,stroke:#475569,color:#0f172a
+  classDef threat fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d

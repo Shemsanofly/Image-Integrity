@@ -30,3 +30,6 @@ frontend/dist/
 # Playwright output
 frontend/test-results/
 frontend/playwright-report/
+
+# Demonstration data (scripts/run_demo.sh)
+demo-data/

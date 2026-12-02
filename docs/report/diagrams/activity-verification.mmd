@@ -1,0 +1,28 @@
+%% Activity diagram: verifying a submitted image (POST /api/integrity/verify)
+flowchart TD
+  start((Start)) --> upload[Receive upload<br/>optional reference_image_id]
+  upload --> refsel{Reference ID<br/>given?}
+  refsel -- "yes, not found" --> e404[[HTTP 404<br/>nothing recorded]] --> stop1((End))
+  refsel -- "no / found" --> stage[Stream to tmp storage<br/>enforce size limit]
+  stage --> big{Too large?}
+  big -- yes --> e413[[HTTP 413<br/>nothing recorded]] --> stop2((End))
+  big -- no --> hash[Compute SHA-256<br/>timed]
+  hash --> validate[Magic bytes + full decode<br/>in isolated worker]
+  validate --> keep[Store read-only copy<br/>in submissions/]
+  keep --> resolve{Resolve reference}
+  resolve -- "explicit ID" --> found
+  resolve -- "SHA-256 equals a<br/>registered image" --> found
+  resolve -- "SHA-256 equals a<br/>recorded lab version" --> found
+  resolve -- "none" --> noref[No reference]
+  found[Reference image] --> verifyref[Verify Ed25519 signature,<br/>trusted key, canonical form,<br/>DB ↔ record consistency]
+  verifyref --> classify
+  noref --> classify
+  classify{Classification<br/>first match wins}
+  classify -- "file failed validation" --> c1[INVALID_FILE]
+  classify -- "no reference" --> c2[UNKNOWN]
+  classify -- "reference not trusted" --> c3[REFERENCE_UNTRUSTED]
+  classify -- "SHA-256 = signed SHA-256" --> c4[AUTHENTIC]
+  classify -- "SHA-256 ≠ signed SHA-256" --> c5[MODIFIED]
+  c1 & c2 & c3 & c4 & c5 --> evidence[Collect supplementary evidence<br/>metadata diff · pixel stats ·<br/>perceptual distance · similar images<br/><i>never changes the class</i>]
+  evidence --> save[Save verification record<br/>+ audit event in one transaction]
+  save --> stop3((End))

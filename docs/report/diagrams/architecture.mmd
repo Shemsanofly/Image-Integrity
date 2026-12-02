@@ -1,0 +1,56 @@
+%% System architecture (implemented components)
+flowchart LR
+  user([Authorised user<br/>web browser])
+
+  subgraph FE["Frontend — React + TypeScript (Vite)"]
+    pages["Pages: Dashboard · Register · Images<br/>Offensive Lab · Verify · Reports · Settings"]
+    client["Typed API client<br/>(optional bearer token)"]
+    pages --> client
+  end
+
+  subgraph BE["Backend — FastAPI (Python 3.12)"]
+    mw["Middleware: body-size limit · CORS<br/>security headers · error envelope"]
+    api["REST routers<br/>/api/images · /api/attacks<br/>/api/integrity · /api/reports · /api/system"]
+    subgraph SVC["Services (use cases)"]
+      reg["Registration"]
+      atk["Attack orchestration"]
+      ver["Verification"]
+      rep["Reports & exports"]
+      aud["Audit log"]
+    end
+    subgraph OFF["Offensive engine"]
+      ops["20 operations in 6 categories<br/>(pure functions on in-memory copies)"]
+      cont["Lossless JPEG/PNG<br/>container editing"]
+    end
+    subgraph DEF["Defensive engine"]
+      sign["Ed25519 signing<br/>canonical records"]
+      refv["Reference verification"]
+      cls["Classification rule"]
+      cmp["Supplementary comparison"]
+    end
+    subgraph CORE["Core"]
+      hash["SHA-256 hashing"]
+      val["Upload validation<br/>(magic bytes)"]
+      store["Storage service<br/>(random names, no overwrite)"]
+    end
+    mw --> api --> SVC
+    reg --> sign
+    atk --> ops --> cont
+    ver --> refv --> cls
+    ver --> cmp
+    SVC --> CORE
+  end
+
+  worker["Isolated decode worker<br/>separate process · rlimits · timeout"]
+  db[("SQLite<br/>metadata, records, audit")]
+  files[("File storage<br/>originals · versions · submissions")]
+  key[["Ed25519 private key<br/>0600, outside DB"]]
+  exif["ExifTool<br/>(optional)"]
+
+  user --> pages
+  client -- "HTTP/JSON, multipart" --> mw
+  val --> worker
+  SVC --> db
+  store --> files
+  sign --> key
+  ops -.-> exif

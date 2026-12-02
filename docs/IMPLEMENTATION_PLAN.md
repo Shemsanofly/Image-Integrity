@@ -138,6 +138,15 @@ All three locations are configurable via environment variables (`.env.example`).
 | D39 | Generated dataset by default; user images supported | Reproducible and permission-free; real photos can be evaluated without code changes |
 | D40 | Docker test image runs as non-root, read-only, without network; proxy CA only as a build secret | Isolation as specified; nothing environment-specific is baked into the image |
 
+### 4.5 Decisions added in Milestone 6
+
+| # | Decision | Rationale |
+|---|---|---|
+| D41 | Report chapters in Markdown with Mermaid diagrams, built into Word with pandoc | Readable in the repository, diffable, and still deliverable as a single document |
+| D42 | The ER diagram is generated from the SQLAlchemy models | The diagram cannot drift from the implemented schema |
+| D43 | Every measured number in the report is copied from the generated evaluation report and checked by script; figures are screenshots of the running system | No fabricated or hand-adjusted results |
+| D44 | The demonstration runs on a separate, freshly created data directory | Repeatable demo; never touches real data |
+
 ## 5. Reference resolution and classification (designed now, implemented in M3)
 
 Order used when a file is submitted for verification:
@@ -174,3 +183,4 @@ Order used when a file is submitted for verification:
 * Milestone 3 — `docs/milestones/milestone-3.md` (pipeline and evidence: `docs/DEFENSIVE_ENGINE.md`)
 * Milestone 4 — `docs/milestones/milestone-4.md` (integration, UI, reports, acceptance test)
 * Milestone 5 — `docs/milestones/milestone-5.md` (evaluation: `docs/EVALUATION.md`)
+* Milestone 6 — `docs/milestones/milestone-6.md` (report: `docs/report/`, demo: `docs/DEMO.md`, defence: `docs/defense/`)

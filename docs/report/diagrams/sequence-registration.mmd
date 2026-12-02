@@ -1,0 +1,33 @@
+%% Sequence diagram: registering an image (POST /api/images/register)
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant FE as Frontend
+  participant API as FastAPI router
+  participant REG as RegistrationService
+  participant ST as StorageService
+  participant W as Isolated decode worker
+  participant SG as ReferenceSigner (Ed25519)
+  participant DB as SQLite
+  U->>FE: choose image file
+  FE->>FE: SHA-256 in browser (Web Crypto)
+  FE->>API: multipart upload
+  API->>REG: register(stream, filename)
+  REG->>ST: stage_upload (size limit, SHA-256 while streaming)
+  ST-->>REG: tmp path, size, sha256, head bytes
+  REG->>W: decode in separate process (rlimits, timeout)
+  W-->>REG: format, dimensions, perceptual hash, metadata
+  REG->>DB: SHA-256 already registered?
+  alt duplicate
+    REG-->>API: DuplicateImageError
+    API-->>FE: 409 with existing image ID
+  else new image
+    REG->>ST: store_copy → originals/ (random name, read-only)
+    REG->>REG: re-hash stored copy
+    REG->>SG: sign canonical JSON record
+    SG-->>REG: signature, key ID
+    REG->>DB: insert image + trusted reference + audit (one transaction)
+    REG-->>API: image, reference
+    API-->>FE: 201 Created
+    FE-->>U: fingerprint, signature, local = server hash
+  end

@@ -17,9 +17,16 @@ is submitted again.
 | 3. Defensive engine (verification, classification, evidence) | **Done** ([report](docs/milestones/milestone-3.md), [details](docs/DEFENSIVE_ENGINE.md)) |
 | 4. Integration (lab UI, verification UI, comparison, reports, dashboard) | **Done** ([report](docs/milestones/milestone-4.md)) |
 | 5. Evaluation (labelled dataset, metrics) | **Done** ([report](docs/milestones/milestone-5.md), [method & results](docs/EVALUATION.md)) |
-| 6. Academic documentation | Not started (plan in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)) |
+| 6. Academic documentation | **Done** ([report](docs/report/README.md), [demo](docs/DEMO.md), [defence](docs/defense/README.md), [milestone report](docs/milestones/milestone-6.md)) |
 
-Only functionality listed as done exists. See the implementation plan for the design of later milestones.
+All milestones are complete. The academic report is in [docs/report/](docs/report/README.md); a Word build is
+at `docs/report/build/Image-Integrity-Report.docx`. To run a live demonstration on fresh, separate data:
+
+```bash
+./scripts/run_demo.sh
+```
+
+Then follow [docs/DEMO.md](docs/DEMO.md).
 
 ## Requirements
 
@@ -186,6 +193,8 @@ frontend/
 backend/evaluation/  evaluation harness (dataset, attack battery, metrics, report)
 docker/          test-runner image
 docs/            implementation plan, engine docs, evaluation, milestone reports
+  report/        academic report (chapters, diagrams, figures, Word build)
+  defense/       slides and anticipated questions
 scripts/         setup, run and test helpers
 ```
 

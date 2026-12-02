@@ -1,0 +1,22 @@
+%% Activity diagram: running a controlled attack (POST /api/attacks/{category})
+flowchart TD
+  start((Start)) --> req[Receive image_id, operation, parameters]
+  req --> valid{Operation known and<br/>parameters valid?}
+  valid -- no --> e422[[HTTP 422<br/>nothing recorded]] --> stop1((End))
+  valid -- yes --> exists{Image exists?}
+  exists -- no --> e404[[HTTP 404]] --> stop2((End))
+  exists -- yes --> load[Read original into memory<br/>re-hash it]
+  load --> intact{Matches registered<br/>SHA-256?}
+  intact -- no --> fail1[Record FAILED<br/>+ ORIGINAL_INTEGRITY_FAILURE audit] --> stop3((End))
+  intact -- yes --> run[Run operation on the in-memory copy]
+  run --> pre{Applicable to this image<br/>and output within size limit?}
+  pre -- no --> fail2[Record FAILED with reason] --> stop4((End))
+  pre -- yes --> write[Write output to versions/<br/>new random name, exclusive create]
+  write --> decode{Output decodes in<br/>isolated worker?}
+  decode -- yes --> ok[SUCCESS]
+  decode -- no --> bad[CORRUPTED_OUTPUT]
+  ok & bad --> commit[Save experiment + image version<br/>+ audit event in one transaction]
+  commit --> stop5((End))
+  note1[/Original file is never opened for writing/]:::note
+  run -.- note1
+  classDef note fill:#fff8dc,stroke:#c9b458,color:#333

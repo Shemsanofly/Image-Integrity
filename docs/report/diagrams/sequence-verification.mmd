@@ -1,0 +1,33 @@
+%% Sequence diagram: offensive lab output submitted to the defensive module
+sequenceDiagram
+  autonumber
+  actor U as Analyst
+  participant FE as Frontend
+  participant ATK as /api/attacks
+  participant ENG as Offensive engine
+  participant VER as /api/integrity (VerificationService)
+  participant W as Isolated decode worker
+  participant RV as Reference verification
+  participant DB as SQLite
+  U->>FE: configure attack (e.g. draw_rectangle)
+  FE->>ATK: POST /api/attacks/pixel
+  ATK->>DB: load image row
+  ATK->>ATK: read original into memory, re-hash
+  ATK->>ENG: operation(copy, parameters)
+  ENG-->>ATK: new bytes
+  ATK->>W: does the output decode?
+  ATK->>DB: experiment + version + audit
+  ATK-->>FE: experiment (original vs modified SHA-256)
+  U->>FE: "Verify this output"
+  FE->>ATK: GET output file
+  FE->>VER: POST /api/integrity/verify (file)
+  VER->>VER: stage, SHA-256
+  VER->>W: validate submission
+  VER->>DB: resolve reference (registered hash / lab version)
+  VER->>RV: verify signature + consistency
+  RV-->>VER: VALID / INVALID (+ reasons)
+  VER->>VER: classify (AUTHENTIC · MODIFIED · UNKNOWN · REFERENCE_UNTRUSTED · INVALID_FILE)
+  VER->>VER: supplementary evidence
+  VER->>DB: verification record + audit
+  VER-->>FE: classification + evidence
+  FE-->>U: result page (hashes, previews, difference image)
