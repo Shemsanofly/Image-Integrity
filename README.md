@@ -16,7 +16,7 @@ is submitted again.
 | 2. Offensive engine (pixel, geometric, replacement, metadata, compression, binary attacks) | **Done** ([report](docs/milestones/milestone-2.md), [catalogue](docs/OFFENSIVE_ENGINE.md)) |
 | 3. Defensive engine (verification, classification, evidence) | **Done** ([report](docs/milestones/milestone-3.md), [details](docs/DEFENSIVE_ENGINE.md)) |
 | 4. Integration (lab UI, verification UI, comparison, reports, dashboard) | **Done** ([report](docs/milestones/milestone-4.md)) |
-| 5. Evaluation (labelled dataset, metrics) | Not started |
+| 5. Evaluation (labelled dataset, metrics) | **Done** ([report](docs/milestones/milestone-5.md), [method & results](docs/EVALUATION.md)) |
 | 6. Academic documentation | Not started (plan in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)) |
 
 Only functionality listed as done exists. See the implementation plan for the design of later milestones.
@@ -93,6 +93,23 @@ first time on a new machine, install the browser with `cd frontend && npx playwr
 ./scripts/run_e2e.sh
 ```
 
+Run the backend test suite in an isolated Docker container (unprivileged user, read-only filesystem,
+no network):
+
+```bash
+./scripts/docker_test.sh
+```
+
+### Evaluation
+
+Reproduce the controlled evaluation (labelled dataset, detection/false-positive/false-negative rates,
+attack success rate, timings). It takes several minutes; results go to `docs/evaluation/results/`.
+See [docs/EVALUATION.md](docs/EVALUATION.md).
+
+```bash
+cd backend && .venv/bin/python -m evaluation --out ../docs/evaluation/results
+```
+
 Or run the backend tests on their own:
 
 ```bash
@@ -166,7 +183,9 @@ backend/
 frontend/
   src/ components/ pages/ services/ hooks/ types/ lib/
   e2e/           Playwright acceptance test and its fixture images
-docs/            implementation plan, key management, milestone reports
+backend/evaluation/  evaluation harness (dataset, attack battery, metrics, report)
+docker/          test-runner image
+docs/            implementation plan, engine docs, evaluation, milestone reports
 scripts/         setup, run and test helpers
 ```
 

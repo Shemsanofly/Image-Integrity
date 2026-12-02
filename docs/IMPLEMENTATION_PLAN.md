@@ -127,6 +127,17 @@ All three locations are configurable via environment variables (`.env.example`).
 | D33 | Settings are read-only server info plus a per-browser API token; server configuration stays in environment variables | Changing security limits at runtime from a browser would be an unnecessary attack surface |
 | D34 | UI acceptance test (Playwright) runs isolated servers on spare ports with a throwaway data directory | The §17 demonstration is repeatable, automated and cannot touch real data |
 
+### 4.4 Decisions added in Milestone 5
+
+| # | Decision | Rationale |
+|---|---|---|
+| D35 | The evaluation drives the real application through its HTTP API (in-process client) on throwaway instances | Measures the system as users meet it, not internal functions; no network noise in timings |
+| D36 | Ground truth is decided by the harness (byte comparison, separate decode), never by the system | Avoids circular evaluation |
+| D37 | Three verification modes (explicit reference, automatic in lab, automatic outside lab on a fresh instance) | Separates what the hash proves from what lab bookkeeping adds |
+| D38 | Rates are reported with 95 % Wilson intervals; reports are generated from `metrics.json` only | A finite 100 % is not "perfect"; no hand-entered numbers |
+| D39 | Generated dataset by default; user images supported | Reproducible and permission-free; real photos can be evaluated without code changes |
+| D40 | Docker test image runs as non-root, read-only, without network; proxy CA only as a build secret | Isolation as specified; nothing environment-specific is baked into the image |
+
 ## 5. Reference resolution and classification (designed now, implemented in M3)
 
 Order used when a file is submitted for verification:
@@ -162,3 +173,4 @@ Order used when a file is submitted for verification:
 * Milestone 2 — `docs/milestones/milestone-2.md` (attack catalogue: `docs/OFFENSIVE_ENGINE.md`)
 * Milestone 3 — `docs/milestones/milestone-3.md` (pipeline and evidence: `docs/DEFENSIVE_ENGINE.md`)
 * Milestone 4 — `docs/milestones/milestone-4.md` (integration, UI, reports, acceptance test)
+* Milestone 5 — `docs/milestones/milestone-5.md` (evaluation: `docs/EVALUATION.md`)

@@ -1,0 +1,15 @@
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+frontend/dist
+frontend/test-results
+backend/storage
+backend/data
+backend/keys
+backend/.env
+.env
+.git
+docs/evaluation/results
+*.pem
+*.db
