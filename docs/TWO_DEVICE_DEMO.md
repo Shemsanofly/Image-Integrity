@@ -18,28 +18,24 @@ No network link between the machines is needed. Each device runs its whole stack
 transfer is by hand (USB stick or a copied folder), which is also the realistic situation the project models:
 the attacker *hands over* a file, and the defender does not know how it was made.
 
-## Phases
+## Progress overview
 
-| Phase | Where | What is presented | Checkpoint |
-|---|---|---|---|
-| **1. Preparation** | Kali, then Ubuntu | Install, run tests, check each machine works alone | `./scripts/test.sh` passes on each device |
-| **2. Offensive build** | Kali | Seed the target once, then lock the instance to the attacker role | Attacker sees the target and gets 403 on registration |
-| **3. Defensive build** | Ubuntu | Start the defender instance, register the trusted reference, check its signature | Reference status *trusted* |
-| **4. Live handover** | Kali, then Ubuntu | Attack on a copy on Kali, carry the file across, verify on Ubuntu | UNKNOWN → MODIFIED → AUTHENTIC → UNKNOWN |
-| **5. Attack and limit cases** | Kali, then Ubuntu | Metadata-only edit (pixels identical, still MODIFIED); tampered reference | Reference NOT trusted; REFERENCE_UNTRUSTED |
-| **6. Reports and close** | Kali and Ubuntu | HTML and CSV reports, instructor overview, limitations, evaluation numbers | Reports open; slides closed |
+Work through the phases in order. Each phase ends with a checkpoint; do not start the next one until it passes.
 
-The order follows the offensive side first: the target and the attacker exist before the defender needs them,
-and the presentation starts with the attack.
+| Phase | Side | What is done | Checkpoint | Done |
+|---|---|---|---|---|
+| **1. Offensive** | Kali | Prepare the machine, seed the target, lock it to attack-only, run the attack, copy the tampered file | Attacker sees the target, gets 403 on registration, tampered file in hand | [ ] |
+| **2. Defensive** | Ubuntu | Prepare the machine, start the defender, register the trusted reference, check its signature | Reference status *trusted* | [ ] |
+| **3. Live handover** | Ubuntu | Verify the handed-over file: UNKNOWN, MODIFIED, AUTHENTIC, UNKNOWN | Four verdicts as expected | [ ] |
+| **4. Attack and limit cases** | Kali, then Ubuntu | Metadata-only edit (pixels identical, still MODIFIED); tampered reference | Reference NOT trusted; REFERENCE_UNTRUSTED | [ ] |
+| **5. Reports and close** | Ubuntu and Kali | HTML and CSV reports, instructor overview, limitations, evaluation numbers | Reports open | [ ] |
 
-Phase 1 is the first presentable state: once it is checked on both machines, the rest is a sequence of
-commands and clicks that can be repeated.
+Phase 1 is the offensive side on purpose: the attack comes first, so the defender has something real to check.
+The defensive side is prepared in Phase 2, before the file is handed over.
 
----
+## Phase 1: Offensive side (Kali)
 
-## Phase 1: Preparation (both devices)
-
-### Kali (attacker)
+### Step 1: Prepare Kali
 
 Kali's default Python may not be 3.12. Install it with `uv` (already present on many Kali images) or from
 the package manager, then run the same steps:
@@ -57,24 +53,6 @@ path. Optional ExifTool: `sudo apt install -y libimage-exiftool-perl`.
 
 **Checkpoint:** `./scripts/test.sh` passes on both machines. Do not continue on a machine where it fails.
 
-### Ubuntu (defender)
-
-Ubuntu 22.04 or 24.04 with Python 3.12, Node.js 20 or newer, and git:
-
-```bash
-git clone <repository-url> Image-Integrity
-cd Image-Integrity
-git checkout claude/busy-gates-s5i7wa
-./scripts/setup.sh
-./scripts/test.sh
-```
-
-Optional, for metadata attacks on WebP and TIFF (JPEG and PNG work without it):
-
-```bash
-sudo apt install -y libimage-exiftool-perl
-```
-
 ### Files to carry between machines
 
 Copy these to a USB stick before the session, or put them in a shared folder:
@@ -85,14 +63,13 @@ Copy these to a USB stick before the session, or put them in a shared folder:
 
 ---
 
-## Phase 2: Offensive build (Kali)
 
 Kali needs the target in its own database, which requires registration. Registration is a defender action, and
 the attacker role cannot do it. So the target is seeded **once**, before roles are enforced, and then the instance
 is restarted attacker-only. This is the only time roles are not enforced, and it happens before the audience is
 present.
 
-### 3a. Seed the target (local-lab mode, no tokens)
+### Step 2: Seed the target (local-lab mode, no tokens)
 
 ```bash
 ./scripts/run_backend.sh
@@ -113,7 +90,7 @@ curl -s -F "file=@frontend/e2e/fixtures/original.jpg" http://127.0.0.1:8000/api/
 
 Expected: HTTP 201 with the image ID. Stop both servers (Ctrl+C).
 
-### 3b. Restart enforced as the attacker
+### Step 3: Restart enforced as the attacker
 
 Keep the same database (do **not** run `reset_dev_data.sh` or `run_demo.sh`, which wipes its own data):
 
@@ -132,7 +109,40 @@ In the attacker browser, open **Settings**, enter the attacker token, save. Then
 
 ---
 
-## Phase 3: Defensive build (Ubuntu)
+
+This is the core demonstration (about 8 minutes).
+
+### Step 4: Run the attack and copy the file
+
+Attacker browser → **Attack lab** → **Pixel manipulation** → *Add rectangle* (x 60, y 60, w 50, h 40) → *Run
+attack on a copy*. Expected: Status *Success*, *Changed: the output is a different file*. Then **Download
+tampered file** and save it as `received_photo.png`.
+
+Copy that file to the USB stick. The original is never touched; the attack works on an in-memory copy.
+
+
+## Phase 2: Defensive side (Ubuntu)
+
+### Step 1: Prepare Ubuntu
+
+Ubuntu 22.04 or 24.04 with Python 3.12, Node.js 20 or newer, and git:
+
+```bash
+git clone <repository-url> Image-Integrity
+cd Image-Integrity
+git checkout claude/busy-gates-s5i7wa
+./scripts/setup.sh
+./scripts/test.sh
+```
+
+Optional, for metadata attacks on WebP and TIFF (JPEG and PNG work without it):
+
+```bash
+sudo apt install -y libimage-exiftool-perl
+```
+
+
+### Step 2: Start the defender and register the reference
 
 Start the defender instance with its role token. Use a long random value; the one below is an example only.
 
@@ -165,19 +175,9 @@ functions).
 
 ---
 
-## Phase 4: Live handover (Kali → Ubuntu)
+## Phase 3: Live handover (Kali → Ubuntu)
 
-This is the core demonstration (about 8 minutes).
-
-### 4a. Attack on Kali
-
-Attacker browser → **Attack lab** → **Pixel manipulation** → *Add rectangle* (x 60, y 60, w 50, h 40) → *Run
-attack on a copy*. Expected: Status *Success*, *Changed: the output is a different file*. Then **Download
-tampered file** and save it as `received_photo.png`.
-
-Copy that file to the USB stick. The original is never touched; the attack works on an in-memory copy.
-
-### 4b. Verification on Ubuntu
+### Verify on Ubuntu
 
 Defender browser → **Verify image** → upload `received_photo.png` → **Verify integrity**. There is no lab-records
 option for the defender role; the server ignores it anyway.
@@ -196,9 +196,9 @@ the defender. The defender only trusts Ubuntu's references and its own key.
 
 ---
 
-## Phase 5: Attack and limit cases
+## Phase 4: Attack and limit cases
 
-### 5a. Metadata edit (pixels identical, still MODIFIED)
+### A. Metadata edit (pixels identical, still MODIFIED)
 
 Attacker (Kali) → **Metadata manipulation** → *Change metadata fields*, Artist `Someone Else` → run → download as
 `artist.jpg`. Copy to Ubuntu → verify against the reference.
@@ -206,7 +206,7 @@ Attacker (Kali) → **Metadata manipulation** → *Change metadata fields*, Arti
 Expected: **MODIFIED**, 0 % pixels differ, the metadata table shows `EXIF:Artist` changed. Say: *"Pixels are
 identical; the hash still detects the change. This is a limitation, not a bug."* (limitation L4 in the report)
 
-### 5b. Tampered reference (database attacker without the key)
+### B. Tampered reference (database attacker without the key)
 
 Stop the Ubuntu backend (Ctrl+C), then, in the Ubuntu repository root, change one signed value in the database,
 as an attacker with write access to the file but not the key would:
@@ -229,11 +229,11 @@ It should print `records altered: 1`. (If the image is not 480 pixels wide, chan
 * Verify `original.jpg` again → expected: **REFERENCE_UNTRUSTED**.
 
 Say: *"Even the genuine file can't be confirmed against a broken reference."* Before the next session, reset
-the data on Ubuntu (see Phase 6). The signing key is kept, so the reference can be registered again.
+the data on Ubuntu (see Phase 5). The signing key is kept, so the reference can be registered again.
 
 ---
 
-## Phase 6: Reports and close
+## Phase 5: Reports and close
 
 On Ubuntu (defender):
 
@@ -292,4 +292,4 @@ The following all passed:
   the reference signature is trusted.
 
 Not yet verified: the same steps on physical Kali and Ubuntu machines, and the browser pages (the UI was not
-exercised in the dry run). Run Phases 1–4 once on the real machines before the presentation.
+exercised in the dry run). Run Phases 1–3 once on the real machines before the presentation.
