@@ -65,7 +65,7 @@ export function WorkspaceLayout({ workspace, children }: { workspace: Workspace;
           </div>
         </div>
         <nav
-          className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-1 md:flex-col md:overflow-visible md:pb-0"
+          className="flex flex-wrap gap-1 px-3 pb-3 md:flex-1 md:flex-col md:pb-0"
           aria-label={workspace.title}
         >
           {workspace.nav.map(({ to, label, icon, end }) => {
