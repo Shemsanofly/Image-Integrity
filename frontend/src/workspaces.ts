@@ -8,8 +8,6 @@ export interface Workspace {
   title: string;
   subtitle: string;
   description: string;
-  /** Tailwind classes for the workspace's identity (sidebar, accents). */
-  theme: { sidebar: string; accent: string; activeNav: string; badge: string };
   nav: { to: string; label: string; icon: string; end?: boolean }[];
 }
 
@@ -21,12 +19,6 @@ export const WORKSPACES: Record<WorkspaceId, Workspace> = {
     subtitle: "Red team · offensive laboratory",
     description:
       "Choose a registered target, run controlled tampering on a copy, and hand the tampered file over. No access to registration, verification or the defender's records.",
-    theme: {
-      sidebar: "bg-rose-950",
-      accent: "text-rose-300",
-      activeNav: "bg-rose-900 text-white",
-      badge: "bg-rose-100 text-rose-800 ring-rose-200",
-    },
     nav: [
       { to: "/attacker", label: "Attacker dashboard", icon: "dashboard", end: true },
       { to: "/attacker/targets", label: "Targets", icon: "targets" },
@@ -41,12 +33,6 @@ export const WORKSPACES: Record<WorkspaceId, Workspace> = {
     subtitle: "Blue team · integrity verification",
     description:
       "Register trusted references, verify received files, check reference signatures and report. No access to the attack lab or the attacker's records.",
-    theme: {
-      sidebar: "bg-slate-900",
-      accent: "text-teal-300",
-      activeNav: "bg-slate-800 text-white",
-      badge: "bg-teal-100 text-teal-800 ring-teal-200",
-    },
     nav: [
       { to: "/defender", label: "Defender dashboard", icon: "dashboard", end: true },
       { to: "/defender/register", label: "Register image", icon: "register" },
@@ -62,12 +48,6 @@ export const WORKSPACES: Record<WorkspaceId, Workspace> = {
     subtitle: "Both sides · read and report",
     description:
       "Combined statistics, experiment and verification histories, and exports for evaluating an exercise. Admin role only (or local-lab mode).",
-    theme: {
-      sidebar: "bg-indigo-950",
-      accent: "text-indigo-300",
-      activeNav: "bg-indigo-900 text-white",
-      badge: "bg-indigo-100 text-indigo-800 ring-indigo-200",
-    },
     nav: [
       { to: "/overview", label: "Overview dashboard", icon: "dashboard", end: true },
       { to: "/overview/reports", label: "All reports", icon: "reports" },

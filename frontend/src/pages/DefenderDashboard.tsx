@@ -1,13 +1,12 @@
 import { ShieldQuestion, Upload } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ClassificationBadge } from "../components/badges";
-import { buttonClass, Card, EmptyState, ErrorAlert, PageHeader, Spinner, StatCard } from "../components/ui";
+import { ClassificationLedger } from "../components/badges";
+import { buttonClass, Card, EmptyState, ErrorAlert, PageHeader, Spinner, StatCard, StatGrid } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
 import { formatDateTime } from "../lib/format";
 import { api } from "../services/api";
-import type { Classification } from "../types/api";
 
-const CLASSES: Classification[] = ["AUTHENTIC", "MODIFIED", "UNKNOWN", "REFERENCE_UNTRUSTED", "INVALID_FILE"];
+
 
 function activityLink(eventType: string, entityId: string | null): string | null {
   if (!entityId) return null;
@@ -32,32 +31,25 @@ export default function DefenderDashboard() {
       {error && <ErrorAlert error={error} />}
       {s && (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <StatGrid cols={3}>
             <StatCard label="Trusted references" value={s.totals.registered_images} />
             <StatCard label="Verifications" value={s.totals.verification_attempts ?? 0} />
             <StatCard label="Invalid signatures seen" value={s.signature_statuses?.INVALID ?? 0} hint="references that failed signature checks" />
-          </div>
+          </StatGrid>
           <Card title="Verification results">
-            <ul className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {CLASSES.map((c) => (
-                <li key={c} className="rounded-md border border-slate-200 p-3">
-                  <ClassificationBadge value={c} />
-                  <p className="mt-2 text-2xl font-semibold tabular-nums" data-testid={`count-${c}`}>{s.verification_classifications?.[c] ?? 0}</p>
-                </li>
-              ))}
-            </ul>
+            <ClassificationLedger counts={s.verification_classifications ?? {}} />
           </Card>
           <Card title="Recent defensive activity">
             {s.recent_activity.length === 0 ? (
-              <EmptyState>No activity yet.</EmptyState>
+              <EmptyState action={{ to: "/defender/register", label: "Register an image" }}>No activity yet. Registrations and verifications are listed here.</EmptyState>
             ) : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-stone-100">
                 {s.recent_activity.map((a) => {
                   const href = activityLink(a.event_type, a.entity_id);
                   return (
                     <li key={a.id} className="py-2 text-sm">
-                      <p className="text-slate-800">{href ? <Link to={href} className="hover:underline">{a.description}</Link> : a.description}</p>
-                      <p className="text-xs text-slate-500">{a.event_type} · {formatDateTime(a.created_at)}</p>
+                      <p className="text-stone-800">{href ? <Link to={href} className="hover:underline">{a.description}</Link> : a.description}</p>
+                      <p className="text-xs text-stone-600">{a.event_type} · {formatDateTime(a.created_at)}</p>
                     </li>
                   );
                 })}

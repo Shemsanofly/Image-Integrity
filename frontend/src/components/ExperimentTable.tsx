@@ -7,7 +7,7 @@ export function ExperimentTable({ items, showImage = false }: { items: Experimen
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
-        <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+        <thead className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-600">
           <tr>
             <th className="py-2 pr-4 font-medium">When</th>
             <th className="py-2 pr-4 font-medium">Attack</th>
@@ -17,21 +17,21 @@ export function ExperimentTable({ items, showImage = false }: { items: Experimen
             <th className="py-2 font-medium">Hash changed</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-stone-100">
           {items.map((e) => (
-            <tr key={e.id} className="hover:bg-slate-50">
-              <td className="whitespace-nowrap py-2 pr-4 text-slate-600">
-                <Link to={`/attacker/experiments/${e.id}`} className="text-rose-700 hover:underline">
+            <tr key={e.id} className="hover:bg-stone-50">
+              <td className="whitespace-nowrap py-2 pr-4 text-stone-700">
+                <Link to={`/attacker/experiments/${e.id}`} className="text-accent-text hover:underline">
                   {formatDateTime(e.created_at)}
                 </Link>
               </td>
               <td className="py-2 pr-4">
-                <span className="text-slate-500">{e.attack_type} / </span>
+                <span className="text-stone-600">{e.attack_type} / </span>
                 {e.operation}
               </td>
               {showImage && (
                 <td className="py-2 pr-4">
-                  <Link to={`/attacker/lab?image=${e.original_image_id}`} className="font-mono text-xs text-rose-700 hover:underline">
+                  <Link to={`/attacker/lab?image=${e.original_image_id}`} className="font-mono text-xs text-accent-text hover:underline">
                     {shortHash(e.original_image_id, 8)}
                   </Link>
                 </td>

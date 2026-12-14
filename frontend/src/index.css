@@ -1,5 +1,140 @@
+@import "@fontsource/source-serif-4/400.css";
+@import "@fontsource/source-serif-4/600.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
 @import "tailwindcss";
 
+/*
+ * Design language: "Evidence room". Warm paper and ink neutrals, one accent per side of the exercise,
+ * a serif for headings (the register of a report), and a mono face for anything a person has to compare
+ * character by character (hashes, IDs, EXIF fields). Every text pair here was checked against WCAG AA.
+ */
 @theme {
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-stone-50: #f7f5f0;
+  --color-stone-100: #efece5;
+  --color-stone-200: #ded9cd;
+  --color-stone-300: #c8c2b3;
+  --color-stone-400: #9c968a;
+  --color-stone-500: #6e685d;
+  --color-stone-600: #5a554b;
+  --color-stone-700: #444039;
+  --color-stone-800: #2e2b26;
+  --color-stone-900: #1c1b19;
+  --color-stone-950: #121110;
+
+  /* Status scales. Colour never carries meaning alone: each badge also has an icon and a label. */
+  --color-ok-50: #edf5ee;
+  --color-ok-200: #b9d9be;
+  --color-ok-700: #2e6b3f;
+  --color-ok-800: #245532;
+  --color-rust-50: #fbefe9;
+  --color-rust-200: #edc3ae;
+  --color-rust-800: #9a3412;
+  --color-plum-50: #f7eef3;
+  --color-plum-200: #ddbbcd;
+  --color-plum-800: #7a2e5c;
+  --color-danger-50: #faeaea;
+  --color-danger-200: #e9b4b4;
+  --color-danger-600: #b42318;
+  --color-danger-700: #9b1c1c;
+  --color-danger-800: #7f1d1d;
+
+}
+
+/* Per-workspace accents. "inline" makes each utility read the variable on the element that uses it,
+   so the same class (bg-accent) gives each workspace its own colour. */
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-text: var(--accent-text);
+  --color-side: var(--side);
+  --color-side-text: var(--side-text);
+  --color-side-muted: var(--side-muted);
+}
+
+:root {
+  --accent: #1e4d7a;
+  --accent-ink: #ffffff;
+  --accent-strong: #163a5c;
+  --side: #13263d;
+  --side-text: #9cc3e8;
+  --side-muted: #c5d6e6;
+  --accent-text: #1e4d7a;
+}
+
+[data-workspace="attacker"] {
+  --accent: #8e1f1f;
+  --accent-ink: #ffffff;
+  --accent-strong: #6f1717;
+  --side: #2b1111;
+  --side-text: #f2b8b5;
+  --side-muted: #d9bcb9;
+  --accent-text: #8e1f1f;
+}
+
+[data-workspace="defender"] {
+  --accent: #1e4d7a;
+  --accent-ink: #ffffff;
+  --accent-strong: #163a5c;
+  --side: #13263d;
+  --side-text: #9cc3e8;
+  --side-muted: #c5d6e6;
+  --accent-text: #1e4d7a;
+}
+
+[data-workspace="overview"] {
+  --accent: #c8a24a;
+  --accent-ink: #1c1b19;
+  --accent-strong: #b08c37;
+  --side: #26262b;
+  --side-text: #e0c57f;
+  --side-muted: #c9c6bd;
+  --accent-text: #6b4f0e;
+}
+
+@layer base {
+  html {
+    background: var(--color-stone-50);
+    color: var(--color-stone-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+
+  /* Keyboard focus is always visible; the mouse-only outline is removed. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-text);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-stone-200);
+  }
+}
+
+/* Respect the operating-system setting: no decorative or looping motion for people who ask for less. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

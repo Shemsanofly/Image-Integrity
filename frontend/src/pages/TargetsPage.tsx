@@ -25,9 +25,9 @@ export default function TargetsPage() {
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {data.items.map((img) => (
             <Card key={img.id}>
-              <AuthImage src={api.imageContentUrl(img.id)} alt={img.original_filename} className="h-40 w-full rounded border border-slate-200 bg-slate-100 object-contain" />
-              <p className="mt-3 truncate text-sm font-medium text-slate-900">{img.original_filename}</p>
-              <p className="text-xs text-slate-500">
+              <AuthImage src={api.imageContentUrl(img.id)} alt={img.original_filename} className="h-40 w-full rounded border border-stone-200 bg-stone-100 object-contain" />
+              <p className="mt-3 truncate text-sm font-medium text-stone-900">{img.original_filename}</p>
+              <p className="text-xs text-stone-600">
                 {img.image_format} · {img.width}×{img.height} · {formatBytes(img.file_size).split(" (")[0]} ·{" "}
                 <code className="font-mono">{shortHash(img.sha256, 10)}</code>
               </p>

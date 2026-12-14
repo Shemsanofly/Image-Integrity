@@ -36,7 +36,7 @@ export default function ImageDetailPage() {
 
   return (
     <div className="space-y-6">
-      <Link to="/defender/images" className="inline-flex items-center gap-1 text-sm text-slate-600 hover:text-slate-900">
+      <Link to="/defender/images" className="inline-flex items-center gap-1 text-sm text-stone-700 hover:text-stone-900">
         <ArrowLeft className="h-4 w-4" /> Trusted references
       </Link>
       {image.loading && <Spinner />}
@@ -57,7 +57,7 @@ export default function ImageDetailPage() {
             <div
               role="status"
               data-testid="reference-check"
-              className={`rounded-md border p-4 text-sm ${check.trusted ? "border-teal-200 bg-teal-50 text-teal-900" : "border-red-200 bg-red-50 text-red-900"}`}
+              className={`rounded-md border p-4 text-sm ${check.trusted ? "border-ok-200 bg-ok-50 text-ok-700" : "border-danger-200 bg-danger-50 text-danger-800"}`}
             >
               <p className="font-medium">
                 {check.trusted ? "Trusted reference: signature valid and consistent with the database." : "Reference NOT trusted."}
@@ -74,7 +74,7 @@ export default function ImageDetailPage() {
               <AuthImage
                 src={api.imageContentUrl(image.data.id)}
                 alt={`Registered original ${image.data.original_filename}`}
-                className="max-h-[28rem] w-full rounded border border-slate-200 bg-slate-100 object-contain"
+                className="max-h-[28rem] w-full rounded border border-stone-200 bg-stone-100 object-contain"
               />
             </Card>
             <Card title="File details">
@@ -105,20 +105,20 @@ export default function ImageDetailPage() {
                   ]}
                 />
                 <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">Canonical record (signed)</p>
-                  <pre className="overflow-x-auto rounded bg-slate-50 p-3 font-mono text-xs text-slate-800">
+                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-stone-600">Canonical record (signed)</p>
+                  <pre className="overflow-x-auto rounded bg-stone-50 p-3 font-mono text-xs text-stone-800">
                     {prettyJson(image.data.trusted_reference.canonical_record)}
                   </pre>
                 </div>
                 <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">Signature (base64)</p>
-                  <code className="block break-all font-mono text-xs text-slate-800">
+                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-stone-600">Signature (base64)</p>
+                  <code className="block break-all font-mono text-xs text-stone-800">
                     {image.data.trusted_reference.digital_signature}
                   </code>
                 </div>
               </div>
             ) : (
-              <p className="text-sm text-red-700">No trusted reference record exists for this image.</p>
+              <p className="text-sm text-danger-700">No trusted reference record exists for this image.</p>
             )}
           </Card>
 
@@ -127,7 +127,7 @@ export default function ImageDetailPage() {
             {versions.loading && <Spinner />}
             {versions.error && <ErrorAlert error={versions.error} />}
             {versions.data && versions.data.length === 0 && (
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-stone-600">
                 No attack versions have been produced from this image. Versions are copies created in the attacker
                 workspace; the registered original is never changed.
               </p>
@@ -135,7 +135,7 @@ export default function ImageDetailPage() {
             {versions.data && versions.data.length > 0 && (
               <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+                <thead className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-600">
                   <tr>
                     <th className="py-2 pr-4 font-medium">Attack</th>
                     <th className="py-2 pr-4 font-medium">Status</th>
@@ -145,13 +145,13 @@ export default function ImageDetailPage() {
                     <th className="py-2 font-medium">Created</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-stone-100">
                   {versions.data.map((v) => (
                     <tr key={v.id}>
                       <td className="py-2 pr-4">
                         {v.attack_type ? (
                           <span>
-                            <span className="text-slate-500">{v.attack_type} / </span>
+                            <span className="text-stone-600">{v.attack_type} / </span>
                             {v.operation}
                           </span>
                         ) : (
@@ -163,7 +163,7 @@ export default function ImageDetailPage() {
                       <td className="py-2 pr-4">{formatBytes(v.file_size).split(" (")[0]}</td>
                       <td className="py-2 pr-4 font-mono text-xs" title={v.sha256}>
                         {v.content_url ? (
-                          <a href={v.content_url} onClick={(ev) => { ev.preventDefault(); void openAuthorized(v.content_url!); }} className="text-teal-700 hover:underline">
+                          <a href={v.content_url} onClick={(ev) => { ev.preventDefault(); void openAuthorized(v.content_url!); }} className="text-accent-text hover:underline">
                             {shortHash(v.sha256, 16)}
                           </a>
                         ) : (

@@ -21,21 +21,21 @@ function CategoryTooltip({ active, payload }: TooltipProps) {
   const row = active ? payload?.[0]?.payload : undefined;
   if (!row) return null;
   return (
-    <div className="rounded-md border border-slate-200 bg-white px-3 py-2 text-xs shadow-md">
-      <p className="mb-1 font-semibold text-slate-900">{row.title}</p>
+    <div className="rounded-md border border-stone-200 bg-white px-3 py-2 text-xs">
+      <p className="mb-1 font-semibold text-stone-900">{row.title}</p>
       <table className="tabular-nums">
         <tbody>
           {SERIES.map((s) => (
             <tr key={s.key}>
               <td className="pr-2"><span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: s.color }} /></td>
-              <td className="pr-4 text-slate-600">{s.label}</td>
-              <td className="text-right font-medium text-slate-900">{row[s.key]}</td>
+              <td className="pr-4 text-stone-700">{s.label}</td>
+              <td className="text-right font-medium text-stone-900">{row[s.key]}</td>
             </tr>
           ))}
-          <tr className="border-t border-slate-200">
+          <tr className="border-t border-stone-200">
             <td />
-            <td className="pr-4 pt-1 text-slate-600">Total</td>
-            <td className="pt-1 text-right font-semibold text-slate-900">{row.total}</td>
+            <td className="pr-4 pt-1 text-stone-700">Total</td>
+            <td className="pt-1 text-right font-semibold text-stone-900">{row.total}</td>
           </tr>
         </tbody>
       </table>
@@ -52,10 +52,10 @@ export function AttackCategoryChart({ data }: { data: CategoryStats[] }) {
   return (
     <div>
       <div className="mb-3 flex items-center justify-between gap-2">
-        <p className="text-xs text-slate-500">Experiments per attack category, by execution status ({total} total)</p>
-        <div className="inline-flex rounded-md border border-slate-300 text-xs" role="group" aria-label="View">
+        <p className="text-xs text-stone-600">Experiments per attack category, by execution status ({total} total)</p>
+        <div className="inline-flex rounded-sm border border-stone-300 text-xs" role="group" aria-label="View">
           {(["chart", "table"] as const).map((v) => (
-            <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className={`px-3 py-1 capitalize ${view === v ? "bg-slate-900 text-white" : "bg-white text-slate-700"}`}>
+            <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className={`px-3 py-1 capitalize ${view === v ? "bg-stone-900 text-white" : "bg-white text-stone-700"}`}>
               {v}
             </button>
           ))}
@@ -63,7 +63,7 @@ export function AttackCategoryChart({ data }: { data: CategoryStats[] }) {
       </div>
       {view === "chart" ? (
         total === 0 ? (
-          <p className="text-sm text-slate-500">No experiments yet.</p>
+          <p className="text-sm text-stone-600">No experiments yet.</p>
         ) : (
           <div className="h-72" role="img" aria-label="Stacked bar chart of experiments per attack category and status">
             <ResponsiveContainer width="100%" height="100%">
@@ -97,14 +97,14 @@ export function AttackCategoryChart({ data }: { data: CategoryStats[] }) {
         )
       ) : (
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+          <thead className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-600">
             <tr>
               <th className="py-2 pr-4 font-medium">Category</th>
               {SERIES.map((s) => <th key={s.key} className="py-2 pr-4 text-right font-medium">{s.label}</th>)}
               <th className="py-2 text-right font-medium">Total</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 tabular-nums">
+          <tbody className="divide-y divide-stone-100 tabular-nums">
             {data.map((c) => (
               <tr key={c.category}>
                 <td className="py-2 pr-4">{c.title}</td>

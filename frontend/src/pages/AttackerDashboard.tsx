@@ -2,7 +2,7 @@ import { Download, FlaskConical, Target } from "lucide-react";
 import { Link } from "react-router-dom";
 import { AttackCategoryChart } from "../components/AttackCategoryChart";
 import { ExperimentTable } from "../components/ExperimentTable";
-import { buttonClass, Card, EmptyState, ErrorAlert, InfoNote, PageHeader, Spinner, StatCard } from "../components/ui";
+import { buttonClass, Card, EmptyState, ErrorAlert, InfoNote, PageHeader, Spinner, StatCard, StatGrid } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
 import { api } from "../services/api";
 
@@ -24,21 +24,21 @@ export default function AttackerDashboard() {
       {summary.error && <ErrorAlert error={summary.error} />}
       {s && (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StatGrid>
             <StatCard label="Targets available" value={s.totals.registered_images} />
             <StatCard label="Experiments" value={s.totals.attack_experiments ?? 0} />
             <StatCard label="Successful" value={s.experiment_statuses?.SUCCESS ?? 0} />
             <StatCard label="Corrupted outputs" value={s.experiment_statuses?.CORRUPTED_OUTPUT ?? 0} hint="files that no longer decode" />
-          </div>
+          </StatGrid>
           <Card title="Experiments by category">
             {s.attack_categories ? <AttackCategoryChart data={s.attack_categories} /> : <EmptyState>Not available.</EmptyState>}
           </Card>
         </>
       )}
-      <Card title="Recent experiments" actions={<Link to="/attacker/experiments" className="text-xs text-rose-700 hover:underline">All experiments</Link>}>
+      <Card title="Recent experiments" actions={<Link to="/attacker/experiments" className="text-xs text-accent-text hover:underline">All experiments</Link>}>
         {recent.loading && <Spinner />}
         {recent.error && <ErrorAlert error={recent.error} />}
-        {recent.data && recent.data.items.length === 0 && <EmptyState>No experiments yet.</EmptyState>}
+        {recent.data && recent.data.items.length === 0 && <EmptyState action={{ to: "/attacker/lab", label: "Open the attack lab" }}>No experiments yet. A tampered copy appears here once an attack has run.</EmptyState>}
         {recent.data && recent.data.items.length > 0 && <ExperimentTable items={recent.data.items} showImage />}
       </Card>
       <InfoNote>

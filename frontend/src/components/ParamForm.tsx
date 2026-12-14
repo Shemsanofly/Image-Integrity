@@ -20,7 +20,7 @@ function rangeHint(field: FormField): string | null {
 }
 
 export function ParamForm({ fields, values, errors, onChange, images, currentImageId }: Props) {
-  if (fields.length === 0) return <p className="text-sm text-slate-500">This operation has no parameters.</p>;
+  if (fields.length === 0) return <p className="text-sm text-stone-600">This operation has no parameters.</p>;
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {fields.map((field) => {
@@ -34,15 +34,15 @@ export function ParamForm({ fields, values, errors, onChange, images, currentIma
         return (
           <div key={field.name} className={wide ? "sm:col-span-2" : ""}>
             {field.kind === "boolean" ? (
-              <label htmlFor={id} className="flex items-center gap-2 pt-6 text-sm text-slate-700">
+              <label htmlFor={id} className="flex items-center gap-2 pt-6 text-sm text-stone-700">
                 <input id={id} type="checkbox" checked={value === true} onChange={(e) => onChange(field.name, e.target.checked)} />
                 {field.label}
               </label>
             ) : (
               <>
-                <label htmlFor={id} className="mb-1 block text-sm font-medium text-slate-700">
+                <label htmlFor={id} className="mb-1 block text-sm font-medium text-stone-700">
                   {field.label}
-                  {field.required && <span className="text-red-600"> *</span>}
+                  {field.required && <span className="text-danger-600"> *</span>}
                 </label>
                 {field.kind === "select" && (
                   <select id={id} className={inputClass} value={String(value ?? "")} onChange={(e) => onChange(field.name, e.target.value)}>
@@ -73,8 +73,8 @@ export function ParamForm({ fields, values, errors, onChange, images, currentIma
                 )}
                 {field.kind === "color" && (
                   <div className="flex items-center gap-2">
-                    <input id={id} type="color" className="h-9 w-14 rounded border border-slate-300" value={String(value)} onChange={(e) => onChange(field.name, e.target.value)} />
-                    <code className="font-mono text-xs text-slate-600">{String(value)}</code>
+                    <input id={id} type="color" className="h-9 w-14 rounded border border-stone-300" value={String(value)} onChange={(e) => onChange(field.name, e.target.value)} />
+                    <code className="font-mono text-xs text-stone-700">{String(value)}</code>
                   </div>
                 )}
                 {field.kind === "image" && (
@@ -86,11 +86,11 @@ export function ParamForm({ fields, values, errors, onChange, images, currentIma
               </>
             )}
             {hint && (
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-stone-600">
                 {field.kind === "datetime" && !/UTC/.test(hint) ? `${hint} · interpreted as UTC` : hint}
               </p>
             )}
-            {error && <p className="mt-1 text-xs font-medium text-red-700">{error}</p>}
+            {error && <p className="mt-1 text-xs font-medium text-danger-700">{error}</p>}
           </div>
         );
       })}
