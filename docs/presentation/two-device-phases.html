@@ -35,7 +35,7 @@ section.tight table { font-size: 20px; }
 ;" data-size="16:9">
 <h1 id="image-integrity-two-device-demonstration">Image Integrity: two-device demonstration</h1>
 <h2 id="offensive-on-kali-defensive-on-ubuntu">Offensive on Kali, defensive on Ubuntu</h2>
-<p>Six phases, from preparation to the closing report</p>
+<p>Five phases, offensive first, ending with the closing report</p>
 <p><span class="small">Companion runbook: docs/TWO_DEVICE_DEMO.md · github.com/Shemsanofly/Image-Integrity</span></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
@@ -75,44 +75,38 @@ section.tight table { font-size: 20px; }
 </thead>
 <tbody>
 <tr>
-<td>1. Preparation</td>
-<td>Kali, then Ubuntu</td>
-<td>How each machine is made ready (done before the audience)</td>
-<td>0 min on stage</td>
-</tr>
-<tr>
-<td>2. Offensive build</td>
+<td>1. Offensive</td>
 <td>Kali</td>
-<td>The target is seeded, then the attacker is locked to attack-only</td>
-<td>2 min</td>
-</tr>
-<tr>
-<td>3. Defensive build</td>
-<td>Ubuntu</td>
-<td>The trusted reference is registered and signed</td>
-<td>2 min</td>
-</tr>
-<tr>
-<td>4. Live handover</td>
-<td>Kali to Ubuntu</td>
-<td>Attack on a copy, file carried across, verified</td>
+<td>Target seeded, attacker locked, attack run on a copy, file copied</td>
 <td>8 min</td>
 </tr>
 <tr>
-<td>5. Limit cases</td>
+<td>2. Defensive</td>
+<td>Ubuntu</td>
+<td>Trusted reference registered and signed</td>
+<td>4 min</td>
+</tr>
+<tr>
+<td>3. Live handover</td>
+<td>Kali to Ubuntu</td>
+<td>File carried across and verified: UNKNOWN, MODIFIED, AUTHENTIC</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td>4. Limit cases</td>
 <td>Kali to Ubuntu</td>
 <td>Metadata-only edit; a tampered reference</td>
 <td>5 min</td>
 </tr>
 <tr>
-<td>6. Reports and close</td>
+<td>5. Reports and close</td>
 <td>Ubuntu and Kali</td>
 <td>Reports, limitations, evaluation numbers</td>
 <td>3 min</td>
 </tr>
 </tbody>
 </table>
-<p><span class="small">Total on stage: about 20 minutes. Phase 1 is prepared in advance.</span></p>
+<p><span class="small">Total on stage: about 25 minutes. Machine preparation is done before the audience arrives.</span></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -209,14 +203,14 @@ section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
 <p><span class="phase">PHASE 1</span></p>
-<h1 id="preparation-what-it-is">Preparation: what it is</h1>
-<p>Making <strong>each machine ready on its own</strong>, before the audience arrives.</p>
+<h1 id="phase-1-the-offensive-side-first">Phase 1: the offensive side first</h1>
+<p>Kali builds the attack before the defender sees anything.</p>
 <ul>
-<li>Install the project and its dependencies on both computers</li>
-<li>Run the automated tests on both computers</li>
-<li>Copy the two sample files to a USB stick</li>
+<li>Prepare Kali and test it</li>
+<li>Seed the target once, then lock the role to attack-only</li>
+<li>Run a controlled tampering on a copy, and copy the tampered file</li>
 </ul>
-<p><strong>Why it matters:</strong> if a machine fails here, we know before the session, not on stage.</p>
+<p><strong>Why first:</strong> the defender must check a real file, not one we describe in advance.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -244,7 +238,7 @@ section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
 <p><span class="phase">PHASE 1</span></p>
-<h1 id="phase-1-kali-attacker">Phase 1: Kali (attacker)</h1>
+<h1 id="phase-1-kali-attacker-preparation">Phase 1: Kali (attacker), preparation</h1>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">git <span class="hljs-built_in">clone</span> &lt;repository-url&gt; Image-Integrity
 <span class="hljs-built_in">cd</span> Image-Integrity
 git checkout claude/busy-gates-s5i7wa
@@ -282,18 +276,29 @@ section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
 <p><span class="phase">PHASE 1</span></p>
-<h1 id="phase-1-ubuntu-defender">Phase 1: Ubuntu (defender)</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">git <span class="hljs-built_in">clone</span> &lt;repository-url&gt; Image-Integrity
-<span class="hljs-built_in">cd</span> Image-Integrity
-git checkout claude/busy-gates-s5i7wa
-./scripts/setup.sh
-./scripts/test.sh
-</code></pre>
-<ul>
-<li>Needs Python 3.12, Node.js 20 or newer, and git</li>
-<li>Optional, for metadata attacks on WebP and TIFF: <code>sudo apt install -y libimage-exiftool-perl</code></li>
-</ul>
-<p><span class="small"><code>setup.sh</code> creates the Python environment and installs the frontend packages.</span></p>
+<h1 id="phase-1-files-to-carry">Phase 1: files to carry</h1>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Used for</th>
+<th>Goes to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>frontend/e2e/fixtures/original.jpg</code></td>
+<td>The target image, registered by the defender</td>
+<td>Kali (target) and Ubuntu (registration)</td>
+</tr>
+<tr>
+<td><code>frontend/e2e/fixtures/unregistered.png</code></td>
+<td>A file nobody registered</td>
+<td>Ubuntu, for the &quot;unknown&quot; case</td>
+</tr>
+</tbody>
+</table>
+<p><span class="small">Copy both to a USB stick before the session. The attacker knows which image is protected. That is the threat model.</span></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -321,29 +326,13 @@ section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
 <p><span class="phase">PHASE 1</span></p>
-<h1 id="phase-1-files-to-carry">Phase 1: files to carry</h1>
-<table>
-<thead>
-<tr>
-<th>File</th>
-<th>Used for</th>
-<th>Goes to</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>frontend/e2e/fixtures/original.jpg</code></td>
-<td>The target image, registered by the defender</td>
-<td>Kali (target) and Ubuntu (registration)</td>
-</tr>
-<tr>
-<td><code>frontend/e2e/fixtures/unregistered.png</code></td>
-<td>A file nobody registered</td>
-<td>Ubuntu, for the &quot;unknown&quot; case</td>
-</tr>
-</tbody>
-</table>
-<p><span class="small">Copy both to a USB stick before the session. The attacker knows which image is protected. That is the threat model.</span></p>
+<h1 id="phase-1-why-the-target-is-seeded-first">Phase 1: why the target is seeded first</h1>
+<ul>
+<li>Attacks need the target <strong>inside the attacker's own database</strong></li>
+<li>Only the defender can <strong>register</strong> images, and the attacker role cannot do that</li>
+<li>So the target is registered <strong>once</strong>, before roles are enforced, then the instance is locked</li>
+</ul>
+<p><span class="small">This is the only moment roles are not enforced. Do it before the audience is present.</span></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -371,30 +360,16 @@ section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
 <p><span class="phase">PHASE 1</span></p>
-<h1 id="phase-1-checkpoint-and-what-to-say">Phase 1: checkpoint and what to say</h1>
-<p><strong>Done when:</strong> <code>./scripts/test.sh</code> passes on both computers.</p>
-<table>
-<thead>
-<tr>
-<th>Check</th>
-<th>Ubuntu</th>
-<th>Kali</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Tests pass</td>
-<td>yes</td>
-<td>yes</td>
-</tr>
-<tr>
-<td>Sample files on USB</td>
-<td>yes</td>
-<td>yes</td>
-</tr>
-</tbody>
-</table>
-<p><strong>If a test fails:</strong> stop, fix that machine, run the tests again. Do not start Phase 2 on a broken machine.</p>
+<h1 id="phase-1-seed-then-lock">Phase 1: seed, then lock</h1>
+<p><strong>3a. Seed the target</strong> (no tokens yet):</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">./scripts/run_backend.sh
+curl -s -F <span class="hljs-string">&quot;file=@frontend/e2e/fixtures/original.jpg&quot;</span> http://127.0.0.1:8000/api/images/register
+</code></pre>
+<p>Expected: HTTP 201 with the image ID. Stop the servers.</p>
+<p><strong>3b. Lock as attacker</strong> (same database, do not reset it):</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">IIS_ATTACKER_TOKEN=<span class="hljs-string">&#x27;red-&lt;random&gt;&#x27;</span> ./scripts/run_backend.sh
+</code></pre>
+<p>Enter the attacker token in Settings.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -421,14 +396,31 @@ pre { font-size: 20px; }
 section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
-<p><span class="phase">PHASE 2</span></p>
-<h1 id="offensive-build-kali-why-the-target-is-seeded-first">Offensive build (Kali): why the target is seeded first</h1>
-<ul>
-<li>Attacks need the target <strong>inside the attacker's own database</strong></li>
-<li>Only the defender can <strong>register</strong> images, and the attacker role cannot do that</li>
-<li>So the target is registered <strong>once</strong>, before roles are enforced, then the instance is locked</li>
-</ul>
-<p><span class="small">This is the only moment roles are not enforced. Do it before the audience is present.</span></p>
+<p><span class="phase">PHASE 1</span></p>
+<h1 id="phase-1-checkpoint">Phase 1: checkpoint</h1>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attacker opens <strong>Targets</strong></td>
+<td><code>original.jpg</code> is listed</td>
+</tr>
+<tr>
+<td>Attacker registers an image</td>
+<td><strong>403 Forbidden</strong></td>
+</tr>
+<tr>
+<td>Defender workspace from the start page</td>
+<td>locked</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Checkpoint:</strong> the attacker sees the target and cannot register.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -455,17 +447,16 @@ pre { font-size: 20px; }
 section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
-<p><span class="phase">PHASE 2</span></p>
-<h1 id="phase-2-seed-then-lock">Phase 2: seed, then lock</h1>
-<p><strong>3a. Seed the target</strong> (no tokens yet):</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">./scripts/run_backend.sh
-curl -s -F <span class="hljs-string">&quot;file=@frontend/e2e/fixtures/original.jpg&quot;</span> http://127.0.0.1:8000/api/images/register
-</code></pre>
-<p>Expected: HTTP 201 with the image ID. Stop the servers.</p>
-<p><strong>3b. Lock as attacker</strong> (same database, do not reset it):</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">IIS_ATTACKER_TOKEN=<span class="hljs-string">&#x27;red-&lt;random&gt;&#x27;</span> ./scripts/run_backend.sh
-</code></pre>
-<p>Enter the attacker token in Settings.</p>
+<p><span class="phase">PHASE 1</span></p>
+<h1 id="phase-1-run-the-attack-copy-the-file">Phase 1: run the attack, copy the file</h1>
+<p>Attacker workspace → <strong>Attack lab</strong> → <strong>Pixel manipulation</strong></p>
+<ol>
+<li><em>Add rectangle</em>: x 60, y 60, width 50, height 40</li>
+<li><em>Run attack on a copy</em>. Expected: <strong>Success</strong>, output is a different file</li>
+<li><em>Download tampered file</em> → save as <code>received_photo.png</code></li>
+<li>Copy the file to the USB stick</li>
+</ol>
+<p><span class="small">The original is never touched. The attack works on an in-memory copy.</span></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -493,30 +484,18 @@ section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
 <p><span class="phase">PHASE 2</span></p>
-<h1 id="phase-2-checkpoint">Phase 2: checkpoint</h1>
-<table>
-<thead>
-<tr>
-<th>Check</th>
-<th>Expected</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Attacker opens <strong>Targets</strong></td>
-<td><code>original.jpg</code> is listed</td>
-</tr>
-<tr>
-<td>Attacker registers an image</td>
-<td><strong>403 Forbidden</strong></td>
-</tr>
-<tr>
-<td>Defender workspace from the start page</td>
-<td>locked</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Checkpoint:</strong> the attacker sees the target and cannot register.</p>
+<h1 id="phase-2-ubuntu-defender-preparation">Phase 2: Ubuntu (defender), preparation</h1>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">git <span class="hljs-built_in">clone</span> &lt;repository-url&gt; Image-Integrity
+<span class="hljs-built_in">cd</span> Image-Integrity
+git checkout claude/busy-gates-s5i7wa
+./scripts/setup.sh
+./scripts/test.sh
+</code></pre>
+<ul>
+<li>Needs Python 3.12, Node.js 20 or newer, and git</li>
+<li>Optional, for metadata attacks on WebP and TIFF: <code>sudo apt install -y libimage-exiftool-perl</code></li>
+</ul>
+<p><span class="small"><code>setup.sh</code> creates the Python environment and installs the frontend packages.</span></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -543,8 +522,8 @@ pre { font-size: 20px; }
 section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
-<p><span class="phase">PHASE 3</span></p>
-<h1 id="defensive-build-ubuntu">Defensive build (Ubuntu)</h1>
+<p><span class="phase">PHASE 2</span></p>
+<h1 id="phase-2-start-the-defender-and-register-the-reference">Phase 2: start the defender and register the reference</h1>
 <p>Start the defender instance with its role token:</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">IIS_DEFENDER_TOKEN=<span class="hljs-string">&#x27;blue-&lt;random&gt;&#x27;</span> ./scripts/run_backend.sh
 ./scripts/run_frontend.sh   <span class="hljs-comment"># second terminal</span>
@@ -577,8 +556,8 @@ pre { font-size: 20px; }
 section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
-<p><span class="phase">PHASE 3</span></p>
-<h1 id="phase-3-check-the-trust-anchor">Phase 3: check the trust anchor</h1>
+<p><span class="phase">PHASE 2</span></p>
+<h1 id="phase-2-check-the-trust-anchor">Phase 2: check the trust anchor</h1>
 <ul>
 <li><strong>Trusted references</strong> → the image → <strong>Check reference signature</strong></li>
 <li>Expected: <strong>Trusted</strong></li>
@@ -614,16 +593,31 @@ pre { font-size: 20px; }
 section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
-<p><span class="phase">PHASE 4</span></p>
-<h1 id="live-handover-the-attack-on-kali">Live handover: the attack on Kali</h1>
-<p>Attacker workspace → <strong>Attack lab</strong> → <strong>Pixel manipulation</strong></p>
-<ol>
-<li><em>Add rectangle</em>: x 60, y 60, width 50, height 40</li>
-<li><em>Run attack on a copy</em>. Expected: <strong>Success</strong>, output is a different file</li>
-<li><em>Download tampered file</em> → save as <code>received_photo.png</code></li>
-<li>Copy the file to the USB stick</li>
-</ol>
-<p><span class="small">The original is never touched. The attack works on an in-memory copy.</span></p>
+<p><span class="phase">PHASE 2</span></p>
+<h1 id="before-the-handover-checkpoint">Before the handover: checkpoint</h1>
+<p><strong>Done when:</strong> <code>./scripts/test.sh</code> passes on both computers.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Ubuntu</th>
+<th>Kali</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tests pass</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Sample files on USB</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>If a test fails:</strong> stop, fix that machine, run the tests again. Do not start Phase 2 on a broken machine.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -650,8 +644,8 @@ pre { font-size: 20px; }
 section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
-<p><span class="phase">PHASE 4</span></p>
-<h1 id="live-handover-verification-on-ubuntu">Live handover: verification on Ubuntu</h1>
+<p><span class="phase">PHASE 3</span></p>
+<h1 id="phase-3-live-handover-verification-on-ubuntu">Phase 3: live handover, verification on Ubuntu</h1>
 <p>Defender workspace → <strong>Verify image</strong> → upload <code>received_photo.png</code></p>
 <table>
 <thead>
@@ -710,8 +704,8 @@ pre { font-size: 20px; }
 section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
-<p><span class="phase">PHASE 4</span></p>
-<h1 id="why-the-ids-differ-between-machines">Why the IDs differ between machines</h1>
+<p><span class="phase">PHASE 3</span></p>
+<h1 id="phase-3-why-the-ids-differ-between-machines">Phase 3: why the IDs differ between machines</h1>
 <ul>
 <li>Kali and Ubuntu have <strong>separate databases</strong></li>
 <li>The target's ID on Kali means nothing to Ubuntu</li>
@@ -744,8 +738,8 @@ pre { font-size: 20px; }
 section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
-<p><span class="phase">PHASE 5</span></p>
-<h1 id="limit-case-1-a-metadata-only-edit">Limit case 1: a metadata-only edit</h1>
+<p><span class="phase">PHASE 4</span></p>
+<h1 id="phase-4-limit-case-a-metadata-only-edit">Phase 4: limit case, a metadata-only edit</h1>
 <p>Attacker (Kali) → <strong>Metadata manipulation</strong> → <em>Change metadata fields</em> → Artist: <code>Someone Else</code> → run → download as <code>artist.jpg</code></p>
 <p>Defender (Ubuntu) → verify <code>artist.jpg</code> against the reference:</p>
 <ul>
@@ -779,8 +773,8 @@ pre { font-size: 20px; }
 section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
-<p><span class="phase">PHASE 5</span></p>
-<h1 id="limit-case-2-a-tampered-reference">Limit case 2: a tampered reference</h1>
+<p><span class="phase">PHASE 4</span></p>
+<h1 id="phase-4-limit-case-a-tampered-reference">Phase 4: limit case, a tampered reference</h1>
 <p>Stop the Ubuntu backend. In the repository root, change one signed value in the database, as an attacker with write access to the file but <strong>not</strong> the key would:</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">backend/.venv/bin/python - &lt;&lt;<span class="hljs-string">&#x27;EOF&#x27;</span>
 import sqlite3
@@ -822,7 +816,7 @@ pre { font-size: 20px; }
 section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
-<p><span class="phase">PHASE 6</span></p>
+<p><span class="phase">PHASE 5</span></p>
 <h1 id="reports-and-close">Reports and close</h1>
 <p><strong>On Ubuntu (defender):</strong></p>
 <ul>
@@ -860,7 +854,7 @@ pre { font-size: 20px; }
 section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
-<p><span class="phase">PHASE 6</span></p>
+<p><span class="phase">PHASE 5</span></p>
 <h1 id="close-what-the-evaluation-shows">Close: what the evaluation shows</h1>
 <ul>
 <li><strong>618 of 618</strong> modified files detected when the expected original was known</li>
@@ -1021,20 +1015,21 @@ section.tight table { font-size: 20px; }
 <script>!function(){"use strict";const t={h1:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:()=>HTMLSpanElement},pre:{proto:()=>HTMLElement,style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},e="data-marp-auto-scaling-wrapper",i="data-marp-auto-scaling-svg",n="data-marp-auto-scaling-container";class s extends HTMLElement{container;containerSize;containerObserver;svg;svgComputedStyle;svgPreserveAspectRatio="xMinYMid meet";wrapper;wrapperSize;wrapperObserver;constructor(){super();const t=t=>([e])=>{const{width:i,height:n}=e.contentRect;this[t]={width:i,height:n},this.updateSVGRect()};this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(t("containerSize")),this.wrapperObserver=new ResizeObserver((...e)=>{t("wrapperSize")(...e),this.flushSvgDisplay()})}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){this.shadowRoot.innerHTML=`\n<style>\n  svg[${i}] { display: block; width: 100%; height: auto; vertical-align: top; }\n  span[${n}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }\n</style>\n<div ${e}>\n  <svg part="svg" ${i}>\n    <foreignObject><span ${n}><slot></slot></span></foreignObject>\n  </svg>\n</div>\n    `.split(/\n\s*/).join(""),this.wrapper=this.shadowRoot.querySelector(`div[${e}]`)??void 0;const t=this.svg;this.svg=this.wrapper?.querySelector(`svg[${i}]`)??void 0,this.svg!==t&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=this.svg?.querySelector(`span[${n}]`)??void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:t}=this;t&&(t.style.display="inline",requestAnimationFrame(()=>{t.style.display=""}))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(t){const e=()=>{const i=(()=>{const e=t.getPropertyValue("--preserve-aspect-ratio");if(e)return e.trim();return`x${(({textAlign:t,direction:e})=>{if(t.endsWith("left"))return"Min";if(t.endsWith("right"))return"Max";if("start"===t||"end"===t){let i="rtl"===e;return"end"===t&&(i=!i),i?"Max":"Min"}return"Mid"})(t)}YMid meet`})();i!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=i,this.updateSVGRect()),t===this.svgComputedStyle&&requestAnimationFrame(e)};e()}updateSVGRect(){let t=Math.ceil(this.containerSize?.width??0);const e=Math.ceil(this.containerSize?.height??0);void 0!==this.dataset.downscaleOnly&&(t=Math.max(t,this.wrapperSize?.width??0));const i=this.svg?.querySelector(":scope > foreignObject");if(i?.setAttribute("width",`${t}`),i?.setAttribute("height",`${e}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${t} ${e}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=t<=0||e<=0?"0":""),this.container){const t=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=t.startsWith("xmid")||t.startsWith("xmax")?"auto":"0",this.container.style.marginRight=t.startsWith("xmi")?"auto":"0"}}}const r=(t,{attrs:e={},style:i})=>class extends t{constructor(...t){super(...t);for(const[t,i]of Object.entries(e))this.hasAttribute(t)||this.setAttribute(t,i);this._shadow()}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_shadow(){if(!this.shadowRoot)try{this.attachShadow({mode:"open"})}catch(t){if(!(t instanceof Error&&"NotSupportedError"===t.name))throw t}return this.shadowRoot}_update(){const t=this._shadow();if(t){const e=i?`<style>:host { ${i} }</style>`:"";let n="<slot></slot>";const{autoScaling:s}=this.dataset;if(void 0!==s){n=`<marp-auto-scaling exportparts="svg:auto-scaling" ${"downscale-only"===s?"data-downscale-only":""}>${n}</marp-auto-scaling>`}t.innerHTML=e+n}}};let o;const a=()=>o??(o=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is"),o),l=Symbol();let c;const d="marpitSVGPolyfill:setZoomFactor,",h=Symbol(),g=Symbol();const p=()=>{const t="Apple Computer, Inc."===navigator.vendor,e=t?[v]:[],i={then:e=>(t?(async()=>{if(void 0===c){const t=document.createElement("canvas");t.width=10,t.height=10;const e=t.getContext("2d"),i=new Image(10,10),n=new Promise(t=>{i.addEventListener("load",()=>t())});i.crossOrigin="anonymous",i.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await n,e.drawImage(i,0,0),c=e.getImageData(5,5,1,1).data[3]<128}return c})().then(t=>{null==e||e(t?[v]:[])}):null==e||e([]),i)};return Object.assign(e,i)};let m,u;function v(t){const e="object"==typeof t&&t.target||document,i="object"==typeof t?t.zoom:t;window[g]||(Object.defineProperty(window,g,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",({data:t,origin:e})=>{if(e===window.origin)try{if(t&&"string"==typeof t&&t.startsWith(d)){const[,e]=t.split(","),i=Number.parseFloat(e);Number.isNaN(i)||(u=i)}}catch(t){console.error(t)}}));let n=!1;Array.from(e.querySelectorAll("svg[data-marpit-svg]"),t=>{var e,s,r,o;t.style.transform||(t.style.transform="translateZ(0)");const a=i||u||t.currentScale||1;m!==a&&(m=a,n=a);const l=t.getBoundingClientRect(),{length:c}=t.children;for(let i=0;i<c;i+=1){const n=t.children[i];if(n.getScreenCTM){const t=n.getScreenCTM();if(t){const i=null!==(s=null===(e=n.x)||void 0===e?void 0:e.baseVal.value)&&void 0!==s?s:0,c=null!==(o=null===(r=n.y)||void 0===r?void 0:r.baseVal.value)&&void 0!==o?o:0,d=n.children.length;for(let e=0;e<d;e+=1){const s=n.children[e];if("SECTION"===s.tagName){const{style:e}=s;e.transformOrigin||(e.transformOrigin=`${-i}px ${-c}px`),e.transform=`scale(${a}) matrix(${t.a}, ${t.b}, ${t.c}, ${t.d}, ${t.e-l.left}, ${t.f-l.top}) translateZ(0.0001px)`;break}}}}}}),!1!==n&&Array.from(e.querySelectorAll("iframe"),({contentWindow:t})=>{null==t||t.postMessage(`${d}${n}`,"null"===window.origin?"*":window.origin)})}function w({once:t=!1,target:e=document}={}){const i=function(t=document){if(t[h])return t[h];let e=!0;const i=()=>{e=!1,delete t[h]};Object.defineProperty(t,h,{configurable:!0,value:i});let n=[],s=!1;(async()=>{try{n=await p()}finally{s=!0}})();const r=()=>{for(const e of n)e({target:t});s&&0===n.length||e&&window.requestAnimationFrame(r)};return r(),i}(e);return t?(i(),()=>{}):i}m=1,u=void 0;const b=Symbol(),y=(e=document)=>{if("undefined"==typeof window)throw new Error("Marp Core's browser script is valid only in browser context.");if(((e=document)=>{const i=window[l];i||customElements.define("marp-auto-scaling",s);for(const n of Object.keys(t)){const s=`marp-${n}`,o=t[n].proto();a()&&o!==HTMLElement?i||customElements.define(s,r(o,{style:t[n].style}),{extends:n}):(i||customElements.define(s,r(HTMLElement,t[n])),e.querySelectorAll(`${n}[is="${s}"]`).forEach(t=>{t.outerHTML=t.outerHTML.replace(new RegExp(`^<${n}`,"i"),`<${s}`).replace(new RegExp(`</${n}>$`,"i"),`</${s}>`)}))}window[l]=!0})(e),e[b])return e[b];const i=w({target:e}),n=()=>{i(),delete e[b]},o=Object.assign(n,{cleanup:n,update:()=>y(e)});return Object.defineProperty(e,b,{configurable:!0,value:o}),o},f=document.currentScript;y(f?f.getRootNode():document)}();
 </script></foreignObject></svg></div><div class="bespoke-marp-note" data-index="0" tabindex="0"><p>Speaker notes: Welcome. This session shows the attacker and the defender on two separate computers.
 The attacker tampers with a copy of an image on a Kali machine. The defender checks the file on an
-Ubuntu machine, which holds the only trusted reference. The two machines share only the tampered file.</p></div><div class="bespoke-marp-note" data-index="1" tabindex="0"><p>Speaker notes: Only phases 2 to 6 happen in front of the audience. Phase 1 is the groundwork, and
-it is the reason the live part can run without surprises. The next slides explain Phase 1 in detail.</p></div><div class="bespoke-marp-note" data-index="2" tabindex="0"><p>Speaker notes: The key message is separation. Each machine is complete and independent. The attacker
-never receives the defender's key or database. The file on the USB stick is the only thing that moves.</p></div><div class="bespoke-marp-note" data-index="3" tabindex="0"><p>Speaker notes: Phase 1 is about proving each computer works alone. We do not need the other machine
-to check that Kali works. If the tests fail, stop and fix that machine first.</p></div><div class="bespoke-marp-note" data-index="4" tabindex="0"><p>Speaker notes: The only difference on Kali is the Python version. If python3.12 is missing, install it
-with uv or the package manager. Then the same two commands apply.</p></div><div class="bespoke-marp-note" data-index="5" tabindex="0"><p>Speaker notes: Run these on Ubuntu, in order. setup.sh is the one-time installer. test.sh runs the
-backend test suite, the frontend type check, the frontend unit tests and a production build.</p></div><div class="bespoke-marp-note" data-index="6" tabindex="0"><p>Speaker notes: The original is the protected image. The attacker has a copy, as in real life, because
-the protected image is usually public. Registering it is what makes it a trusted reference.</p></div><div class="bespoke-marp-note" data-index="7" tabindex="0"><p>Speaker notes: Say to the audience: &quot;Both machines were checked before we started. Each one works alone,
-so the live part only tests the idea, not the setup.&quot;</p></div><div class="bespoke-marp-note" data-index="8" tabindex="0"><p>Speaker notes: Be open about this. It is a setup step, not a weakness in the demo. After the seeding,
-the attacker instance is restarted with only the attacker token, so it cannot register anything.</p></div><div class="bespoke-marp-note" data-index="9" tabindex="0"><p>Speaker notes: Do not run reset_dev_data.sh or run_demo.sh between these steps. Both wipe the data
-directory, which would remove the seeded target.</p></div><div class="bespoke-marp-note" data-index="10" tabindex="0"><p>Speaker notes: Show the 403 on screen, or from the terminal with the attacker token. This is the
-separation being enforced by the server, not just by the interface.</p></div><div class="bespoke-marp-note" data-index="11" tabindex="0"><p>Speaker notes: Use a long random value for the token. The example is only a placeholder. Entering the
+Ubuntu machine, which holds the only trusted reference. The two machines share only the tampered file.</p></div><div class="bespoke-marp-note" data-index="1" tabindex="0"><p>Speaker notes: Phase 1 is the attacker, so it comes first. The attack must exist before the defender
+can check it. Phase 2 prepares the defender. Preparation of both machines is groundwork; the audience
+sees phases 1 to 5.</p></div><div class="bespoke-marp-note" data-index="2" tabindex="0"><p>Speaker notes: The key message is separation. Each machine is complete and independent. The attacker
+never receives the defender's key or database. The file on the USB stick is the only thing that moves.</p></div><div class="bespoke-marp-note" data-index="3" tabindex="0"><p>Speaker notes: Phase 1 is the attacking side. Everything the defender later verifies comes from here.
+Phase 2 prepares Ubuntu. The live handover is Phase 3.</p></div><div class="bespoke-marp-note" data-index="4" tabindex="0"><p>Speaker notes: The only difference on Kali is the Python version. If python3.12 is missing, install it
+with uv or the package manager. Then the same two commands apply.</p></div><div class="bespoke-marp-note" data-index="5" tabindex="0"><p>Speaker notes: The original is the protected image. The attacker has a copy, as in real life, because
+the protected image is usually public. Registering it is what makes it a trusted reference.</p></div><div class="bespoke-marp-note" data-index="6" tabindex="0"><p>Speaker notes: Be open about this. It is a setup step, not a weakness in the demo. After the seeding,
+the attacker instance is restarted with only the attacker token, so it cannot register anything.</p></div><div class="bespoke-marp-note" data-index="7" tabindex="0"><p>Speaker notes: Do not run reset_dev_data.sh or run_demo.sh between these steps. Both wipe the data
+directory, which would remove the seeded target.</p></div><div class="bespoke-marp-note" data-index="8" tabindex="0"><p>Speaker notes: Show the 403 on screen, or from the terminal with the attacker token. This is the
+separation being enforced by the server, not just by the interface.</p></div><div class="bespoke-marp-note" data-index="9" tabindex="0"><p>Speaker notes: This is the attacker's work. The file on the USB stick is what a real attacker would
+hand over to a recipient. Nothing else crosses between the machines.</p></div><div class="bespoke-marp-note" data-index="10" tabindex="0"><p>Speaker notes: Run these on Ubuntu, in order. setup.sh is the one-time installer. test.sh runs the
+backend test suite, the frontend type check, the frontend unit tests and a production build.</p></div><div class="bespoke-marp-note" data-index="11" tabindex="0"><p>Speaker notes: Use a long random value for the token. The example is only a placeholder. Entering the
 token in Settings is what makes the browser act as the defender.</p></div><div class="bespoke-marp-note" data-index="12" tabindex="0"><p>Speaker notes: The key is the trust anchor. Without it, references signed by it cannot be verified.
-Mention that the backup is kept off this machine in a real deployment.</p></div><div class="bespoke-marp-note" data-index="13" tabindex="0"><p>Speaker notes: This is the attacker's work. The file on the USB stick is what a real attacker would
-hand over to a recipient. Nothing else crosses between the machines.</p></div><div class="bespoke-marp-note" data-index="14" tabindex="0"><p>Speaker notes: Say: &quot;The defender does not know how the file was made. Once the expected image is
+Mention that the backup is kept off this machine in a real deployment.</p></div><div class="bespoke-marp-note" data-index="13" tabindex="0"><p>Speaker notes: Say to the audience: &quot;Both machines were checked before we started. Each one works alone,
+so the live part only tests the idea, not the setup.&quot;</p></div><div class="bespoke-marp-note" data-index="14" tabindex="0"><p>Speaker notes: Say: &quot;The defender does not know how the file was made. Once the expected image is
 named, the hash decides.&quot; Point out the difference image: the rectangle is highlighted.</p></div><div class="bespoke-marp-note" data-index="15" tabindex="0"><p>Speaker notes: This is the question someone will ask. Answer: the defender cannot link the file to
 Kali's database, and does not need to. It checks against its own trusted reference.</p></div><div class="bespoke-marp-note" data-index="16" tabindex="0"><p>Speaker notes: Say: &quot;The pixels are identical, and the hash still detects the change. That is a
 limitation of hashing, and it is a deliberate choice: any change is a change.&quot; Refer to limitation L4.</p></div><div class="bespoke-marp-note" data-index="17" tabindex="0"><p>Speaker notes: The genuine file cannot be confirmed against a broken reference. This shows why the

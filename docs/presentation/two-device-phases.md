@@ -19,12 +19,13 @@ style: |
   section.tight { font-size: 24px; }
   section.tight table { font-size: 20px; }
 ---
+
 <!-- _paginate: false -->
 
 # Image Integrity: two-device demonstration
 ## Offensive on Kali, defensive on Ubuntu
 
-Six phases, from preparation to the closing report
+Five phases, offensive first, ending with the closing report
 
 <span class="small">Companion runbook: docs/TWO_DEVICE_DEMO.md · github.com/Shemsanofly/Image-Integrity</span>
 
@@ -33,25 +34,27 @@ Speaker notes: Welcome. This session shows the attacker and the defender on two 
 The attacker tampers with a copy of an image on a Kali machine. The defender checks the file on an
 Ubuntu machine, which holds the only trusted reference. The two machines share only the tampered file.
 -->
+
 ---
 
 # Agenda and timing
 
 | Phase | Machine | What the audience sees | Time |
 |---|---|---|---|
-| 1. Preparation | Kali, then Ubuntu | How each machine is made ready (done before the audience) | 0 min on stage |
-| 2. Offensive build | Kali | The target is seeded, then the attacker is locked to attack-only | 2 min |
-| 3. Defensive build | Ubuntu | The trusted reference is registered and signed | 2 min |
-| 4. Live handover | Kali to Ubuntu | Attack on a copy, file carried across, verified | 8 min |
-| 5. Limit cases | Kali to Ubuntu | Metadata-only edit; a tampered reference | 5 min |
-| 6. Reports and close | Ubuntu and Kali | Reports, limitations, evaluation numbers | 3 min |
+| 1. Offensive | Kali | Target seeded, attacker locked, attack run on a copy, file copied | 8 min |
+| 2. Defensive | Ubuntu | Trusted reference registered and signed | 4 min |
+| 3. Live handover | Kali to Ubuntu | File carried across and verified: UNKNOWN, MODIFIED, AUTHENTIC | 5 min |
+| 4. Limit cases | Kali to Ubuntu | Metadata-only edit; a tampered reference | 5 min |
+| 5. Reports and close | Ubuntu and Kali | Reports, limitations, evaluation numbers | 3 min |
 
-<span class="small">Total on stage: about 20 minutes. Phase 1 is prepared in advance.</span>
+<span class="small">Total on stage: about 25 minutes. Machine preparation is done before the audience arrives.</span>
 
 <!--
-Speaker notes: Only phases 2 to 6 happen in front of the audience. Phase 1 is the groundwork, and
-it is the reason the live part can run without surprises. The next slides explain Phase 1 in detail.
+Speaker notes: Phase 1 is the attacker, so it comes first. The attack must exist before the defender
+can check it. Phase 2 prepares the defender. Preparation of both machines is groundwork; the audience
+sees phases 1 to 5.
 -->
+
 ---
 
 # How the work is divided
@@ -71,29 +74,31 @@ it is the reason the live part can run without surprises. The next slides explai
 Speaker notes: The key message is separation. Each machine is complete and independent. The attacker
 never receives the defender's key or database. The file on the USB stick is the only thing that moves.
 -->
+
 ---
 
 <span class="phase">PHASE 1</span>
 
-# Preparation: what it is
+# Phase 1: the offensive side first
 
-Making **each machine ready on its own**, before the audience arrives.
+Kali builds the attack before the defender sees anything.
 
-- Install the project and its dependencies on both computers
-- Run the automated tests on both computers
-- Copy the two sample files to a USB stick
+- Prepare Kali and test it
+- Seed the target once, then lock the role to attack-only
+- Run a controlled tampering on a copy, and copy the tampered file
 
-**Why it matters:** if a machine fails here, we know before the session, not on stage.
+**Why first:** the defender must check a real file, not one we describe in advance.
 
 <!--
-Speaker notes: Phase 1 is about proving each computer works alone. We do not need the other machine
-to check that Kali works. If the tests fail, stop and fix that machine first.
+Speaker notes: Phase 1 is the attacking side. Everything the defender later verifies comes from here.
+Phase 2 prepares Ubuntu. The live handover is Phase 3.
 -->
+
 ---
 
 <span class="phase">PHASE 1</span>
 
-# Phase 1: Kali (attacker)
+# Phase 1: Kali (attacker), preparation
 
 ```bash
 git clone <repository-url> Image-Integrity
@@ -110,29 +115,7 @@ PYTHON=python3.12 ./scripts/setup.sh
 Speaker notes: The only difference on Kali is the Python version. If python3.12 is missing, install it
 with uv or the package manager. Then the same two commands apply.
 -->
----
 
-<span class="phase">PHASE 1</span>
-
-# Phase 1: Ubuntu (defender)
-
-```bash
-git clone <repository-url> Image-Integrity
-cd Image-Integrity
-git checkout claude/busy-gates-s5i7wa
-./scripts/setup.sh
-./scripts/test.sh
-```
-
-- Needs Python 3.12, Node.js 20 or newer, and git
-- Optional, for metadata attacks on WebP and TIFF: `sudo apt install -y libimage-exiftool-perl`
-
-<span class="small">`setup.sh` creates the Python environment and installs the frontend packages.</span>
-
-<!--
-Speaker notes: Run these on Ubuntu, in order. setup.sh is the one-time installer. test.sh runs the
-backend test suite, the frontend type check, the frontend unit tests and a production build.
--->
 ---
 
 <span class="phase">PHASE 1</span>
@@ -150,30 +133,12 @@ backend test suite, the frontend type check, the frontend unit tests and a produ
 Speaker notes: The original is the protected image. The attacker has a copy, as in real life, because
 the protected image is usually public. Registering it is what makes it a trusted reference.
 -->
+
 ---
 
 <span class="phase">PHASE 1</span>
 
-# Phase 1: checkpoint and what to say
-
-**Done when:** `./scripts/test.sh` passes on both computers.
-
-| Check | Ubuntu | Kali |
-|---|---|---|
-| Tests pass | yes | yes |
-| Sample files on USB | yes | yes |
-
-**If a test fails:** stop, fix that machine, run the tests again. Do not start Phase 2 on a broken machine.
-
-<!--
-Speaker notes: Say to the audience: "Both machines were checked before we started. Each one works alone,
-so the live part only tests the idea, not the setup."
--->
----
-
-<span class="phase">PHASE 2</span>
-
-# Offensive build (Kali): why the target is seeded first
+# Phase 1: why the target is seeded first
 
 - Attacks need the target **inside the attacker's own database**
 - Only the defender can **register** images, and the attacker role cannot do that
@@ -185,11 +150,12 @@ so the live part only tests the idea, not the setup."
 Speaker notes: Be open about this. It is a setup step, not a weakness in the demo. After the seeding,
 the attacker instance is restarted with only the attacker token, so it cannot register anything.
 -->
+
 ---
 
-<span class="phase">PHASE 2</span>
+<span class="phase">PHASE 1</span>
 
-# Phase 2: seed, then lock
+# Phase 1: seed, then lock
 
 **3a. Seed the target** (no tokens yet):
 
@@ -212,11 +178,12 @@ Enter the attacker token in Settings.
 Speaker notes: Do not run reset_dev_data.sh or run_demo.sh between these steps. Both wipe the data
 directory, which would remove the seeded target.
 -->
+
 ---
 
-<span class="phase">PHASE 2</span>
+<span class="phase">PHASE 1</span>
 
-# Phase 2: checkpoint
+# Phase 1: checkpoint
 
 | Check | Expected |
 |---|---|
@@ -230,11 +197,56 @@ directory, which would remove the seeded target.
 Speaker notes: Show the 403 on screen, or from the terminal with the attacker token. This is the
 separation being enforced by the server, not just by the interface.
 -->
+
 ---
 
-<span class="phase">PHASE 3</span>
+<span class="phase">PHASE 1</span>
 
-# Defensive build (Ubuntu)
+# Phase 1: run the attack, copy the file
+
+Attacker workspace → **Attack lab** → **Pixel manipulation**
+
+1. *Add rectangle*: x 60, y 60, width 50, height 40
+2. *Run attack on a copy*. Expected: **Success**, output is a different file
+3. *Download tampered file* → save as `received_photo.png`
+4. Copy the file to the USB stick
+
+<span class="small">The original is never touched. The attack works on an in-memory copy.</span>
+
+<!--
+Speaker notes: This is the attacker's work. The file on the USB stick is what a real attacker would
+hand over to a recipient. Nothing else crosses between the machines.
+-->
+
+---
+
+<span class="phase">PHASE 2</span>
+
+# Phase 2: Ubuntu (defender), preparation
+
+```bash
+git clone <repository-url> Image-Integrity
+cd Image-Integrity
+git checkout claude/busy-gates-s5i7wa
+./scripts/setup.sh
+./scripts/test.sh
+```
+
+- Needs Python 3.12, Node.js 20 or newer, and git
+- Optional, for metadata attacks on WebP and TIFF: `sudo apt install -y libimage-exiftool-perl`
+
+<span class="small">`setup.sh` creates the Python environment and installs the frontend packages.</span>
+
+<!--
+Speaker notes: Run these on Ubuntu, in order. setup.sh is the one-time installer. test.sh runs the
+backend test suite, the frontend type check, the frontend unit tests and a production build.
+-->
+
+---
+
+<span class="phase">PHASE 2</span>
+
+# Phase 2: start the defender and register the reference
 
 Start the defender instance with its role token:
 
@@ -251,11 +263,12 @@ Then: **Register image** → `original.jpg` → **Register as trusted reference*
 Speaker notes: Use a long random value for the token. The example is only a placeholder. Entering the
 token in Settings is what makes the browser act as the defender.
 -->
+
 ---
 
-<span class="phase">PHASE 3</span>
+<span class="phase">PHASE 2</span>
 
-# Phase 3: check the trust anchor
+# Phase 2: check the trust anchor
 
 - **Trusted references** → the image → **Check reference signature**
 - Expected: **Trusted**
@@ -273,30 +286,32 @@ chmod 600 ~/image-integrity-key-backup.pem
 Speaker notes: The key is the trust anchor. Without it, references signed by it cannot be verified.
 Mention that the backup is kept off this machine in a real deployment.
 -->
+
 ---
 
-<span class="phase">PHASE 4</span>
+<span class="phase">PHASE 2</span>
 
-# Live handover: the attack on Kali
+# Before the handover: checkpoint
 
-Attacker workspace → **Attack lab** → **Pixel manipulation**
+**Done when:** `./scripts/test.sh` passes on both computers.
 
-1. *Add rectangle*: x 60, y 60, width 50, height 40
-2. *Run attack on a copy*. Expected: **Success**, output is a different file
-3. *Download tampered file* → save as `received_photo.png`
-4. Copy the file to the USB stick
+| Check | Ubuntu | Kali |
+|---|---|---|
+| Tests pass | yes | yes |
+| Sample files on USB | yes | yes |
 
-<span class="small">The original is never touched. The attack works on an in-memory copy.</span>
+**If a test fails:** stop, fix that machine, run the tests again. Do not start Phase 2 on a broken machine.
 
 <!--
-Speaker notes: This is the attacker's work. The file on the USB stick is what a real attacker would
-hand over to a recipient. Nothing else crosses between the machines.
+Speaker notes: Say to the audience: "Both machines were checked before we started. Each one works alone,
+so the live part only tests the idea, not the setup."
 -->
+
 ---
 
-<span class="phase">PHASE 4</span>
+<span class="phase">PHASE 3</span>
 
-# Live handover: verification on Ubuntu
+# Phase 3: live handover, verification on Ubuntu
 
 Defender workspace → **Verify image** → upload `received_photo.png`
 
@@ -311,11 +326,12 @@ Defender workspace → **Verify image** → upload `received_photo.png`
 Speaker notes: Say: "The defender does not know how the file was made. Once the expected image is
 named, the hash decides." Point out the difference image: the rectangle is highlighted.
 -->
+
 ---
 
-<span class="phase">PHASE 4</span>
+<span class="phase">PHASE 3</span>
 
-# Why the IDs differ between machines
+# Phase 3: why the IDs differ between machines
 
 - Kali and Ubuntu have **separate databases**
 - The target's ID on Kali means nothing to Ubuntu
@@ -327,11 +343,12 @@ named, the hash decides." Point out the difference image: the rectangle is highl
 Speaker notes: This is the question someone will ask. Answer: the defender cannot link the file to
 Kali's database, and does not need to. It checks against its own trusted reference.
 -->
+
 ---
 
-<span class="phase">PHASE 5</span>
+<span class="phase">PHASE 4</span>
 
-# Limit case 1: a metadata-only edit
+# Phase 4: limit case, a metadata-only edit
 
 Attacker (Kali) → **Metadata manipulation** → *Change metadata fields* → Artist: `Someone Else` → run → download as `artist.jpg`
 
@@ -345,11 +362,12 @@ Defender (Ubuntu) → verify `artist.jpg` against the reference:
 Speaker notes: Say: "The pixels are identical, and the hash still detects the change. That is a
 limitation of hashing, and it is a deliberate choice: any change is a change." Refer to limitation L4.
 -->
+
 ---
 
-<span class="phase">PHASE 5</span>
+<span class="phase">PHASE 4</span>
 
-# Limit case 2: a tampered reference
+# Phase 4: limit case, a tampered reference
 
 Stop the Ubuntu backend. In the repository root, change one signed value in the database, as an attacker with write access to the file but **not** the key would:
 
@@ -374,9 +392,10 @@ Speaker notes: The genuine file cannot be confirmed against a broken reference. 
 signature matters. The attacker changed the database but could not sign the change.
 The width 480 is the width of original.jpg. Check it before the session.
 -->
+
 ---
 
-<span class="phase">PHASE 6</span>
+<span class="phase">PHASE 5</span>
 
 # Reports and close
 
@@ -395,9 +414,10 @@ The width 480 is the width of original.jpg. Check it before the session.
 Speaker notes: Show one HTML report on screen. Then move to the close. The reports are self-contained
 evidence that can be printed or filed.
 -->
+
 ---
 
-<span class="phase">PHASE 6</span>
+<span class="phase">PHASE 5</span>
 
 # Close: what the evaluation shows
 
@@ -412,6 +432,7 @@ evidence that can be printed or filed.
 Speaker notes: End on the honest boundaries. "AUTHENTIC" means byte-identical to a signed registered
 file, nothing more. Pause here for questions.
 -->
+
 ---
 
 <section class="tight">
@@ -436,6 +457,7 @@ file, nothing more. Pause here for questions.
 <!--
 Speaker notes: Keep this slide for reference. Do not present it live unless something goes wrong.
 -->
+
 ---
 
 # Fallback plan
@@ -450,6 +472,7 @@ If something fails on stage:
 Speaker notes: Decide before the session which fallback to use. Prefer the screenshots if the network
 or a server is the problem. Use the automated test if only the browser is misbehaving.
 -->
+
 ---
 
 # Questions and where to look
