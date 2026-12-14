@@ -19,7 +19,6 @@ style: |
   section.tight { font-size: 24px; }
   section.tight table { font-size: 20px; }
 ---
-
 <!-- _paginate: false -->
 
 # Image Integrity: two-device demonstration
@@ -34,16 +33,15 @@ Speaker notes: Welcome. This session shows the attacker and the defender on two 
 The attacker tampers with a copy of an image on a Kali machine. The defender checks the file on an
 Ubuntu machine, which holds the only trusted reference. The two machines share only the tampered file.
 -->
-
 ---
 
 # Agenda and timing
 
 | Phase | Machine | What the audience sees | Time |
 |---|---|---|---|
-| 1. Preparation | Both | How each machine is made ready (done before the audience) | 0 min on stage |
-| 2. Defender set-up | Ubuntu | The trusted reference is registered and signed | 2 min |
-| 3. Attacker set-up | Kali | The target is seeded, then the attacker is locked to attack-only | 2 min |
+| 1. Preparation | Kali, then Ubuntu | How each machine is made ready (done before the audience) | 0 min on stage |
+| 2. Offensive build | Kali | The target is seeded, then the attacker is locked to attack-only | 2 min |
+| 3. Defensive build | Ubuntu | The trusted reference is registered and signed | 2 min |
 | 4. Live handover | Kali to Ubuntu | Attack on a copy, file carried across, verified | 8 min |
 | 5. Limit cases | Kali to Ubuntu | Metadata-only edit; a tampered reference | 5 min |
 | 6. Reports and close | Ubuntu and Kali | Reports, limitations, evaluation numbers | 3 min |
@@ -54,7 +52,6 @@ Ubuntu machine, which holds the only trusted reference. The two machines share o
 Speaker notes: Only phases 2 to 6 happen in front of the audience. Phase 1 is the groundwork, and
 it is the reason the live part can run without surprises. The next slides explain Phase 1 in detail.
 -->
-
 ---
 
 # How the work is divided
@@ -74,7 +71,6 @@ it is the reason the live part can run without surprises. The next slides explai
 Speaker notes: The key message is separation. Each machine is complete and independent. The attacker
 never receives the defender's key or database. The file on the USB stick is the only thing that moves.
 -->
-
 ---
 
 <span class="phase">PHASE 1</span>
@@ -93,7 +89,27 @@ Making **each machine ready on its own**, before the audience arrives.
 Speaker notes: Phase 1 is about proving each computer works alone. We do not need the other machine
 to check that Kali works. If the tests fail, stop and fix that machine first.
 -->
+---
 
+<span class="phase">PHASE 1</span>
+
+# Phase 1: Kali (attacker)
+
+```bash
+git clone <repository-url> Image-Integrity
+cd Image-Integrity
+git checkout claude/busy-gates-s5i7wa
+PYTHON=python3.12 ./scripts/setup.sh
+./scripts/test.sh
+```
+
+- Kali's default Python may not be 3.12. Install it first, for example `uv python install 3.12`, then set `PYTHON` to its path
+- Optional ExifTool: `sudo apt install -y libimage-exiftool-perl`
+
+<!--
+Speaker notes: The only difference on Kali is the Python version. If python3.12 is missing, install it
+with uv or the package manager. Then the same two commands apply.
+-->
 ---
 
 <span class="phase">PHASE 1</span>
@@ -117,29 +133,6 @@ git checkout claude/busy-gates-s5i7wa
 Speaker notes: Run these on Ubuntu, in order. setup.sh is the one-time installer. test.sh runs the
 backend test suite, the frontend type check, the frontend unit tests and a production build.
 -->
-
----
-
-<span class="phase">PHASE 1</span>
-
-# Phase 1: Kali (attacker)
-
-```bash
-git clone <repository-url> Image-Integrity
-cd Image-Integrity
-git checkout claude/busy-gates-s5i7wa
-PYTHON=python3.12 ./scripts/setup.sh
-./scripts/test.sh
-```
-
-- Kali's default Python may not be 3.12. Install it first, for example `uv python install 3.12`, then set `PYTHON` to its path
-- Optional ExifTool: `sudo apt install -y libimage-exiftool-perl`
-
-<!--
-Speaker notes: The only difference on Kali is the Python version. If python3.12 is missing, install it
-with uv or the package manager. Then the same two commands apply.
--->
-
 ---
 
 <span class="phase">PHASE 1</span>
@@ -157,7 +150,6 @@ with uv or the package manager. Then the same two commands apply.
 Speaker notes: The original is the protected image. The attacker has a copy, as in real life, because
 the protected image is usually public. Registering it is what makes it a trusted reference.
 -->
-
 ---
 
 <span class="phase">PHASE 1</span>
@@ -177,57 +169,11 @@ the protected image is usually public. Registering it is what makes it a trusted
 Speaker notes: Say to the audience: "Both machines were checked before we started. Each one works alone,
 so the live part only tests the idea, not the setup."
 -->
-
 ---
 
 <span class="phase">PHASE 2</span>
 
-# Defender set-up (Ubuntu)
-
-Start the defender instance with its role token:
-
-```bash
-IIS_DEFENDER_TOKEN='blue-<random>' ./scripts/run_backend.sh
-./scripts/run_frontend.sh   # second terminal
-```
-
-In the browser at `http://127.0.0.1:5173`: **Settings** → enter the defender token → save.
-
-Then: **Register image** → `original.jpg` → **Register as trusted reference**.
-
-<!--
-Speaker notes: Use a long random value for the token. The example is only a placeholder. Entering the
-token in Settings is what makes the browser act as the defender.
--->
-
----
-
-<span class="phase">PHASE 2</span>
-
-# Phase 2: check the trust anchor
-
-- **Trusted references** → the image → **Check reference signature**
-- Expected: **Trusted**
-
-Back up the signing key now:
-
-```bash
-cp backend/keys/reference_signing_key.pem ~/image-integrity-key-backup.pem
-chmod 600 ~/image-integrity-key-backup.pem
-```
-
-**Checkpoint:** the reference is trusted, and the defender menu has no attack functions.
-
-<!--
-Speaker notes: The key is the trust anchor. Without it, references signed by it cannot be verified.
-Mention that the backup is kept off this machine in a real deployment.
--->
-
----
-
-<span class="phase">PHASE 3</span>
-
-# Attacker set-up (Kali): why the target is seeded first
+# Offensive build (Kali): why the target is seeded first
 
 - Attacks need the target **inside the attacker's own database**
 - Only the defender can **register** images, and the attacker role cannot do that
@@ -239,12 +185,11 @@ Mention that the backup is kept off this machine in a real deployment.
 Speaker notes: Be open about this. It is a setup step, not a weakness in the demo. After the seeding,
 the attacker instance is restarted with only the attacker token, so it cannot register anything.
 -->
-
 ---
 
-<span class="phase">PHASE 3</span>
+<span class="phase">PHASE 2</span>
 
-# Phase 3: seed, then lock
+# Phase 2: seed, then lock
 
 **3a. Seed the target** (no tokens yet):
 
@@ -267,12 +212,11 @@ Enter the attacker token in Settings.
 Speaker notes: Do not run reset_dev_data.sh or run_demo.sh between these steps. Both wipe the data
 directory, which would remove the seeded target.
 -->
-
 ---
 
-<span class="phase">PHASE 3</span>
+<span class="phase">PHASE 2</span>
 
-# Phase 3: checkpoint
+# Phase 2: checkpoint
 
 | Check | Expected |
 |---|---|
@@ -286,7 +230,49 @@ directory, which would remove the seeded target.
 Speaker notes: Show the 403 on screen, or from the terminal with the attacker token. This is the
 separation being enforced by the server, not just by the interface.
 -->
+---
 
+<span class="phase">PHASE 3</span>
+
+# Defensive build (Ubuntu)
+
+Start the defender instance with its role token:
+
+```bash
+IIS_DEFENDER_TOKEN='blue-<random>' ./scripts/run_backend.sh
+./scripts/run_frontend.sh   # second terminal
+```
+
+In the browser at `http://127.0.0.1:5173`: **Settings** → enter the defender token → save.
+
+Then: **Register image** → `original.jpg` → **Register as trusted reference**.
+
+<!--
+Speaker notes: Use a long random value for the token. The example is only a placeholder. Entering the
+token in Settings is what makes the browser act as the defender.
+-->
+---
+
+<span class="phase">PHASE 3</span>
+
+# Phase 3: check the trust anchor
+
+- **Trusted references** → the image → **Check reference signature**
+- Expected: **Trusted**
+
+Back up the signing key now:
+
+```bash
+cp backend/keys/reference_signing_key.pem ~/image-integrity-key-backup.pem
+chmod 600 ~/image-integrity-key-backup.pem
+```
+
+**Checkpoint:** the reference is trusted, and the defender menu has no attack functions.
+
+<!--
+Speaker notes: The key is the trust anchor. Without it, references signed by it cannot be verified.
+Mention that the backup is kept off this machine in a real deployment.
+-->
 ---
 
 <span class="phase">PHASE 4</span>
@@ -306,7 +292,6 @@ Attacker workspace → **Attack lab** → **Pixel manipulation**
 Speaker notes: This is the attacker's work. The file on the USB stick is what a real attacker would
 hand over to a recipient. Nothing else crosses between the machines.
 -->
-
 ---
 
 <span class="phase">PHASE 4</span>
@@ -326,7 +311,6 @@ Defender workspace → **Verify image** → upload `received_photo.png`
 Speaker notes: Say: "The defender does not know how the file was made. Once the expected image is
 named, the hash decides." Point out the difference image: the rectangle is highlighted.
 -->
-
 ---
 
 <span class="phase">PHASE 4</span>
@@ -343,7 +327,6 @@ named, the hash decides." Point out the difference image: the rectangle is highl
 Speaker notes: This is the question someone will ask. Answer: the defender cannot link the file to
 Kali's database, and does not need to. It checks against its own trusted reference.
 -->
-
 ---
 
 <span class="phase">PHASE 5</span>
@@ -362,7 +345,6 @@ Defender (Ubuntu) → verify `artist.jpg` against the reference:
 Speaker notes: Say: "The pixels are identical, and the hash still detects the change. That is a
 limitation of hashing, and it is a deliberate choice: any change is a change." Refer to limitation L4.
 -->
-
 ---
 
 <span class="phase">PHASE 5</span>
@@ -392,7 +374,6 @@ Speaker notes: The genuine file cannot be confirmed against a broken reference. 
 signature matters. The attacker changed the database but could not sign the change.
 The width 480 is the width of original.jpg. Check it before the session.
 -->
-
 ---
 
 <span class="phase">PHASE 6</span>
@@ -414,7 +395,6 @@ The width 480 is the width of original.jpg. Check it before the session.
 Speaker notes: Show one HTML report on screen. Then move to the close. The reports are self-contained
 evidence that can be printed or filed.
 -->
-
 ---
 
 <span class="phase">PHASE 6</span>
@@ -432,7 +412,6 @@ evidence that can be printed or filed.
 Speaker notes: End on the honest boundaries. "AUTHENTIC" means byte-identical to a signed registered
 file, nothing more. Pause here for questions.
 -->
-
 ---
 
 <section class="tight">
@@ -457,7 +436,6 @@ file, nothing more. Pause here for questions.
 <!--
 Speaker notes: Keep this slide for reference. Do not present it live unless something goes wrong.
 -->
-
 ---
 
 # Fallback plan
@@ -472,7 +450,6 @@ If something fails on stage:
 Speaker notes: Decide before the session which fallback to use. Prefer the screenshots if the network
 or a server is the problem. Use the automated test if only the browser is misbehaving.
 -->
-
 ---
 
 # Questions and where to look

@@ -22,12 +22,15 @@ the attacker *hands over* a file, and the defender does not know how it was made
 
 | Phase | Where | What is presented | Checkpoint |
 |---|---|---|---|
-| **1. Preparation** | Both | Install, run tests, check each machine works alone | `./scripts/test.sh` passes on each device |
-| **2. Defender set-up** | Ubuntu | Start the defender instance, register the trusted reference, check its signature | Reference status *trusted* |
-| **3. Attacker set-up** | Kali | Seed the target once, restart enforced as attacker-only | Attacker can see the target but cannot register |
-| **4. Live handover** | Kali → Ubuntu | Attack a copy on Kali, carry the file across, verify on Ubuntu | UNKNOWN → MODIFIED → AUTHENTIC → UNKNOWN |
-| **5. Attack and limit cases** | Kali → Ubuntu | Metadata-only edit (pixels identical, still MODIFIED); tampered reference | Reference NOT trusted; REFERENCE_UNTRUSTED |
-| **6. Reports and close** | Ubuntu (and Kali) | HTML and CSV reports, instructor overview, limitations, evaluation numbers | Reports open; slides closed |
+| **1. Preparation** | Kali, then Ubuntu | Install, run tests, check each machine works alone | `./scripts/test.sh` passes on each device |
+| **2. Offensive build** | Kali | Seed the target once, then lock the instance to the attacker role | Attacker sees the target and gets 403 on registration |
+| **3. Defensive build** | Ubuntu | Start the defender instance, register the trusted reference, check its signature | Reference status *trusted* |
+| **4. Live handover** | Kali, then Ubuntu | Attack on a copy on Kali, carry the file across, verify on Ubuntu | UNKNOWN → MODIFIED → AUTHENTIC → UNKNOWN |
+| **5. Attack and limit cases** | Kali, then Ubuntu | Metadata-only edit (pixels identical, still MODIFIED); tampered reference | Reference NOT trusted; REFERENCE_UNTRUSTED |
+| **6. Reports and close** | Kali and Ubuntu | HTML and CSV reports, instructor overview, limitations, evaluation numbers | Reports open; slides closed |
+
+The order follows the offensive side first: the target and the attacker exist before the defender needs them,
+and the presentation starts with the attack.
 
 Phase 1 is the first presentable state: once it is checked on both machines, the rest is a sequence of
 commands and clicks that can be repeated.
@@ -35,24 +38,6 @@ commands and clicks that can be repeated.
 ---
 
 ## Phase 1: Preparation (both devices)
-
-### Ubuntu (defender)
-
-Ubuntu 22.04 or 24.04 with Python 3.12, Node.js 20 or newer, and git:
-
-```bash
-git clone <repository-url> Image-Integrity
-cd Image-Integrity
-git checkout claude/busy-gates-s5i7wa
-./scripts/setup.sh
-./scripts/test.sh
-```
-
-Optional, for metadata attacks on WebP and TIFF (JPEG and PNG work without it):
-
-```bash
-sudo apt install -y libimage-exiftool-perl
-```
 
 ### Kali (attacker)
 
@@ -72,6 +57,24 @@ path. Optional ExifTool: `sudo apt install -y libimage-exiftool-perl`.
 
 **Checkpoint:** `./scripts/test.sh` passes on both machines. Do not continue on a machine where it fails.
 
+### Ubuntu (defender)
+
+Ubuntu 22.04 or 24.04 with Python 3.12, Node.js 20 or newer, and git:
+
+```bash
+git clone <repository-url> Image-Integrity
+cd Image-Integrity
+git checkout claude/busy-gates-s5i7wa
+./scripts/setup.sh
+./scripts/test.sh
+```
+
+Optional, for metadata attacks on WebP and TIFF (JPEG and PNG work without it):
+
+```bash
+sudo apt install -y libimage-exiftool-perl
+```
+
 ### Files to carry between machines
 
 Copy these to a USB stick before the session, or put them in a shared folder:
@@ -82,40 +85,7 @@ Copy these to a USB stick before the session, or put them in a shared folder:
 
 ---
 
-## Phase 2: Defender set-up (Ubuntu)
-
-Start the defender instance with its role token. Use a long random value; the one below is an example only.
-
-```bash
-IIS_DEFENDER_TOKEN='blue-<random>' ./scripts/run_backend.sh
-```
-
-In a second terminal:
-
-```bash
-./scripts/run_frontend.sh
-```
-
-Open http://127.0.0.1:5173, go to **Settings**, enter the defender token and save. Then:
-
-1. **Defender workspace** → **Register image** → `original.jpg` → **Register as trusted reference**.
-   Expected: *Trusted reference created and signed*.
-2. **Trusted references** → the image → **Check reference signature**. Expected: *Trusted*.
-3. Optional: note the public key (`GET /api/keys/public`) for the audience.
-
-Back up the signing key before going further; references signed by it cannot be verified without it:
-
-```bash
-cp backend/keys/reference_signing_key.pem ~/image-integrity-key-backup.pem
-chmod 600 ~/image-integrity-key-backup.pem
-```
-
-**Checkpoint:** the reference is trusted, and the defender cannot open the attack lab (the menu has no attack
-functions).
-
----
-
-## Phase 3: Attacker set-up (Kali)
+## Phase 2: Offensive build (Kali)
 
 Kali needs the target in its own database, which requires registration. Registration is a defender action, and
 the attacker role cannot do it. So the target is seeded **once**, before roles are enforced, and then the instance
@@ -159,6 +129,39 @@ In the attacker browser, open **Settings**, enter the attacker token, save. Then
   `-H "Authorization: Bearer red-<random>"` returns **403**.
 
 **Checkpoint:** the attacker sees the target, cannot register, and the defender's dashboard is not reachable.
+
+---
+
+## Phase 3: Defensive build (Ubuntu)
+
+Start the defender instance with its role token. Use a long random value; the one below is an example only.
+
+```bash
+IIS_DEFENDER_TOKEN='blue-<random>' ./scripts/run_backend.sh
+```
+
+In a second terminal:
+
+```bash
+./scripts/run_frontend.sh
+```
+
+Open http://127.0.0.1:5173, go to **Settings**, enter the defender token and save. Then:
+
+1. **Defender workspace** → **Register image** → `original.jpg` → **Register as trusted reference**.
+   Expected: *Trusted reference created and signed*.
+2. **Trusted references** → the image → **Check reference signature**. Expected: *Trusted*.
+3. Optional: note the public key (`GET /api/keys/public`) for the audience.
+
+Back up the signing key before going further; references signed by it cannot be verified without it:
+
+```bash
+cp backend/keys/reference_signing_key.pem ~/image-integrity-key-backup.pem
+chmod 600 ~/image-integrity-key-backup.pem
+```
+
+**Checkpoint:** the reference is trusted, and the defender cannot open the attack lab (the menu has no attack
+functions).
 
 ---
 

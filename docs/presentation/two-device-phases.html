@@ -76,20 +76,20 @@ section.tight table { font-size: 20px; }
 <tbody>
 <tr>
 <td>1. Preparation</td>
-<td>Both</td>
+<td>Kali, then Ubuntu</td>
 <td>How each machine is made ready (done before the audience)</td>
 <td>0 min on stage</td>
 </tr>
 <tr>
-<td>2. Defender set-up</td>
-<td>Ubuntu</td>
-<td>The trusted reference is registered and signed</td>
+<td>2. Offensive build</td>
+<td>Kali</td>
+<td>The target is seeded, then the attacker is locked to attack-only</td>
 <td>2 min</td>
 </tr>
 <tr>
-<td>3. Attacker set-up</td>
-<td>Kali</td>
-<td>The target is seeded, then the attacker is locked to attack-only</td>
+<td>3. Defensive build</td>
+<td>Ubuntu</td>
+<td>The trusted reference is registered and signed</td>
 <td>2 min</td>
 </tr>
 <tr>
@@ -244,18 +244,17 @@ section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
 <p><span class="phase">PHASE 1</span></p>
-<h1 id="phase-1-ubuntu-defender">Phase 1: Ubuntu (defender)</h1>
+<h1 id="phase-1-kali-attacker">Phase 1: Kali (attacker)</h1>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">git <span class="hljs-built_in">clone</span> &lt;repository-url&gt; Image-Integrity
 <span class="hljs-built_in">cd</span> Image-Integrity
 git checkout claude/busy-gates-s5i7wa
-./scripts/setup.sh
+PYTHON=python3.12 ./scripts/setup.sh
 ./scripts/test.sh
 </code></pre>
 <ul>
-<li>Needs Python 3.12, Node.js 20 or newer, and git</li>
-<li>Optional, for metadata attacks on WebP and TIFF: <code>sudo apt install -y libimage-exiftool-perl</code></li>
+<li>Kali's default Python may not be 3.12. Install it first, for example <code>uv python install 3.12</code>, then set <code>PYTHON</code> to its path</li>
+<li>Optional ExifTool: <code>sudo apt install -y libimage-exiftool-perl</code></li>
 </ul>
-<p><span class="small"><code>setup.sh</code> creates the Python environment and installs the frontend packages.</span></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -283,17 +282,18 @@ section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
 <p><span class="phase">PHASE 1</span></p>
-<h1 id="phase-1-kali-attacker">Phase 1: Kali (attacker)</h1>
+<h1 id="phase-1-ubuntu-defender">Phase 1: Ubuntu (defender)</h1>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">git <span class="hljs-built_in">clone</span> &lt;repository-url&gt; Image-Integrity
 <span class="hljs-built_in">cd</span> Image-Integrity
 git checkout claude/busy-gates-s5i7wa
-PYTHON=python3.12 ./scripts/setup.sh
+./scripts/setup.sh
 ./scripts/test.sh
 </code></pre>
 <ul>
-<li>Kali's default Python may not be 3.12. Install it first, for example <code>uv python install 3.12</code>, then set <code>PYTHON</code> to its path</li>
-<li>Optional ExifTool: <code>sudo apt install -y libimage-exiftool-perl</code></li>
+<li>Needs Python 3.12, Node.js 20 or newer, and git</li>
+<li>Optional, for metadata attacks on WebP and TIFF: <code>sudo apt install -y libimage-exiftool-perl</code></li>
 </ul>
+<p><span class="small"><code>setup.sh</code> creates the Python environment and installs the frontend packages.</span></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -422,13 +422,13 @@ section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
 <p><span class="phase">PHASE 2</span></p>
-<h1 id="defender-set-up-ubuntu">Defender set-up (Ubuntu)</h1>
-<p>Start the defender instance with its role token:</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">IIS_DEFENDER_TOKEN=<span class="hljs-string">&#x27;blue-&lt;random&gt;&#x27;</span> ./scripts/run_backend.sh
-./scripts/run_frontend.sh   <span class="hljs-comment"># second terminal</span>
-</code></pre>
-<p>In the browser at <code>http://127.0.0.1:5173</code>: <strong>Settings</strong> → enter the defender token → save.</p>
-<p>Then: <strong>Register image</strong> → <code>original.jpg</code> → <strong>Register as trusted reference</strong>.</p>
+<h1 id="offensive-build-kali-why-the-target-is-seeded-first">Offensive build (Kali): why the target is seeded first</h1>
+<ul>
+<li>Attacks need the target <strong>inside the attacker's own database</strong></li>
+<li>Only the defender can <strong>register</strong> images, and the attacker role cannot do that</li>
+<li>So the target is registered <strong>once</strong>, before roles are enforced, then the instance is locked</li>
+</ul>
+<p><span class="small">This is the only moment roles are not enforced. Do it before the audience is present.</span></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -456,16 +456,16 @@ section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
 <p><span class="phase">PHASE 2</span></p>
-<h1 id="phase-2-check-the-trust-anchor">Phase 2: check the trust anchor</h1>
-<ul>
-<li><strong>Trusted references</strong> → the image → <strong>Check reference signature</strong></li>
-<li>Expected: <strong>Trusted</strong></li>
-</ul>
-<p>Back up the signing key now:</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash"><span class="hljs-built_in">cp</span> backend/keys/reference_signing_key.pem ~/image-integrity-key-backup.pem
-<span class="hljs-built_in">chmod</span> 600 ~/image-integrity-key-backup.pem
+<h1 id="phase-2-seed-then-lock">Phase 2: seed, then lock</h1>
+<p><strong>3a. Seed the target</strong> (no tokens yet):</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">./scripts/run_backend.sh
+curl -s -F <span class="hljs-string">&quot;file=@frontend/e2e/fixtures/original.jpg&quot;</span> http://127.0.0.1:8000/api/images/register
 </code></pre>
-<p><strong>Checkpoint:</strong> the reference is trusted, and the defender menu has no attack functions.</p>
+<p>Expected: HTTP 201 with the image ID. Stop the servers.</p>
+<p><strong>3b. Lock as attacker</strong> (same database, do not reset it):</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">IIS_ATTACKER_TOKEN=<span class="hljs-string">&#x27;red-&lt;random&gt;&#x27;</span> ./scripts/run_backend.sh
+</code></pre>
+<p>Enter the attacker token in Settings.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -492,14 +492,31 @@ pre { font-size: 20px; }
 section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
-<p><span class="phase">PHASE 3</span></p>
-<h1 id="attacker-set-up-kali-why-the-target-is-seeded-first">Attacker set-up (Kali): why the target is seeded first</h1>
-<ul>
-<li>Attacks need the target <strong>inside the attacker's own database</strong></li>
-<li>Only the defender can <strong>register</strong> images, and the attacker role cannot do that</li>
-<li>So the target is registered <strong>once</strong>, before roles are enforced, then the instance is locked</li>
-</ul>
-<p><span class="small">This is the only moment roles are not enforced. Do it before the audience is present.</span></p>
+<p><span class="phase">PHASE 2</span></p>
+<h1 id="phase-2-checkpoint">Phase 2: checkpoint</h1>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attacker opens <strong>Targets</strong></td>
+<td><code>original.jpg</code> is listed</td>
+</tr>
+<tr>
+<td>Attacker registers an image</td>
+<td><strong>403 Forbidden</strong></td>
+</tr>
+<tr>
+<td>Defender workspace from the start page</td>
+<td>locked</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Checkpoint:</strong> the attacker sees the target and cannot register.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -527,16 +544,13 @@ section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
 <p><span class="phase">PHASE 3</span></p>
-<h1 id="phase-3-seed-then-lock">Phase 3: seed, then lock</h1>
-<p><strong>3a. Seed the target</strong> (no tokens yet):</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">./scripts/run_backend.sh
-curl -s -F <span class="hljs-string">&quot;file=@frontend/e2e/fixtures/original.jpg&quot;</span> http://127.0.0.1:8000/api/images/register
+<h1 id="defensive-build-ubuntu">Defensive build (Ubuntu)</h1>
+<p>Start the defender instance with its role token:</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">IIS_DEFENDER_TOKEN=<span class="hljs-string">&#x27;blue-&lt;random&gt;&#x27;</span> ./scripts/run_backend.sh
+./scripts/run_frontend.sh   <span class="hljs-comment"># second terminal</span>
 </code></pre>
-<p>Expected: HTTP 201 with the image ID. Stop the servers.</p>
-<p><strong>3b. Lock as attacker</strong> (same database, do not reset it):</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">IIS_ATTACKER_TOKEN=<span class="hljs-string">&#x27;red-&lt;random&gt;&#x27;</span> ./scripts/run_backend.sh
-</code></pre>
-<p>Enter the attacker token in Settings.</p>
+<p>In the browser at <code>http://127.0.0.1:5173</code>: <strong>Settings</strong> → enter the defender token → save.</p>
+<p>Then: <strong>Register image</strong> → <code>original.jpg</code> → <strong>Register as trusted reference</strong>.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -564,30 +578,16 @@ section.tight { font-size: 24px; }
 section.tight table { font-size: 20px; }
 ;" data-marpit-pagination-total="23" data-size="16:9">
 <p><span class="phase">PHASE 3</span></p>
-<h1 id="phase-3-checkpoint">Phase 3: checkpoint</h1>
-<table>
-<thead>
-<tr>
-<th>Check</th>
-<th>Expected</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Attacker opens <strong>Targets</strong></td>
-<td><code>original.jpg</code> is listed</td>
-</tr>
-<tr>
-<td>Attacker registers an image</td>
-<td><strong>403 Forbidden</strong></td>
-</tr>
-<tr>
-<td>Defender workspace from the start page</td>
-<td>locked</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Checkpoint:</strong> the attacker sees the target and cannot register.</p>
+<h1 id="phase-3-check-the-trust-anchor">Phase 3: check the trust anchor</h1>
+<ul>
+<li><strong>Trusted references</strong> → the image → <strong>Check reference signature</strong></li>
+<li>Expected: <strong>Trusted</strong></li>
+</ul>
+<p>Back up the signing key now:</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash"><span class="hljs-built_in">cp</span> backend/keys/reference_signing_key.pem ~/image-integrity-key-backup.pem
+<span class="hljs-built_in">chmod</span> 600 ~/image-integrity-key-backup.pem
+</code></pre>
+<p><strong>Checkpoint:</strong> the reference is trusted, and the defender menu has no attack functions.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-theme="default" data-lang="en" data-style="section { font-size: 28px; color: #0f172a; background: #ffffff; }
 h1 { color: #0f766e; font-size: 44px; }
@@ -1024,16 +1024,16 @@ The attacker tampers with a copy of an image on a Kali machine. The defender che
 Ubuntu machine, which holds the only trusted reference. The two machines share only the tampered file.</p></div><div class="bespoke-marp-note" data-index="1" tabindex="0"><p>Speaker notes: Only phases 2 to 6 happen in front of the audience. Phase 1 is the groundwork, and
 it is the reason the live part can run without surprises. The next slides explain Phase 1 in detail.</p></div><div class="bespoke-marp-note" data-index="2" tabindex="0"><p>Speaker notes: The key message is separation. Each machine is complete and independent. The attacker
 never receives the defender's key or database. The file on the USB stick is the only thing that moves.</p></div><div class="bespoke-marp-note" data-index="3" tabindex="0"><p>Speaker notes: Phase 1 is about proving each computer works alone. We do not need the other machine
-to check that Kali works. If the tests fail, stop and fix that machine first.</p></div><div class="bespoke-marp-note" data-index="4" tabindex="0"><p>Speaker notes: Run these on Ubuntu, in order. setup.sh is the one-time installer. test.sh runs the
-backend test suite, the frontend type check, the frontend unit tests and a production build.</p></div><div class="bespoke-marp-note" data-index="5" tabindex="0"><p>Speaker notes: The only difference on Kali is the Python version. If python3.12 is missing, install it
-with uv or the package manager. Then the same two commands apply.</p></div><div class="bespoke-marp-note" data-index="6" tabindex="0"><p>Speaker notes: The original is the protected image. The attacker has a copy, as in real life, because
+to check that Kali works. If the tests fail, stop and fix that machine first.</p></div><div class="bespoke-marp-note" data-index="4" tabindex="0"><p>Speaker notes: The only difference on Kali is the Python version. If python3.12 is missing, install it
+with uv or the package manager. Then the same two commands apply.</p></div><div class="bespoke-marp-note" data-index="5" tabindex="0"><p>Speaker notes: Run these on Ubuntu, in order. setup.sh is the one-time installer. test.sh runs the
+backend test suite, the frontend type check, the frontend unit tests and a production build.</p></div><div class="bespoke-marp-note" data-index="6" tabindex="0"><p>Speaker notes: The original is the protected image. The attacker has a copy, as in real life, because
 the protected image is usually public. Registering it is what makes it a trusted reference.</p></div><div class="bespoke-marp-note" data-index="7" tabindex="0"><p>Speaker notes: Say to the audience: &quot;Both machines were checked before we started. Each one works alone,
-so the live part only tests the idea, not the setup.&quot;</p></div><div class="bespoke-marp-note" data-index="8" tabindex="0"><p>Speaker notes: Use a long random value for the token. The example is only a placeholder. Entering the
-token in Settings is what makes the browser act as the defender.</p></div><div class="bespoke-marp-note" data-index="9" tabindex="0"><p>Speaker notes: The key is the trust anchor. Without it, references signed by it cannot be verified.
-Mention that the backup is kept off this machine in a real deployment.</p></div><div class="bespoke-marp-note" data-index="10" tabindex="0"><p>Speaker notes: Be open about this. It is a setup step, not a weakness in the demo. After the seeding,
-the attacker instance is restarted with only the attacker token, so it cannot register anything.</p></div><div class="bespoke-marp-note" data-index="11" tabindex="0"><p>Speaker notes: Do not run reset_dev_data.sh or run_demo.sh between these steps. Both wipe the data
-directory, which would remove the seeded target.</p></div><div class="bespoke-marp-note" data-index="12" tabindex="0"><p>Speaker notes: Show the 403 on screen, or from the terminal with the attacker token. This is the
-separation being enforced by the server, not just by the interface.</p></div><div class="bespoke-marp-note" data-index="13" tabindex="0"><p>Speaker notes: This is the attacker's work. The file on the USB stick is what a real attacker would
+so the live part only tests the idea, not the setup.&quot;</p></div><div class="bespoke-marp-note" data-index="8" tabindex="0"><p>Speaker notes: Be open about this. It is a setup step, not a weakness in the demo. After the seeding,
+the attacker instance is restarted with only the attacker token, so it cannot register anything.</p></div><div class="bespoke-marp-note" data-index="9" tabindex="0"><p>Speaker notes: Do not run reset_dev_data.sh or run_demo.sh between these steps. Both wipe the data
+directory, which would remove the seeded target.</p></div><div class="bespoke-marp-note" data-index="10" tabindex="0"><p>Speaker notes: Show the 403 on screen, or from the terminal with the attacker token. This is the
+separation being enforced by the server, not just by the interface.</p></div><div class="bespoke-marp-note" data-index="11" tabindex="0"><p>Speaker notes: Use a long random value for the token. The example is only a placeholder. Entering the
+token in Settings is what makes the browser act as the defender.</p></div><div class="bespoke-marp-note" data-index="12" tabindex="0"><p>Speaker notes: The key is the trust anchor. Without it, references signed by it cannot be verified.
+Mention that the backup is kept off this machine in a real deployment.</p></div><div class="bespoke-marp-note" data-index="13" tabindex="0"><p>Speaker notes: This is the attacker's work. The file on the USB stick is what a real attacker would
 hand over to a recipient. Nothing else crosses between the machines.</p></div><div class="bespoke-marp-note" data-index="14" tabindex="0"><p>Speaker notes: Say: &quot;The defender does not know how the file was made. Once the expected image is
 named, the hash decides.&quot; Point out the difference image: the rectangle is highlighted.</p></div><div class="bespoke-marp-note" data-index="15" tabindex="0"><p>Speaker notes: This is the question someone will ask. Answer: the defender cannot link the file to
 Kali's database, and does not need to. It checks against its own trusted reference.</p></div><div class="bespoke-marp-note" data-index="16" tabindex="0"><p>Speaker notes: Say: &quot;The pixels are identical, and the hash still detects the change. That is a
