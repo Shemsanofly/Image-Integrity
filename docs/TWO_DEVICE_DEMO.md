@@ -209,7 +209,14 @@ Stop the Ubuntu backend (Ctrl+C), then, in the Ubuntu repository root, change on
 as an attacker with write access to the file but not the key would:
 
 ```bash
-backend/.venv/bin/python -c "import sqlite3; c=sqlite3.connect('backend/data/image_integrity.db'); n=c.execute(\"UPDATE trusted_references SET canonical_record=replace(canonical_record,'\\\"width\\\":480','\\\"width\\\":481')\").rowcount; c.commit(); print('records altered:', n)"
+backend/.venv/bin/python - <<'EOF'
+import sqlite3
+c = sqlite3.connect('backend/data/image_integrity.db')
+q = "UPDATE trusted_references SET canonical_record = replace(canonical_record, '\"width\":480', '\"width\":481')"
+n = c.execute(q).rowcount
+c.commit()
+print('records altered:', n)
+EOF
 ```
 
 It should print `records altered: 1`. (If the image is not 480 pixels wide, change the value to match its
