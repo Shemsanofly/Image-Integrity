@@ -92,7 +92,7 @@ export default function LabPage() {
           <Card title="1. Configure the attack">
             <form onSubmit={run} className="space-y-5">
               <div>
-                <label htmlFor="lab-image" className="mb-1 block text-sm font-medium text-slate-700">Target image</label>
+                <label htmlFor="lab-image" className="mb-1 block text-sm font-medium text-stone-700">Target image</label>
                 <ImageSelect
                   id="lab-image"
                   images={images.data.items}
@@ -104,11 +104,11 @@ export default function LabPage() {
                 />
               </div>
               {selectedImage && (
-                <AuthImage src={api.imageContentUrl(selectedImage.id)} alt="Selected original" className="max-h-40 rounded border border-slate-200 bg-slate-100 object-contain" />
+                <AuthImage src={api.imageContentUrl(selectedImage.id)} alt="Selected original" className="max-h-40 rounded border border-stone-200 bg-stone-100 object-contain" />
               )}
 
               <div>
-                <p className="mb-1 text-sm font-medium text-slate-700">Attack category</p>
+                <p className="mb-1 text-sm font-medium text-stone-700">Attack category</p>
                 <div className="flex flex-wrap gap-2" role="tablist" aria-label="Attack category">
                   {catalog.data.categories.map((c) => (
                     <button
@@ -121,7 +121,7 @@ export default function LabPage() {
                         setOperationName("");
                       }}
                       className={`rounded-md px-3 py-1.5 text-sm ${
-                        c.category === category ? "bg-slate-900 text-white" : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                        c.category === category ? "bg-stone-900 text-white" : "border border-stone-300 bg-white text-stone-700 hover:bg-stone-50"
                       }`}
                     >
                       {c.title}
@@ -132,14 +132,14 @@ export default function LabPage() {
 
               {categoryInfo && (
                 <div>
-                  <label htmlFor="lab-operation" className="mb-1 block text-sm font-medium text-slate-700">Operation</label>
-                  <select id="lab-operation" className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm" value={operation?.name ?? ""} onChange={(e) => setOperationName(e.target.value)}>
+                  <label htmlFor="lab-operation" className="mb-1 block text-sm font-medium text-stone-700">Operation</label>
+                  <select id="lab-operation" className="w-full rounded-sm border border-stone-300 bg-white px-3 py-2 text-sm" value={operation?.name ?? ""} onChange={(e) => setOperationName(e.target.value)}>
                     {categoryInfo.operations.map((o) => (
                       <option key={o.name} value={o.name}>{o.title}</option>
                     ))}
                   </select>
                   {operation && (
-                    <p className="mt-1 flex gap-1 text-xs text-slate-500">
+                    <p className="mt-1 flex gap-1 text-xs text-stone-600">
                       <Info className="h-3.5 w-3.5 shrink-0" />
                       {operation.description} {operation.reencodes_pixels ? "The image is decoded and re-encoded." : "Pixel data is not re-encoded."}
                     </p>
@@ -160,7 +160,7 @@ export default function LabPage() {
               {category === "metadata" && !catalog.data.exiftool_available && (
                 <InfoNote>ExifTool is not installed: metadata attacks work for JPEG and PNG; WebP and TIFF will be recorded as failed.</InfoNote>
               )}
-              {errors._form && <p className="text-sm font-medium text-red-700">{errors._form}</p>}
+              {errors._form && <p className="text-sm font-medium text-danger-700">{errors._form}</p>}
 
               <button type="submit" disabled={!imageId || running} className={buttonClass("danger")}>
                 <FlaskConical className="h-4 w-4" />

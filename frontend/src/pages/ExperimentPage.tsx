@@ -10,7 +10,7 @@ export default function ExperimentPage() {
   const { data, error, loading } = useAsync(() => api.getExperiment(experimentId), [experimentId]);
   return (
     <div className="space-y-6">
-      <Link to={data ? `/attacker/lab?image=${data.original_image_id}` : "/attacker/lab"} className="inline-flex items-center gap-1 text-sm text-slate-600 hover:text-slate-900">
+      <Link to={data ? `/attacker/lab?image=${data.original_image_id}` : "/attacker/lab"} className="inline-flex items-center gap-1 text-sm text-stone-700 hover:text-stone-900">
         <ArrowLeft className="h-4 w-4" /> Attack lab
       </Link>
       <PageHeader title="Attack experiment" description={experimentId} />

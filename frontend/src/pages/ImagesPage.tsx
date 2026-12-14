@@ -19,9 +19,9 @@ export default function ImagesPage() {
         {loading && <Spinner />}
         {error && <ErrorAlert error={error} />}
         {data && data.items.length === 0 && (
-          <p className="flex items-center gap-2 text-sm text-slate-500">
+          <p className="flex items-center gap-2 text-sm text-stone-600">
             <ImageOff className="h-4 w-4" /> No images registered yet.{" "}
-            <Link to="/defender/register" className="text-teal-700 hover:underline">
+            <Link to="/defender/register" className="text-accent-text hover:underline">
               Register one
             </Link>
           </p>
@@ -29,7 +29,7 @@ export default function ImagesPage() {
         {data && data.items.length > 0 && (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-600">
                 <tr>
                   <th className="py-2 pr-4 font-medium">Preview</th>
                   <th className="py-2 pr-4 font-medium">File</th>
@@ -40,19 +40,19 @@ export default function ImagesPage() {
                   <th className="py-2 font-medium">Registered</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-stone-100">
                 {data.items.map((img) => (
-                  <tr key={img.id} className="hover:bg-slate-50">
+                  <tr key={img.id} className="hover:bg-stone-50">
                     <td className="py-2 pr-4">
                       <AuthImage
                         src={api.imageContentUrl(img.id)}
                         alt=""
                         loading="lazy"
-                        className="h-10 w-10 rounded border border-slate-200 bg-slate-100 object-cover"
+                        className="h-10 w-10 rounded border border-stone-200 bg-stone-100 object-cover"
                       />
                     </td>
                     <td className="max-w-xs truncate py-2 pr-4">
-                      <Link to={`/defender/images/${img.id}`} className="font-medium text-teal-700 hover:underline">
+                      <Link to={`/defender/images/${img.id}`} className="font-medium text-accent-text hover:underline">
                         {img.original_filename}
                       </Link>
                     </td>
@@ -66,7 +66,7 @@ export default function ImagesPage() {
                         {shortHash(img.sha256, 16)}
                       </code>
                     </td>
-                    <td className="py-2 whitespace-nowrap text-slate-600">{formatDateTime(img.registered_at)}</td>
+                    <td className="py-2 whitespace-nowrap text-stone-700">{formatDateTime(img.registered_at)}</td>
                   </tr>
                 ))}
               </tbody>

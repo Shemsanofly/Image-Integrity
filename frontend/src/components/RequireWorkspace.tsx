@@ -15,16 +15,16 @@ export function RequireWorkspace({ id, children }: { id: WorkspaceId; children: 
   if (!canEnter(me, id)) {
     return (
       <SharedLayout>
-        <div className="mx-auto max-w-lg rounded-lg border border-slate-200 bg-white p-6 text-center shadow-sm" data-testid="not-permitted">
-          <Lock className="mx-auto h-8 w-8 text-slate-400" />
+        <div className="mx-auto max-w-lg rounded-sm border border-stone-200 bg-white p-6 text-center" data-testid="not-permitted">
+          <Lock className="mx-auto h-8 w-8 text-stone-500" />
           <h1 className="mt-3 text-lg font-semibold">{workspace.title} is not available</h1>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-stone-700">
             You are signed in as <strong>{roleLabel(me)}</strong>. The server only allows this workspace for{" "}
             {id === "attacker" ? "the attacker role" : id === "defender" ? "the defender role" : "the admin role"}.
           </p>
           <div className="mt-4 flex justify-center gap-4 text-sm">
-            <Link to="/" className="text-teal-700 hover:underline">Choose another workspace</Link>
-            <Link to="/settings" className="text-teal-700 hover:underline">Change token</Link>
+            <Link to="/" className="text-accent-text hover:underline">Choose another workspace</Link>
+            <Link to="/settings" className="text-accent-text hover:underline">Change token</Link>
           </div>
         </div>
       </SharedLayout>
