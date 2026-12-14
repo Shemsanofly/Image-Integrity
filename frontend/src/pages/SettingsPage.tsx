@@ -39,7 +39,7 @@ export default function SettingsPage() {
       <div className="grid gap-6 xl:grid-cols-2">
         <Card title="Role token">
           <form onSubmit={save} className="space-y-3">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-stone-700">
               The token decides your role: <strong>attacker</strong> (<code className="font-mono text-xs">IIS_ATTACKER_TOKEN</code>),{" "}
               <strong>defender</strong> (<code className="font-mono text-xs">IIS_DEFENDER_TOKEN</code>) or <strong>instructor</strong>{" "}
               (<code className="font-mono text-xs">IIS_API_TOKEN</code>). It is sent with every request and stored only in this browser.
@@ -60,7 +60,7 @@ export default function SettingsPage() {
                 <Trash2 className="h-4 w-4" /> Clear
               </button>
             </div>
-            {saved && <p className="text-sm text-teal-700" role="status">{saved}</p>}
+            {saved && <p className="text-sm text-ok-700" role="status">{saved}</p>}
           </form>
         </Card>
 
@@ -88,20 +88,20 @@ export default function SettingsPage() {
       <Card title="Reference signing public key" actions={key.data ? <CopyButton value={key.data.public_key_pem} label="Copy public key" /> : undefined}>
         {key.data && (
           <div className="space-y-2">
-            <p className="flex items-center gap-2 text-sm text-slate-600">
+            <p className="flex items-center gap-2 text-sm text-stone-700">
               <KeyRound className="h-4 w-4" /> {key.data.algorithm} · key ID <code className="font-mono text-xs">{key.data.key_id}</code>
             </p>
-            <pre className="overflow-x-auto rounded bg-slate-50 p-3 font-mono text-xs">{key.data.public_key_pem}</pre>
-            <p className="text-xs text-slate-500">Anyone can use this key to verify reference signatures independently. The private key never leaves the server.</p>
+            <pre className="overflow-x-auto rounded bg-stone-50 p-3 font-mono text-xs">{key.data.public_key_pem}</pre>
+            <p className="text-xs text-stone-600">Anyone can use this key to verify reference signatures independently. The private key never leaves the server.</p>
           </div>
         )}
       </Card>
 
       <Card title="Important technical limitations">
-        <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
+        <ul className="list-disc space-y-1 pl-5 text-sm text-stone-700">
           {LIMITATIONS.map((l) => <li key={l}>{l}</li>)}
         </ul>
-        <p className="mt-3 text-sm text-slate-600">This application verifies file integrity. It is not an antivirus or malware scanner.</p>
+        <p className="mt-3 text-sm text-stone-700">This application verifies file integrity. It is not an antivirus or malware scanner.</p>
       </Card>
     </div>
   );

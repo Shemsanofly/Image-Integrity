@@ -1,7 +1,7 @@
 import { CheckCircle2, FileImage, Info, ShieldCheck, Upload, XCircle } from "lucide-react";
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import { Link } from "react-router-dom";
-import { Card, DetailList, ErrorAlert, HashValue, PageHeader, Spinner } from "../components/ui";
+import { buttonClass, Card, DetailList, ErrorAlert, HashValue, PageHeader, Spinner } from "../components/ui";
 import { formatBytes, formatDateTime, prettyJson } from "../lib/format";
 import { isWebCryptoAvailable, sha256Hex } from "../lib/hash";
 import { api, ApiError } from "../services/api";
@@ -85,13 +85,13 @@ export default function RegisterPage() {
             }}
             onDragLeave={() => setDragging(false)}
             onDrop={onDrop}
-            className={`flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed px-6 py-10 text-center ${
-              dragging ? "border-teal-500 bg-teal-50" : "border-slate-300 hover:border-slate-400"
+            className={`flex cursor-pointer flex-col items-center justify-center rounded-sm border-2 border-dashed px-6 py-10 text-center ${
+              dragging ? "border-ok-500 bg-ok-50" : "border-stone-300 hover:border-stone-500"
             }`}
           >
-            <Upload className="mb-2 h-8 w-8 text-slate-400" />
-            <span className="text-sm font-medium text-slate-700">Drop an image here or click to browse</span>
-            <span className="mt-1 text-xs text-slate-500">JPEG, PNG, GIF, WebP, BMP or TIFF. SVG is not accepted.</span>
+            <Upload className="mb-2 h-8 w-8 text-stone-500" />
+            <span className="text-sm font-medium text-stone-700">Drop an image here or click to browse</span>
+            <span className="mt-1 text-xs text-stone-600">JPEG, PNG, GIF, WebP, BMP or TIFF. SVG is not accepted.</span>
             <input
               id="file-input"
               ref={inputRef}
@@ -108,7 +108,7 @@ export default function RegisterPage() {
                 <img
                   src={previewUrl}
                   alt="Local preview of the selected file"
-                  className="max-h-64 rounded border border-slate-200 bg-slate-100 object-contain"
+                  className="max-h-64 rounded border border-stone-200 bg-stone-100 object-contain"
                 />
               )}
               <DetailList
@@ -118,11 +118,11 @@ export default function RegisterPage() {
                   ["Declared type", file.type || "—"],
                   [
                     "Local SHA-256",
-                    localHash ? <HashValue value={localHash} /> : <span className="text-slate-500">computing…</span>,
+                    localHash ? <HashValue value={localHash} /> : <span className="text-stone-600">computing…</span>,
                   ],
                 ]}
               />
-              <p className="flex gap-2 text-xs text-slate-500">
+              <p className="flex gap-2 text-xs text-stone-600">
                 <Info className="h-4 w-4 shrink-0" />
                 The declared type and file extension are not trusted. The server identifies the real format from the
                 file content.
@@ -131,7 +131,7 @@ export default function RegisterPage() {
                 type="button"
                 onClick={submit}
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-60"
+                className={buttonClass("primary")}
               >
                 <ShieldCheck className="h-4 w-4" />
                 {submitting ? "Registering…" : "Register as trusted reference"}
@@ -143,7 +143,7 @@ export default function RegisterPage() {
         <Card title="2. Registration result">
           {submitting && <Spinner label="Validating, hashing and signing…" />}
           {!submitting && !result && !error && (
-            <p className="flex items-center gap-2 text-sm text-slate-500">
+            <p className="flex items-center gap-2 text-sm text-stone-600">
               <FileImage className="h-4 w-4" />
               No registration yet.
             </p>
@@ -152,7 +152,7 @@ export default function RegisterPage() {
             <div className="space-y-3">
               <ErrorAlert error={error} title="Registration rejected" />
               {duplicateId && (
-                <Link to={`/defender/images/${duplicateId}`} className="text-sm text-teal-700 hover:underline">
+                <Link to={`/defender/images/${duplicateId}`} className="text-sm text-accent-text hover:underline">
                   View the already registered image
                 </Link>
               )}
@@ -170,8 +170,8 @@ function RegistrationResult({ result, localHash }: { result: ImageRegistration; 
   const hashMatches = localHash === null ? null : localHash === image.sha256;
   return (
     <div className="space-y-5">
-      <div className="flex gap-3 rounded-md border border-teal-200 bg-teal-50 p-4 text-sm text-teal-900">
-        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" />
+      <div className="flex gap-3 rounded-sm border border-ok-200 bg-ok-50 p-4 text-sm text-ok-700">
+        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ok-700" />
         <div>
           <p className="font-medium">Trusted reference created and signed</p>
           <p className="mt-1">
@@ -188,11 +188,11 @@ function RegistrationResult({ result, localHash }: { result: ImageRegistration; 
             hashMatches === null ? (
               "Local hash unavailable"
             ) : hashMatches ? (
-              <span className="inline-flex items-center gap-1 text-teal-700">
+              <span className="inline-flex items-center gap-1 text-ok-700">
                 <CheckCircle2 className="h-4 w-4" /> Identical: the server received exactly the bytes you selected
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 text-red-700">
+              <span className="inline-flex items-center gap-1 text-danger-700">
                 <XCircle className="h-4 w-4" /> Different: the uploaded bytes changed in transit
               </span>
             ),
@@ -211,17 +211,17 @@ function RegistrationResult({ result, localHash }: { result: ImageRegistration; 
         ]}
       />
 
-      <details className="rounded border border-slate-200 bg-slate-50 p-3 text-xs">
-        <summary className="cursor-pointer font-medium text-slate-700">Signed canonical record and signature</summary>
-        <pre className="mt-3 overflow-x-auto whitespace-pre-wrap break-all font-mono text-slate-800">
+      <details className="rounded border border-stone-200 bg-stone-50 p-3 text-xs">
+        <summary className="cursor-pointer font-medium text-stone-700">Signed canonical record and signature</summary>
+        <pre className="mt-3 overflow-x-auto whitespace-pre-wrap break-all font-mono text-stone-800">
           {prettyJson(ref.canonical_record)}
         </pre>
-        <p className="mt-3 font-medium text-slate-700">Signature (base64)</p>
-        <code className="block break-all font-mono text-slate-800">{ref.digital_signature}</code>
+        <p className="mt-3 font-medium text-stone-700">Signature (base64)</p>
+        <code className="block break-all font-mono text-stone-800">{ref.digital_signature}</code>
       </details>
 
       <div className="flex flex-wrap gap-4 text-sm">
-        <Link to={`/defender/images/${image.id}`} className="text-teal-700 hover:underline">
+        <Link to={`/defender/images/${image.id}`} className="text-accent-text hover:underline">
           Open trusted reference
         </Link>
       </div>

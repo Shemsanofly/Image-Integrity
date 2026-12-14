@@ -29,6 +29,6 @@ export function AuthImage({ src, alt, ...rest }: ImgHTMLAttributes<HTMLImageElem
   }, [src, token]);
 
   if (!token) return <img src={src} alt={alt} {...rest} />;
-  if (failed) return <span className="text-xs text-slate-500">Image not available to this role.</span>;
+  if (failed) return <span className="text-xs text-stone-600">Image not available to this role.</span>;
   return objectUrl ? <img src={objectUrl} alt={alt} {...rest} /> : <span className={rest.className} aria-busy="true" />;
 }

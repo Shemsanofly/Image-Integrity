@@ -15,7 +15,7 @@ function Pager({ offset, total, onChange }: { offset: number; total: number; onC
   return (
     <div className="mt-3 flex items-center gap-3 text-sm">
       <button type="button" className={buttonClass("secondary")} disabled={offset === 0} onClick={() => onChange(Math.max(0, offset - PAGE))}>Previous</button>
-      <span className="text-slate-500">{offset + 1}–{Math.min(offset + PAGE, total)} of {total}</span>
+      <span className="text-stone-600">{offset + 1}–{Math.min(offset + PAGE, total)} of {total}</span>
       <button type="button" className={buttonClass("secondary")} disabled={offset + PAGE >= total} onClick={() => onChange(offset + PAGE)}>Next</button>
     </div>
   );
@@ -47,7 +47,7 @@ export function VerificationHistory() {
       {data && data.items.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-600">
               <tr>
                 <th className="py-2 pr-4 font-medium">When</th>
                 <th className="py-2 pr-4 font-medium">File</th>
@@ -57,16 +57,16 @@ export function VerificationHistory() {
                 <th className="py-2 font-medium">Report</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-stone-100">
               {data.items.map((r) => (
-                <tr key={r.id} className="hover:bg-slate-50">
-                  <td className="whitespace-nowrap py-2 pr-4 text-slate-600">{formatDateTime(r.verified_at)}</td>
-                  <td className="max-w-[14rem] truncate py-2 pr-4"><Link to={`/defender/records/${r.id}`} className="text-teal-700 hover:underline">{r.submitted_filename}</Link></td>
+                <tr key={r.id} className="hover:bg-stone-50">
+                  <td className="whitespace-nowrap py-2 pr-4 text-stone-700">{formatDateTime(r.verified_at)}</td>
+                  <td className="max-w-[14rem] truncate py-2 pr-4"><Link to={`/defender/records/${r.id}`} className="text-accent-text hover:underline">{r.submitted_filename}</Link></td>
                   <td className="py-2 pr-4"><ClassificationBadge value={r.classification} /></td>
                   <td className="py-2 pr-4"><SignatureBadge value={r.signature_status} /></td>
                   <td className="py-2 pr-4 font-mono text-xs">{r.submitted_sha256 ? shortHash(r.submitted_sha256, 12) : "—"}</td>
                   <td className="py-2">
-                    <button type="button" onClick={() => openAuthorized(api.reportUrl("verification", r.id, "html"))} className="inline-flex items-center gap-1 text-teal-700 hover:underline">
+                    <button type="button" onClick={() => openAuthorized(api.reportUrl("verification", r.id, "html"))} className="inline-flex items-center gap-1 text-accent-text hover:underline">
                       <FileText className="h-4 w-4" /> HTML
                     </button>
                   </td>
@@ -133,7 +133,7 @@ export default function ReportsPage() {
                 {Object.entries(summary.data.verification_classifications ?? {}).map(([k, v]) => (
                   <tr key={k}><td className="py-1 pr-6">{k}</td><td className="py-1 text-right font-medium">{v}</td></tr>
                 ))}
-                <tr className="border-t border-slate-200"><td className="py-1 pr-6">Total verifications</td><td className="py-1 text-right font-medium">{summary.data.totals.verification_attempts}</td></tr>
+                <tr className="border-t border-stone-200"><td className="py-1 pr-6">Total verifications</td><td className="py-1 text-right font-medium">{summary.data.totals.verification_attempts}</td></tr>
               </tbody>
             </table>
           </div>
